@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Complete E-commerce carousel</title>
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:600;src:url(assets/fonts/SpaceGrotesk-600.woff2) format("woff2")}
+:root{--ink:#111;--paper:#FAFAF8;--grey:#F3F4F6;--char:#292929;--blue:#3867FF;--soft:#8EA6FF;--mute:#62666D;--mute-d:#A3A8B0;--line:#E3E5E9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Inter,sans-serif;color:var(--char);margin:0 auto 40px}
+.light{background:var(--paper)} .gry{background:var(--grey)} .dark{background:var(--ink);color:#fff}
+h1,h2,.d{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.025em;-webkit-text-stroke:1.2px currentColor;color:var(--ink)}
+.dark h1,.dark h2,.dark .d{color:#fff}
+.logo{position:absolute;left:84px;top:76px;width:200px}
+.pg{position:absolute;right:84px;top:80px;font-size:26px;font-weight:600;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.dark .pg{color:var(--mute-d)}
+.ft{position:absolute;left:80px;bottom:62px;font-size:25px;color:var(--mute)}
+.dark .ft{color:var(--mute-d)}
+.eb{position:absolute;left:80px;top:205px;font-size:26px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.dark .eb{color:var(--soft)}
+h1{position:absolute;left:80px;top:262px;font-size:88px;line-height:1.04;width:920px}
+h2{position:absolute;left:80px;top:262px;font-size:76px;line-height:1.06;width:920px}
+.a{color:var(--blue)} .dark .a{color:var(--soft)}
+.v{position:absolute;object-fit:contain}
+.circle{position:absolute;border-radius:50%;background:var(--grey)}
+/* rows */
+.row{position:absolute;left:80px;right:80px;display:flex;align-items:center;gap:28px}
+.num{font-family:"Space Grotesk";font-weight:600;font-size:30px;color:var(--blue);width:56px}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px}
+.mono{font-family:"JetBrains Mono",monospace}
+.tick{width:48px;height:48px;border-radius:50%;background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;flex:none}
+</style></head><body>
+
+<!-- 1 hook -->
+<section class="slide dark" id="s1">
+  <img class="logo" src="assets/logo-white.png"><div class="pg">1/7 · Swipe →</div>
+  <div class="eb">Complete E-commerce</div>
+  <h1>What do you actually get for <span class="a">₹15,000?</span></h1>
+  <div class="circle" style="left:560px;top:790px;width:760px;height:760px;background:#F3F4F6"></div>
+  <img class="v" src="assets/v-excited.png" style="left:560px;top:760px;width:560px">
+  <div class="ft">vcreateofficial.com · @vcreatewebsites</div>
+</section>
+
+<!-- 2 what it is -->
+<section class="slide light" id="s2">
+  <img class="logo" src="assets/logo-black.png"><div class="pg">2/7 · Swipe →</div>
+  <div class="eb">What it is</div>
+  <h2>A full <span class="a">online store.</span> Not just a catalogue.</h2>
+  <div class="row card" style="top:640px;height:104px;padding:0 36px"><span class="num">01</span><span class="d" style="font-size:38px">Catalogue</span><span style="font-size:27px;color:var(--mute);margin-left:auto">your products, organised</span></div>
+  <div class="row card" style="top:764px;height:104px;padding:0 36px"><span class="num">02</span><span class="d" style="font-size:38px">Cart</span><span style="font-size:27px;color:var(--mute);margin-left:auto">customers add what they like</span></div>
+  <div class="row card" style="top:888px;height:104px;padding:0 36px"><span class="num">03</span><span class="d" style="font-size:38px">Checkout</span><span style="font-size:27px;color:var(--mute);margin-left:auto">a simple way to order</span></div>
+  <div class="row card" style="top:1012px;height:104px;padding:0 36px;border-color:var(--blue)"><span class="num">04</span><span class="d" style="font-size:38px">Online payments</span><span style="font-size:27px;color:var(--blue);margin-left:auto;font-weight:600">customers pay on your site</span></div>
+  <img class="v" src="assets/v-thinking.png" style="left:770px;top:1130px;width:300px">
+  <div class="ft" style="bottom:62px">vcreateofficial.com · @vcreatewebsites</div>
+</section>
+
+<!-- 3 compare -->
+<section class="slide gry" id="s3">
+  <img class="logo" src="assets/logo-black.png"><div class="pg">3/7 · Swipe →</div>
+  <div class="eb">Compare e-commerce packages</div>
+  <h2>Which store <span class="a">fits you?</span></h2>
+  <div class="row card" style="top:470px;height:150px;padding:0 40px"><div><div class="d" style="font-size:42px">Showcase E-commerce</div><div style="font-size:26px;color:var(--mute);margin-top:8px">Catalogue + WhatsApp orders · 7 to 10 days</div></div><div class="d" style="margin-left:auto;font-size:52px">₹8,000</div></div>
+  <div class="row card" style="top:644px;height:150px;padding:0 40px"><div><div class="d" style="font-size:42px">Smart E-commerce</div><div style="font-size:26px;color:var(--mute);margin-top:8px">Admin panel + WhatsApp cart · 10 to 12 days</div></div><div class="d" style="margin-left:auto;font-size:52px">₹10,000</div></div>
+  <div class="row" style="top:818px;height:190px;padding:0 40px;background:var(--ink);border-radius:26px"><div><div class="d" style="font-size:46px;color:#fff">Complete E-commerce</div><div style="font-size:27px;color:var(--soft);margin-top:10px;font-weight:600">Full store with online payments</div><div style="font-size:26px;color:var(--mute-d);margin-top:6px">10 to 15 days</div></div><div class="d" style="margin-left:auto;font-size:60px;color:#fff">₹15,000</div></div>
+  <img class="v" src="assets/v-smile.png" style="left:770px;top:1060px;width:300px">
+  <div class="ft">vcreateofficial.com · @vcreatewebsites</div>
+</section>
+
+<!-- 4 included free -->
+<section class="slide dark" id="s4">
+  <img class="logo" src="assets/logo-white.png"><div class="pg">4/7 · Swipe →</div>
+  <div class="eb">Included free</div>
+  <h2>Everything inside your <span class="a">₹15,000.</span></h2>
+  <div class="row" style="top:560px"><div class="tick">✓</div><div class="d" style="font-size:40px">Custom design, not a template</div></div>
+  <div class="row" style="top:664px"><div class="tick">✓</div><div class="d" style="font-size:40px">1 year of high-speed cloud hosting</div></div>
+  <div class="row" style="top:768px"><div class="tick">✓</div><div class="d" style="font-size:40px">1 year of maintenance, issues fixed in 48 hours</div></div>
+  <div class="row" style="top:896px"><div class="tick">✓</div><div class="d" style="font-size:40px">Complete Google SEO + Search Console</div></div>
+  <div class="row" style="top:1000px"><div class="tick">✓</div><div class="d" style="font-size:40px">SSL security lock, mobile-friendly build</div></div>
+  <img class="v" src="assets/v-happy.png" style="left:790px;top:1130px;width:280px">
+  <div class="ft">vcreateofficial.com · @vcreatewebsites</div>
+</section>
+
+<!-- 5 steps -->
+<section class="slide light" id="s5">
+  <img class="logo" src="assets/logo-black.png"><div class="pg">5/7 · Swipe →</div>
+  <div class="eb">10 to 15 days</div>
+  <h2>From idea to live in <span class="a">7 steps.</span></h2>
+  <div style="position:absolute;left:104px;top:560px;width:3px;height:464px;background:var(--line)"></div>
+  <div class="row" style="top:540px"><span class="num">01</span><span class="d" style="font-size:38px">Discovery</span><span style="font-size:26px;color:var(--mute)">understand your business</span></div>
+  <div class="row" style="top:614px"><span class="num">02</span><span class="d" style="font-size:38px">Planning</span><span style="font-size:26px;color:var(--mute)">scope, timeline, milestones</span></div>
+  <div class="row" style="top:688px"><span class="num">03</span><span class="d" style="font-size:38px">Design</span><span style="font-size:26px;color:var(--mute)">layouts, visual direction</span></div>
+  <div class="row" style="top:762px"><span class="num">04</span><span class="d" style="font-size:38px">Development</span><span style="font-size:26px;color:var(--mute)">build, integrate, test</span></div>
+  <div class="row" style="top:836px"><span class="num">05</span><span class="d" style="font-size:38px">Review</span><span style="font-size:26px;color:var(--mute)">your feedback, revisions</span></div>
+  <div class="row" style="top:910px"><span class="num" style="color:var(--blue)">06</span><span class="d" style="font-size:38px;color:var(--blue)">Launch</span><span style="font-size:26px;color:var(--mute)">go live with confidence</span></div>
+  <div class="row" style="top:984px"><span class="num">07</span><span class="d" style="font-size:38px">Support</span><span style="font-size:26px;color:var(--mute)">maintenance and updates</span></div>
+  <img class="v" src="assets/v-excited.png" style="left:790px;top:1150px;width:280px">
+  <div class="ft">vcreateofficial.com · @vcreatewebsites</div>
+</section>
+
+<!-- 6 payment -->
+<section class="slide gry" id="s6">
+  <img class="logo" src="assets/logo-black.png"><div class="pg">6/7 · Swipe →</div>
+  <div class="eb">How you pay</div>
+  <h2><span class="a">₹15,000.</span> Fixed. Three milestones.</h2>
+  <div class="card" style="position:absolute;left:80px;top:560px;width:280px;height:340px;padding:34px 30px"><div class="d" style="font-size:78px;color:var(--blue)">50%</div><div class="d" style="font-size:52px;margin-top:10px">₹7,500</div><div style="font-size:26px;color:var(--mute);margin-top:16px;line-height:1.35">at kickoff, locks your start date</div></div>
+  <div class="card" style="position:absolute;left:400px;top:560px;width:280px;height:340px;padding:34px 30px"><div class="d" style="font-size:78px;color:var(--blue)">30%</div><div class="d" style="font-size:52px;margin-top:10px">₹4,500</div><div style="font-size:26px;color:var(--mute);margin-top:16px;line-height:1.35">after you approve the preview</div></div>
+  <div class="card" style="position:absolute;left:720px;top:560px;width:280px;height:340px;padding:34px 30px"><div class="d" style="font-size:78px;color:var(--blue)">20%</div><div class="d" style="font-size:52px;margin-top:10px">₹3,000</div><div style="font-size:26px;color:var(--mute);margin-top:16px;line-height:1.35">at launch and handover</div></div>
+  <div style="position:absolute;left:80px;top:940px;width:920px;font-size:29px;line-height:1.4;color:var(--char)"><b>Only extra:</b> your domain name, about ₹600 a year. We handle the setup.</div>
+  <div class="mono" style="position:absolute;left:80px;top:1020px;font-size:22px;color:var(--mute)">Quote VC-2026-ECOM-FULL-005 · fixed project fee</div>
+  <img class="v" src="assets/v-smile.png" style="left:790px;top:1130px;width:280px">
+  <div class="ft">vcreateofficial.com · @vcreatewebsites</div>
+</section>
+
+<!-- 7 CTA -->
+<section class="slide dark" id="s7">
+  <img class="logo" src="assets/logo-white.png"><div class="pg">7/7</div>
+  <div class="eb">Ready to sell online?</div>
+  <h1>Let's build your <span class="a">store.</span></h1>
+  <div style="position:absolute;left:80px;top:690px;background:var(--blue);color:#fff;font-family:'Space Grotesk';font-weight:600;font-size:34px;padding:28px 46px;border-radius:999px">DM us “WEBSITE”</div>
+  <div style="position:absolute;left:80px;top:830px;border:2px solid rgba(255,255,255,.35);color:#fff;font-family:'Space Grotesk';font-weight:600;font-size:30px;padding:24px 40px;border-radius:999px">WhatsApp +91 63636 04062</div>
+  <div style="position:absolute;left:84px;top:960px;font-size:27px;color:var(--mute-d)">vcreateofficial.com · @vcreatewebsites</div>
+  <div class="circle" style="left:620px;top:830px;width:700px;height:700px;background:#F3F4F6"></div>
+  <img class="v" src="assets/v-pose-pointing-you.png" style="left:640px;top:640px;width:520px">
+</section>
+</body></html>
