@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VCreate Swing Reel</title>
+<meta name="viewport" content="width=1080,height=1920">
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:600;src:url(assets/fonts/SpaceGrotesk-600.woff2) format("woff2")}
+:root{--ink:#111111;--paper:#FAFAF8;--grey:#F3F4F6;--line:#E3E5E9;--blue:#3867FF;--soft:#8EA6FF;--muted:#62666D}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#111;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter",sans-serif;color:var(--ink);
+  background:radial-gradient(ellipse 54% 47% at 50% 47%,#FAFAF8 0%,#F6F6F3 55%,#E7E8E6 100%)}
+.abs{position:absolute}
+.disp{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.035em;line-height:1.0;
+  -webkit-text-stroke:2px currentColor;text-transform:uppercase;white-space:nowrap}
+.it{font-family:"Inter",sans-serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-0.045em;
+  -webkit-text-stroke:0;color:var(--blue)}
+.mono{font-family:"JetBrains Mono",monospace}
+#handle{left:64px;top:186px;font-size:23px;color:#9a9da3;letter-spacing:.02em}
+/* act 1 + 2 text layers */
+.tl{left:0;width:1080px;text-align:center;will-change:clip-path}
+.tl .ln{display:block}
+.blue{color:var(--blue)}
+/* ball */
+.ball{position:absolute;left:0;top:0;width:62px;height:62px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#C4D1FF 0%,#6E8CFF 30%,#3867FF 62%,#1E3FB5 100%);will-change:transform}
+.ghost{filter:blur(4px)}
+#halo{left:0;top:0;width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,103,255,.55) 0%,rgba(56,103,255,.18) 35%,rgba(56,103,255,0) 68%)}
+#shadow{width:90px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(17,17,17,.28),rgba(17,17,17,0) 70%)}
+/* act 3 */
+#how{left:90px;top:236px;white-space:nowrap;text-transform:none}
+.step{left:190px;width:800px}
+.step .lab{font-size:25px;letter-spacing:.14em;color:var(--blue);opacity:.75;margin-bottom:10px}
+.step h3{font-family:"Space Grotesk";font-weight:600;font-size:84px;letter-spacing:-0.04em;line-height:1;white-space:nowrap;-webkit-text-stroke:1.5px currentColor}
+.step h3 .it{font-size:88px;font-weight:500;letter-spacing:-0.05em}
+.chip{display:inline-block;margin-top:26px;background:var(--ink);color:#fff;border-radius:18px;padding:22px 32px;font-size:32px;white-space:nowrap;position:relative}
+.chip .tx{position:absolute;left:32px;top:22px}
+.chip .full{visibility:hidden}
+.bubble{margin-top:26px;background:#fff;border-radius:22px;padding:24px 30px;font-size:32px;font-weight:500;line-height:1.35;width:720px;
+  box-shadow:0 14px 40px rgba(17,17,17,.10),0 2px 6px rgba(17,17,17,.06);position:relative}
+.bubble .full{visibility:hidden}.bubble .tx{position:absolute;left:30px;top:24px;width:660px}
+.card{margin-top:26px;background:var(--ink);color:#fff;border-radius:18px;padding:24px 32px 26px;width:720px;font-size:30px}
+.card .row{display:flex;justify-content:space-between}
+.card .bar{margin-top:16px;height:8px;border-radius:8px;background:rgba(255,255,255,.16);overflow:hidden}
+.card .bar i{display:block;height:100%;width:0;background:var(--soft);border-radius:8px}
+.cur{display:inline-block;width:3px;height:1em;background:currentColor;vertical-align:-0.12em;margin-left:2px}
+/* outro */
+#logo{left:50%;width:640px;margin-left:-320px}
+#pill{left:50%;white-space:nowrap;background:var(--ink);color:#fff;border-radius:999px;padding:30px 54px;font-size:42px;font-weight:600;letter-spacing:-0.01em}
+#pill .it{color:var(--soft);font-weight:600;font-size:46px;letter-spacing:-0.02em}
+#tag{left:0;width:1080px;text-align:center;font-size:25px;color:var(--muted);letter-spacing:.02em}
+#url{left:0;width:1080px;text-align:center;font-size:27px;color:var(--ink);font-weight:500}
+#vimg{left:50%;width:470px;margin-left:-235px}
+canvas#dark{position:absolute;left:0;top:0;pointer-events:none}
+svg#str{position:absolute;left:0;top:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="handle" class="abs mono">@vcreatewebsites</div>
+
+  <!-- act 1 text (beats) and act 2 text -->
+  <div id="t1" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <div id="t2" class="abs" style="left:0;top:0;width:1080px;height:1920px;opacity:0"></div>
+
+  <!-- act 3 -->
+  <div id="act3" class="abs" style="left:0;top:0;width:1080px;height:1920px;opacity:0">
+    <div id="how" class="abs disp" style="font-size:118px">how it <span class="it" style="font-size:128px">works</span></div>
+    <svg class="abs" id="tline" style="left:0;top:0" width="1080" height="1920">
+      <line id="tl-base" x1="112" x2="112" stroke="#D6D8DC" stroke-width="3"/>
+      <line id="tl-fill" x1="112" x2="112" stroke="#3867FF" stroke-width="4"/>
+    </svg>
+    <div id="nodes"></div>
+    <div id="s1" class="abs step"><div class="lab mono">STEP 01</div><h3>Tell us <span class="it">your idea</span></h3>
+      <div class="chip mono"><span class="full">✓ discovery call booked</span><span class="tx" id="c1"></span></div></div>
+    <div id="s2" class="abs step"><div class="lab mono">STEP 02</div><h3>We design <span class="it">your site</span></h3>
+      <div class="bubble"><span class="full">“Clean layouts. Your brand. You review.”</span><span class="tx" id="c2"></span></div></div>
+    <div id="s3" class="abs step"><div class="lab mono">STEP 03</div><h3>Go live <span class="it">on time</span></h3>
+      <div class="card mono"><div class="row"><span>yourbusiness.com</span><span id="pct">0%</span></div><div class="bar"><i id="fill"></i></div></div></div>
+  </div>
+
+  <!-- outro -->
+  <div id="outro" class="abs" style="left:0;top:0;width:1080px;height:1920px;opacity:0">
+    <img id="vimg" class="abs" src="assets/v-pose-pointing-you.png">
+    <img id="logo" class="abs" src="assets/logo-black.png">
+    <div id="tag" class="abs mono">Digital Experiences. Built for Growth.</div>
+    <div id="pill" class="abs">DM us <span class="it">“WEBSITE”</span> to get started</div>
+    <div id="url" class="abs mono">vcreateofficial.com</div>
+  </div>
+
+  <svg id="str" width="1080" height="1920"><line id="stringline" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg>
+  <canvas id="dark" width="1080" height="1920"></canvas>
+  <div id="halo" class="abs" style="opacity:0"></div>
+  <div id="shadow" class="abs" style="opacity:0"></div>
+  <div id="ghosts"></div>
+  <div id="ball" class="ball"></div>
+</div>
+
+<script>
+const W=1080,H=1920;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ss=(a,b,t)=>{t=clamp((t-a)/(b-a));return t*t*(3-2*t)};
+const eo3=t=>1-Math.pow(1-clamp(t),3);
+const eio=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const eoBack=t=>{t=clamp(t);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const $=id=>document.getElementById(id);
+
+/* ---------- content ---------- */
+const BEATS=[
+ ['YOUR SHOP','IS OPEN.'],
+ ['NO WEBSITE.','NO <span class="blue">TRUST.</span>'],
+ ['ONLY ON','INSTAGRAM?'],
+ ['OR ONLY ON','WHATSAPP?'],
+ ['WE FIX','<span class="blue">THAT.</span>'],
+];
+const TEXT_Y=860, SZ=134;
+
+/* ---------- build act 1 layers ---------- */
+const t1=$('t1');
+const beatEls=BEATS.map(b=>{
+  const d=document.createElement('div');d.className='tl abs disp';
+  d.style.cssText=`top:${TEXT_Y-SZ}px;font-size:${SZ}px;height:${SZ*2}px`;
+  d.innerHTML=b.map(l=>`<span class="ln">${l}</span>`).join('');
+  t1.appendChild(d);return d;
+});
+/* act 2 text */
+const t2=$('t2');
+const T2=document.createElement('div');T2.className='tl abs disp';
+T2.style.cssText=`top:${1010-SZ*1.5}px;font-size:${SZ}px`;
+T2.innerHTML=`<span class="ln">WE BUILD</span><span class="ln">WEBSITES</span><span class="ln"><span class="it" style="font-size:${SZ*1.12}px">that grow.</span></span>`;
+t2.appendChild(T2);
+
+/* ---------- pendulum ---------- */
+const PX=540,PY=-300,L=1230;
+const AMP=Math.asin(660/L);
+const E0=0.95;                        // extremes at 0.95+k
+const theta=t=>-AMP*Math.cos(Math.PI*(t+0.05));
+const pend=t=>{const a=theta(t);return {x:PX+L*Math.sin(a),y:PY+L*Math.cos(a)}};
+
+/* ---------- act 3 geometry ---------- */
+const NODE_X=112, STEPY=[470,740,1010];       // y of step label top
+const NODEY=STEPY.map(y=>y+74);
+const tb=$('tl-base'),tf=$('tl-fill');
+const nodesEl=$('nodes');
+const nodeEls=NODEY.map(y=>{const n=document.createElement('div');n.className='abs';
+  n.style.cssText=`left:${NODE_X-12}px;top:${y-12}px;width:24px;height:24px;border-radius:50%;background:#FAFAF8;border:3px solid #C9CCD2`;
+  nodesEl.appendChild(n);return n});
+tb.setAttribute('y1',NODEY[0]);tb.setAttribute('y2',NODEY[2]);
+
+/* ---------- typing ---------- */
+const C1='discovery call booked';
+const C2='“Clean layouts. Your brand. You review.”';
+const typeAt=(s,t0,cps,t)=>{const n=Math.floor(clamp((t-t0)*cps,0,s.length));return s.slice(0,n)};
+const TYPE={ c1:{t0:10.55,cps:20}, c2:{t0:12.45,cps:30} };
+/* progress */
+const P0=14.95,P1=16.0;
+
+/* ---------- timeline events (shared with audio) ---------- */
+const TL={dark0:4.95,dark1:5.8,coneOn:5.9,fill:8.0,out2:9.4,
+  s1:10.0,s2:11.95,s3:14.35,end3:16.5,logo:16.65,drop:17.25,pill:17.55,fin:18.4};
+
+/* ---------- ball path ---------- */
+function ballState(t){
+  let x,y,sx=1,sy=1;
+  if(t<5.45){const p=pend(t);x=p.x;y=p.y}
+  else if(t<TL.fill+0.0){
+    const pc=pend(5.45); // bottom center
+    const k=eio((t-5.45)/0.55);
+    x=lerp(pc.x,540,k);y=lerp(pc.y,560,k);
+    if(t>=TL.fill-0.0){}
+  }else if(t<9.45){
+    x=540;y=560+Math.sin((t-8)*3)*5;
+    const pulse=clamp(1-(t-TL.fill)/0.4);sx=sy=1+0.28*pulse*pulse;
+  }else if(t<10.05){
+    const k=eio((t-9.45)/0.6);
+    const x0=540,y0=560+Math.sin((9.45-8)*3)*5, x1=NODE_X,y1=NODEY[0];
+    x=lerp(x0,x1,k);y=lerp(y0,y1,k)-Math.sin(k*Math.PI)*90;
+  }else if(t<TL.s2-0.35){x=NODE_X;y=NODEY[0]}
+  else if(t<TL.s2+0.05){const k=eio((t-(TL.s2-0.35))/0.4);x=NODE_X;y=lerp(NODEY[0],NODEY[1],k)}
+  else if(t<TL.s3-0.35){x=NODE_X;y=NODEY[1]}
+  else if(t<TL.s3+0.05){const k=eio((t-(TL.s3-0.35))/0.4);x=NODE_X;y=lerp(NODEY[1],NODEY[2],k)}
+  else if(t<TL.end3+0.05){x=NODE_X;y=NODEY[2]}
+  else if(t<TL.drop){ // rise to top-centre, then fall
+    const rise=eio((t-(TL.end3+0.05))/0.45);
+    if(t<TL.drop-0.45){x=lerp(NODE_X,540,rise);y=lerp(NODEY[2],-90,rise)}
+    else{x=540;y=-90;}
+    if(t>=TL.drop-0.45){const k=clamp((t-(TL.drop-0.45))/0.45);y=lerp(-90,REST_Y,k*k)}
+  }else{
+    // landed: squash, bounce, then hover
+    const dt=t-TL.drop;x=540;
+    const b=dt<0.5?Math.abs(Math.cos(dt*Math.PI*2.4))*Math.exp(-dt*7)*70:0;
+    y=REST_Y-b;
+    if(dt<0.14){const k=dt/0.14;sy=lerp(0.5,1.0,eo3(k));sx=lerp(1.5,1.0,eo3(k));y=REST_Y+(1-sy)*25}
+    else if(dt>0.55){y=REST_Y+Math.sin((dt-0.55)*3.2)*7}
+  }
+  return {x,y,sx,sy};
+}
+const REST_Y=300;
+const ball=$('ball'),ghosts=$('ghosts');
+const GN=6;const gEls=[];for(let i=0;i<GN;i++){const g=document.createElement('div');g.className='ball ghost';ghosts.appendChild(g);gEls.push(g)}
+
+/* ---------- dark canvas ---------- */
+const cv=$('dark'),cx=cv.getContext('2d');
+function drawDark(t,bs){
+  cx.clearRect(0,0,W,H);
+  if(t<TL.dark0||t>=TL.fill){return}
+  cx.globalCompositeOperation='source-over';cx.filter='none';
+  if(t<TL.dark1){
+    const edge=t<5.45?pend(t).x+150:lerp(pend(5.45).x+150,-420,eio((t-5.45)/(TL.dark1-5.45)));
+    cx.fillStyle='#111';cx.beginPath();
+    cx.moveTo(edge,0);cx.lineTo(W+400,0);cx.lineTo(W+400,H);cx.lineTo(edge+70,H);cx.closePath();cx.fill();
+    return;
+  }
+  cx.fillStyle='#111111';cx.fillRect(0,0,W,H);
+  if(t<TL.coneOn)return;
+  // lamp cone
+  const ax=540,ay=560;
+  const u=t-TL.coneOn;
+  let psi,h;
+  if(u<1.1){const k=eio(u/1.1);psi=lerp(58,-46,k);h=12}
+  else if(u<1.9){const k=eio((u-1.1)/0.8);psi=lerp(-46,2,k);h=lerp(12,22,k)}
+  else{psi=2;h=lerp(22,86,eio((u-1.9)/0.2))}
+  const R=3600,rad=a=>a*Math.PI/180;
+  const cone=(hh,alpha)=>{
+    const a1=rad(psi-hh),a2=rad(psi+hh);
+    const g=cx.createRadialGradient(ax,ay,10,ax,ay,2200);
+    g.addColorStop(0,`rgba(0,0,0,${alpha})`);g.addColorStop(.55,`rgba(0,0,0,${alpha*.92})`);g.addColorStop(1,`rgba(0,0,0,${alpha*.7})`);
+    cx.fillStyle=g;cx.beginPath();cx.moveTo(ax,ay);
+    const steps=12;
+    for(let i=0;i<=steps;i++){const a=lerp(a1,a2,i/steps);cx.lineTo(ax+R*Math.sin(a),ay+R*Math.cos(a))}
+    cx.closePath();cx.fill();
+  };
+  cx.globalCompositeOperation='destination-out';
+  cx.filter='blur(14px)';
+  cone(Math.min(88,h*1.9),0.22);
+  cone(h,1);
+  // final bloom
+  if(u>1.9){const q=clamp((u-1.9)/0.1);const r=q*2600;
+    const g=cx.createRadialGradient(ax,ay,0,ax,ay,r+1);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.85,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');
+    cx.fillStyle=g;cx.beginPath();cx.arc(ax,ay,r+1,0,7);cx.fill()}
+  cx.filter='none';cx.globalCompositeOperation='source-over';
+}
+
+/* ---------- main seek ---------- */
+const stringEl=$('stringline'),halo=$('halo'),shadow=$('shadow');
+function setBall(el,b,op,blur){
+  el.style.transform=`translate(${b.x-31}px,${b.y-31}px) scale(${b.sx},${b.sy})`;
+  if(op!==undefined)el.style.opacity=op;
+}
+function seek(t){
+  /* ---- beats (act 1) ---- */
+  beatEls.forEach((el,j)=>{
+    let clip='inset(0 0 0 0)',op=1;
+    if(j===0){ if(t>=E0){const s=E0, n=1; /* old layer, covered by beat 1 */ } }
+    if(j>=1){
+      const s=E0+(j-1),e=s+1,dir=(j%2===1)?-1:1;       // j odd: right->left
+      const bx=pend(clamp(t,s,e)).x;
+      if(t<s){op=0}
+      else if(t<e){ clip= dir>0?`inset(-40px ${W-bx}px -40px 0)`:`inset(-40px 0 -40px ${bx}px)` }
+    }
+    // old layer clipped as next beat sweeps
+    if(j<BEATS.length-1){
+      const s=E0+j,e=s+1,dir=((j+1)%2===1)?-1:1;
+      if(t>=e)op=0;
+      else if(t>=s){const bx=pend(t).x;clip=dir>0?`inset(-40px 0 -40px ${bx}px)`:`inset(-40px ${W-bx}px -40px 0)`;}
+    }
+    el.style.opacity=op;el.style.clipPath=clip;
+  });
+  const act1=t<TL.dark1+0.01;
+  t1.style.display=act1?'block':'none';
+
+  /* ---- act 2 text ---- */
+  const on2=t>=TL.dark1&&t<TL.out2+0.6;
+  t2.style.opacity=on2?1:0;
+  const k2=clamp((t-TL.out2)/0.5);
+  T2.style.transform=`translateY(${-60*eo3(k2)}px)`;T2.style.opacity=1-eo3(k2);
+  T2.style.filter=`blur(${k2*10}px)`;
+  document.getElementById('handle').style.color=(t>=TL.dark0+0.3&&t<TL.fill)?'#3a3d42':'#9a9da3';
+
+  /* ---- act 3 ---- */
+  const a3=t>=TL.out2+0.1&&t<TL.end3+0.6;
+  const A3=$('act3');A3.style.opacity=a3?1:0;
+  if(a3){
+    const kin=eo3((t-(TL.out2+0.1))/0.5);
+    $('how').style.opacity=kin;$('how').style.transform=`translateY(${(1-kin)*40}px)`;
+    const S=[TL.s1,TL.s2,TL.s3];
+    ['s1','s2','s3'].forEach((id,i)=>{
+      const el=$(id);const kk=eoBack((t-S[i])/0.5);
+      el.style.top=STEPY[i]+'px';
+      let op=clamp((t-S[i])/0.3);
+      const next=S[i+1];
+      if(next&&t>next)op=lerp(1,0.38,ss(next,next+0.45,t));
+      el.style.opacity=op;el.style.transform=`translateY(${(1-clamp(kk,0,1.1))*36}px)`;
+    });
+    // chips reveal
+    const chip1=document.querySelector('#s1 .chip'),bub=document.querySelector('#s2 .bubble'),card=document.querySelector('#s3 .card');
+    chip1.style.opacity=clamp((t-(TYPE.c1.t0-0.25))/0.2);
+    bub.style.opacity=clamp((t-(TYPE.c2.t0-0.25))/0.2);
+    card.style.opacity=clamp((t-(P0-0.5))/0.25);
+    let s1=typeAt(C1,TYPE.c1.t0,TYPE.c1.cps,t);
+    const done1=s1.length===C1.length;
+    $('c1').innerHTML=done1?'<span style="color:#8EA6FF">✓</span> '+C1:s1+(Math.floor(t*3)%2===0?'<span class="cur"></span>':'');
+    let s2=typeAt(C2,TYPE.c2.t0,TYPE.c2.cps,t);
+    $('c2').innerHTML=s2+(s2.length<C2.length&&Math.floor(t*3)%2===0?'<span class="cur"></span>':'');
+    const pp=clamp((t-P0)/(P1-P0));const pe=eio(pp);
+    $('fill').style.width=(pe*99)+'%';
+    const done3=t>=P1+0.1;
+    $('pct').innerHTML=done3?'<span style="color:#8EA6FF">✓ live</span>':Math.round(pe*99)+'%';
+    if(done3)$('fill').style.width='100%';
+    // timeline line + nodes
+    const bs=ballState(t);
+    tb.setAttribute('opacity',clamp((t-S[0]+0.2)/0.3));
+    const fy=clamp(bs.y,NODEY[0],NODEY[2]);
+    tf.setAttribute('y1',NODEY[0]);tf.setAttribute('y2',t>=S[0]?fy:NODEY[0]);
+    nodeEls.forEach((n,i)=>{n.style.opacity=clamp((t-S[i]+0.25)/0.25);
+      const reached=bs.y>=NODEY[i]-2&&t>=S[i];
+      n.style.borderColor=reached?'#3867FF':'#C9CCD2';n.style.background=reached?'#3867FF':'#FAFAF8';
+    });
+    // blur-out at end
+    const ko=ss(TL.end3,TL.end3+0.5,t);
+    A3.style.filter=`blur(${ko*14}px)`;A3.style.opacity=(a3?1:0)*(1-ko);
+    A3.style.transform=`translateY(${-ko*40}px)`;
+  }
+
+  /* ---- outro ---- */
+  const o=t>=TL.logo;
+  const O=$('outro');O.style.opacity=o?1:0;
+  if(o){
+    const kl=eio((t-TL.logo)/0.55);
+    const lg=$('logo');lg.style.top='400px';
+    lg.style.clipPath=`inset(0 ${(1-kl)*100}% 0 0)`;
+    $('tag').style.top='525px';$('tag').style.opacity=ss(TL.logo+0.4,TL.logo+0.8,t);
+    // pill
+    const kp=eoBack((t-TL.pill)/0.5);const pill=$('pill');
+    pill.style.top='630px';pill.style.opacity=clamp((t-TL.pill)/0.15);
+    pill.style.transform=`translateX(-50%) scale(${lerp(0.6,1,clamp(kp,0,1.15))})`;
+    $('url').style.top='790px';$('url').style.opacity=ss(TL.pill+0.5,TL.pill+0.9,t);
+    // V
+    const kv=eoBack((t-(TL.pill+0.15))/0.6);const v=$('vimg');
+    v.style.top='850px';
+    v.style.opacity=clamp((t-(TL.pill+0.15))/0.2);
+    v.style.transform=`translateY(${(1-clamp(kv,0,1.1))*160}px)`;
+  }
+
+  /* ---- string ---- */
+  let sOp=0,x1=PX,y1=PY,x2=0,y2=0;
+  const bs=ballState(t);
+  if(t<5.45){sOp=1;x2=bs.x;y2=bs.y}
+  else if(t<5.95){const k=eio((t-5.45)/0.5);sOp=1;x2=bs.x;y2=bs.y;y1=lerp(PY,bs.y,k);x1=lerp(PX,bs.x,k)}
+  stringEl.setAttribute('x1',x1);stringEl.setAttribute('y1',y1);stringEl.setAttribute('x2',x2);stringEl.setAttribute('y2',y2);
+  stringEl.style.opacity=sOp;
+
+  /* ---- dark ---- */
+  drawDark(t,bs);
+
+  /* ---- ball + ghosts + halo ---- */
+  const g=ss(5.0,5.5,t)-ss(TL.fill-0.15,TL.fill+0.05,t);
+  const bb=bs;
+  ball.style.boxShadow=g>0.05?`0 0 ${30+60*g}px rgba(56,103,255,${.45+.4*g})`:`0 10px 16px rgba(17,17,17,.28)`;
+  setBall(ball,bb,1);
+  halo.style.opacity=g;halo.style.transform=`translate(${bb.x-450}px,${bb.y-450}px)`;
+  // ghosts (motion trail)
+  const moving=t<TL.dark1+0.6||(t>9.4&&t<10.1)||(t>TL.s2-0.35&&t<TL.s2+0.05)||(t>TL.s3-0.35&&t<TL.s3+0.05)||(t>TL.end3&&t<TL.drop+0.05);
+  gEls.forEach((el,i)=>{
+    const b2=ballState(t-(i+1)*0.016);
+    const d=Math.hypot(b2.x-bb.x,b2.y-bb.y);
+    el.style.opacity=moving&&d>6?Math.max(0,(0.42-i*0.065)):0;
+    el.style.transform=`translate(${b2.x-31}px,${b2.y-31}px) scale(${b2.sx},${b2.sy})`;
+    el.style.boxShadow='none';
+  });
+  // ground shadow in outro
+  const so=(t>=TL.drop-0.15)?1:0;
+  shadow.style.opacity=so*ss(TL.drop-0.15,TL.drop+0.1,t)*0.9;
+  shadow.style.transform=`translate(${540-45}px,${REST_Y+50}px) scale(${1-Math.min(1,(REST_Y-bb.y)/300)*0.3})`;
+}
+window.seek=seek;
+window.TL=TL;
+document.fonts.ready.then(()=>{seek(0);window.__ready=true});
+</script>
+</body>
+</html>
