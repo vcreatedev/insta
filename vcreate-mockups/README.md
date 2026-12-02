@@ -8,3 +8,7 @@ Generated with chat-image (gpt-image-2.5, high quality), cleaned (glow halos rem
 - `demo/`: a working laptop + phone mockup with clearly labelled **placeholder** screens. Replace the screens with real client screenshots (consent first).
 
 Rules: no AI-drawn text, logos or prices; real work only; consent before showing client material.
+
+## Ready-made mockups (`posts/`, 1080×1350, website palette, rendered at 2x)
+01 website showcase (laptop + phone) · 02 result views · 03 search → website → WhatsApp diagram · 04 seven-step client journey · 05 six packages (exact brand-book prices) · 06 what every package includes + 50/30/20 · 07 testimonial card · 08 offer/festival banner · 09 contact block with QR.
+Edit the `.html` and re-render. Anything in `[square brackets]` is a placeholder and must be replaced with real, approved content (01 phone screen, 02, 07, 08). The laptop screen in 01 is VCreate's own site.
