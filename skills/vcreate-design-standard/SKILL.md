@@ -14,7 +14,7 @@ In one second a stranger must be able to say: **what is this** (headline), **why
 1. **One message, one focal point.** Three hierarchy levels at most: headline (hero), one supporting element, one CTA. Everything else is removed.
 2. **Word budget.** Headline 6 words (8 max). Support line 12 words max. Carousel slide 20 words max. No paragraphs.
 3. **Size.** Headline at least 110px on a 1080×1350 canvas (about 8% of height). No text under 28px except a tiny footer. It must still read in a 270px-wide feed thumbnail.
-4. **Contrast.** Headline text 7:1 or better, all other text 4.5:1 minimum (check with `tools/design-check.py --pairs`). Accent colour on one element only.
+4. **Contrast.** Neutral headline text 7:1 or better. Accent-coloured hero text at 100px or larger needs 4.5:1 minimum, and all other text 4.5:1 minimum (check with `tools/design-check.py --pairs`; darken or brighten the accent until it passes, for example Netflix-style red `#FF4D55` on `#141414` is 5.7:1 but `#E50914` is only 3.8:1). Accent colour on one element only.
 5. **Colour discipline (60-30-10).** About 60% neutral base, 30% surface or secondary, 10% accent. Use a curated preset (see vcreate-brand: Apple-style, Netflix-style, Google-style). Never random hues. Hierarchy must survive in grayscale.
 6. **Type.** One family (two at most), two weights, tight tracking on big type (-0.03 to -0.045em), line height about 1.0 for headlines and 1.4 for body. Left-aligned. No decorative fonts.
 7. **Layout.** 72px margins on a 1080 canvas, an 8px spacing scale, one left edge, at least 35% empty space, group related items by proximity and separate groups by clearly larger gaps. Consistent corner radius.
