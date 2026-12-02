@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>VCreate E-commerce Showcase</title>
+<meta name="viewport" content="width=1080,height=1920">
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:600;src:url(assets/fonts/SpaceGrotesk-600.woff2) format("woff2")}
+:root{--ink:#111;--paper:#FAFAF8;--grey:#F3F4F6;--blue:#3867FF;--soft:#8EA6FF;--mute:#62666D;--line:#E3E5E9}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#111;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:var(--ink);
+ background:radial-gradient(ellipse 58% 48% at 50% 40%,#FAFAF8 0%,#F5F5F2 55%,#E6E7E5 100%)}
+.abs{position:absolute}.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.d{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.03em;-webkit-text-stroke:1.2px currentColor;line-height:1.02}
+.it{font-family:Inter,sans-serif;font-style:italic;font-weight:500;letter-spacing:-0.04em;-webkit-text-stroke:0;color:var(--blue)}
+.mono{font-family:"JetBrains Mono",monospace}
+#handle{left:64px;top:186px;font-size:23px;color:#9a9da3}
+/* devices */
+#dev{left:0;top:0;width:1080px;height:1920px}
+#win{left:60px;top:205px;width:960px;height:600px;border-radius:22px;background:#fff;overflow:hidden;
+ box-shadow:0 40px 90px rgba(17,17,17,.18),0 6px 16px rgba(17,17,17,.08);border:1px solid var(--line)}
+#bar{position:absolute;left:0;top:0;width:100%;height:46px;background:#EEEFF1;border-bottom:1px solid var(--line)}
+#bar i{position:absolute;top:17px;width:12px;height:12px;border-radius:50%;background:#C9CCD2}
+#addr{position:absolute;left:110px;right:110px;top:8px;height:30px;border-radius:15px;background:#fff;font-size:17px;color:#4a4d54;display:flex;align-items:center;justify-content:center}
+#wscr{position:absolute;left:0;top:46px;width:960px;height:554px;object-fit:cover;object-position:top;background:#fff}
+#ph{left:826px;top:560px;width:196px;height:424px;border-radius:34px;background:#111;padding:8px;
+ box-shadow:0 30px 70px rgba(17,17,17,.28),0 4px 12px rgba(17,17,17,.12)}
+#pscr{width:100%;height:100%;border-radius:27px;object-fit:cover;object-position:top;background:#fff;display:block}
+#notch{position:absolute;left:68px;top:14px;width:60px;height:14px;border-radius:8px;background:#111}
+#chip{left:60px;top:832px;height:54px;padding:0 24px 0 20px;border-radius:27px;background:#fff;border:1.5px solid var(--line);
+ display:flex;align-items:center;gap:14px;font-size:25px;color:var(--ink);white-space:nowrap}
+#chip b{width:14px;height:14px;border-radius:50%;background:var(--blue);display:block}
+#chip span{color:var(--mute)}
+/* cards */
+.card{position:absolute;left:60px;width:570px}
+.big{font-size:70px}
+.lab{font-size:23px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:14px}
+#price{font-size:150px;letter-spacing:-0.05em;line-height:1}
+.sub{font-size:31px;color:var(--mute);margin-top:12px;font-weight:500;line-height:1.3}
+.ck{position:absolute;left:60px;height:56px;padding:0 24px 0 12px;border-radius:28px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;font-family:"Space Grotesk";font-weight:600;font-size:31px;white-space:nowrap}
+.ck u{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:21px;text-decoration:none;font-weight:700}
+.vb{position:absolute;left:650px;top:990px;width:370px;height:370px;object-fit:contain;transform-origin:50% 90%}
+/* CTA */
+#cta{opacity:0}
+#logo{left:50%;width:520px;margin-left:-260px;top:300px}
+#wa{left:50%;margin-left:-440px;width:880px;top:520px;background:var(--blue);color:#fff;border-radius:999px;padding:38px 0;text-align:center;font-family:"Space Grotesk";font-weight:600;font-size:56px;letter-spacing:-0.02em;white-space:nowrap}
+#wa small{display:block;font-size:24px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:8px;font-family:Inter}
+#ctaq{left:60px;top:760px;width:520px;font-size:54px}
+#dom{left:60px;top:1010px;font-size:24px;color:var(--mute);line-height:1.5}
+#url{left:60px;top:1100px;font-size:27px;font-weight:500}
+#vfull{left:560px;top:690px;width:470px}
+</style></head><body>
+<div id="stage">
+ <div id="handle" class="abs mono">@vcreatewebsites</div>
+
+ <div id="dev" class="layer">
+  <div id="win" class="abs"><div id="bar"><i style="left:20px"></i><i style="left:42px"></i><i style="left:64px"></i><div id="addr" class="mono"><span id="addrt"></span></div></div><img id="wscr"></div>
+  <div id="ph" class="abs"><div id="notch"></div><img id="pscr"></div>
+  <div id="chip" class="abs"><b></b><div class="mono" id="chipn"></div><span class="mono" id="chipc"></span></div>
+ </div>
+
+ <div id="cards" class="layer"></div>
+
+ <div id="vbusts" class="layer">
+  <img class="vb" data-k="happy" src="assets/v-happy.png"><img class="vb" data-k="excited" src="assets/v-excited.png">
+  <img class="vb" data-k="smirk" src="assets/v-smirk.png"><img class="vb" data-k="surprised" src="assets/v-surprised.png">
+  <img class="vb" data-k="thinking" src="assets/v-thinking.png">
+ </div>
+
+ <div id="cta" class="layer">
+  <img id="logo" class="abs" src="assets/logo-black.png">
+  <div id="wa" class="abs"><small>WhatsApp</small>+91 63636 04062</div>
+  <div id="ctaq" class="abs d">Budget lo <span class="it">website</span> kosam chustunnara?</div>
+  <div id="dom" class="abs mono">Domain extra:<br>about ₹600 a year</div>
+  <div id="url" class="abs mono">vcreateofficial.com</div>
+  <img id="vfull" class="abs" src="assets/v-pose-pointing-you.png">
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const lerp=(a,b,t)=>a+(b-a)*t;
+const ss=(a,b,t)=>{t=clamp((t-a)/(b-a));return t*t*(3-2*t)};
+const eo3=t=>1-Math.pow(1-clamp(t),3);
+const eoBack=t=>{t=clamp(t);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const REC=new URLSearchParams(location.search).get('rec')||'';
+const SITES=[['mayuri','mayurigoldcovering.in'],['nooni','noonioils.com'],['mirea','mireajewels.in'],['nutira','nutirafoods.com'],['aarvi','aarvipremiumsarees.com'],['vsn','vsnvastraa.com']];
+/* ---- timeline: edit these (or load timing.json) to retime to the voice ---- */
+let TL={site:3.3,devOut:19.9,cta:20.5,end:25.6,
+ cards:[[0,4.5],[4.7,8.7],[8.9,12.9],[13.1,18.5],[18.7,20.4]],
+ checks:[13.2,14.35,15.3,16.2,17.1],
+ price:[4.95,5.95],
+ vcut:[[0,'happy'],[4.7,'excited'],[8.9,'smirk'],[13.1,'happy'],[18.7,'excited']]};
+window.TL=TL;
+/* ---- cards ---- */
+const cards=$('cards');const mk=(html,css='')=>{const d=document.createElement('div');d.className='card';d.style.cssText=css;d.innerHTML=html;cards.appendChild(d);return d};
+const C=[
+ mk('<div class="lab mono">Complete E-commerce</div><div class="d big">Budget lo<br>e-commerce?</div><div class="sub" style="font-size:40px;color:var(--ink);font-weight:600;margin-top:18px">Completely <span class="it" style="font-size:44px">custom design.</span></div>','top:925px'),
+ mk('<div class="lab mono">Complete E-commerce</div><div id="price" class="d">₹0</div><div class="sub">Full store with<br>online payments</div>','top:925px'),
+ mk('<div class="lab mono">Custom CMS admin</div><div class="d big" style="font-size:64px">Change <span class="it" style="font-size:68px">every corner</span><br>yourself.</div>','top:925px'),
+ mk('','top:925px;height:380px'),
+ mk('<div class="lab mono">Go live in</div><div class="d" style="font-size:96px;letter-spacing:-0.045em">10 to 15<br>days</div>','top:925px')];
+const CHK=['Online payments','SEO','Mobile friendly','Free deployment','1 year service + maintenance'].map((t,i)=>{
+  const d=document.createElement('div');d.className='ck';d.style.top=(925+i*66)+'px';d.innerHTML=`<u>✓</u>${t}`;cards.appendChild(d);return d});
+const vbs=[...document.querySelectorAll('.vb')];
+/* ---- images ---- */
+const wscr=$('wscr'),pscr=$('pscr');
+async function setSrc(img,src){if(img.dataset.s===src)return;img.dataset.s=src;img.src=src;try{await img.decode()}catch{}}
+async function seek(t){
+  const k=Math.min(SITES.length-1,Math.floor(t/TL.site)),lt=t-k*TL.site,f=Math.min(131,Math.round(Math.max(0,lt)*30));
+  const n=String(f).padStart(4,'0');
+  await Promise.all([setSrc(wscr,`${REC}/${SITES[k][0]}-desktop/${n}.jpg`),setSrc(pscr,`${REC}/${SITES[k][0]}-mobile/${n}.jpg`)]);
+  $('addrt').textContent='🔒  '+SITES[k][1];$('chipn').textContent=SITES[k][1];$('chipc').textContent=String(k+1).padStart(2,'0')+' / 06';
+  /* device group: entrance on each site switch, exit before CTA */
+  const dev=$('dev');const sw=eo3(lt/0.32);
+  const out=ss(TL.devOut,TL.devOut+0.5,t);
+  dev.style.opacity=(t<0.05?1:clamp(lt/0.12+0.0))*(1-out);
+  dev.style.transform=`translateY(${(k===0&&t<0.4?0:(1-sw)*26)-out*60}px) scale(${lerp(0.985,1,sw)})`;
+  /* cards */
+  C.forEach((el,i)=>{const [a,b]=TL.cards[i];const inn=eoBack((t-a)/0.45),o=ss(b-0.3,b,t);
+    el.style.opacity=(t<a?0:1)*(1-o)*(i===0&&t<0.05?1:clamp((t-a)/0.12));
+    el.style.transform=`translateY(${(1-clamp(inn,0,1.1))*40}px)`});
+  if(true){const [a,b]=TL.cards[3];CHK.forEach((el,i)=>{const s=TL.checks[i];const inn=eoBack((t-s)/0.4);
+    el.style.opacity=clamp((t-s)/0.1)*(1-ss(b-0.3,b,t));el.style.transform=`translateX(${(1-clamp(inn,0,1.1))*-120}px)`})}
+  const pp=eo3((t-TL.price[0])/(TL.price[1]-TL.price[0]));$('price').textContent='₹'+(Math.round(15000*pp/100)*100).toLocaleString('en-IN');
+  /* V bust */
+  let key=null,since=0;for(const [ts,kk] of TL.vcut)if(t>=ts){key=kk;since=t-ts}
+  const showV=t<TL.devOut+0.2;
+  vbs.forEach(el=>{if(el.dataset.k!==key||!showV){el.style.opacity=0;return}
+    const pop=eoBack(since/0.4);el.style.opacity=t<0.05?1:clamp(since/0.1)*(1-ss(TL.devOut-0.1,TL.devOut+0.3,t));
+    el.style.transform=`translateY(${Math.sin(t*4)*5+(1-clamp(pop,0,1.1))*90}px) rotate(${(1-clamp(since/0.5))*(el.dataset.k==='excited'?-4:3)}deg) scale(${lerp(0.88,1,clamp(pop,0,1.1))})`});
+  /* CTA */
+  const cta=$('cta');cta.style.opacity=t>=TL.cta?1:0;
+  if(t>=TL.cta){const u=t-TL.cta;
+    $('logo').style.opacity=eo3(u/0.4);$('logo').style.transform=`translateY(${(1-eo3(u/0.5))*-30}px)`;
+    const w=eoBack((u-0.2)/0.5);$('wa').style.opacity=clamp((u-0.2)/0.12);$('wa').style.transform=`scale(${lerp(0.7,1,clamp(w,0,1.12))})`;
+    const q=eo3((u-0.7)/0.5);$('ctaq').style.opacity=q;$('ctaq').style.transform=`translateY(${(1-q)*30}px)`;
+    const d=eo3((u-1.5)/0.5);$('dom').style.opacity=d;$('url').style.opacity=d;
+    const v=eoBack((u-0.5)/0.6);$('vfull').style.opacity=clamp((u-0.5)/0.15);$('vfull').style.transform=`translateY(${(1-clamp(v,0,1.1))*220+(u>1.2?Math.sin(u*3)*5:0)}px)`;
+    const pulse=u>1.2?1+0.018*Math.sin((u-1.2)*5):1;$('wa').style.transform=`scale(${lerp(0.7,1,clamp(w,0,1.12))*pulse})`;}
+}
+window.seek=seek;
+document.fonts.ready.then(()=>{seek(0).then(()=>window.__ready=true)});
+</script></body></html>
