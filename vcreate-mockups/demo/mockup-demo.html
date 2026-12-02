@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>VCreate mockup demo</title>
+<style>
+*{margin:0;box-sizing:border-box} html,body{width:1080px;height:1350px;background:#F3F4F6;overflow:hidden}
+.dev{position:absolute}
+.dev .scr{position:absolute;overflow:hidden;background:#fff}
+.dev .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.dev>img.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<body>
+<!-- laptop 1536x1024, screen rect 315,119 -> 1222,686 -->
+<div class="dev" style="left:-30px;top:120px;width:1140px;height:760px">
+  <div class="scr" style="left:20.3%;top:11.4%;width:59.5%;height:56.0%"><img src="shots/desktop.png"></div>
+  <img class="frame" src="../library/devices/laptop-blank.png">
+</div>
+<!-- phone 1024x1536, screen rect 228,128 -> 795,1396 -->
+<div class="dev" style="left:650px;top:700px;width:380px;height:570px">
+  <div class="scr" style="left:22.0%;top:8.1%;width:56.0%;height:83.1%;border-radius:36px"><img src="shots/mobile.png"></div>
+  <img class="frame" src="../library/devices/phone-blank.png">
+</div>
