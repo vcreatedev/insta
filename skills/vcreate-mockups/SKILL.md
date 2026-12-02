@@ -5,13 +5,15 @@ description: Create the supporting images for VCreate content (device mockups of
 
 # /vcreate-mockups: VCreate supporting images
 
+> **No pricing anywhere:** no prices, "fixed price", quotes, discounts or payment splits on any image.
+
 One visual per post: **V (v-character) or a needed image, never both.** This skill makes the "needed image". Load **vcreate-brand** for colours, fonts, logo and prices, and **chat-image** for the generation tool. Posters themselves are laid out with **vcreate-poster**.
 
 Grade every finished image with **vcreate-design-standard** (ship at 90+).
 
 ## Golden rules
 1. **Text, logos, prices and real screens are never AI-generated.** Build them in HTML or Figma (Space Grotesk and Inter, the official logo files, exact prices from `vcreate-brand/references/brand-book.md`). AI makes only scenes, icons, illustrations and blank-screen devices.
-2. **Real work only.** No invented clients, results, reviews, prices or stats. Use the client's real, approved material or a clear `[placeholder]`.
+2. **Real work only.** No prices anywhere (owner rule), no invented clients, results, reviews or stats. Use the client's real, approved material or a clear `[placeholder]`.
 3. **Consent first.** Get permission before showing a client name, review, photo, message or screenshot. Note the approval in the file name or a `README` beside the output.
 4. **One image, one idea,** understood in one second without the caption.
 5. **Premium style presets, never random colour:** follow the style presets in vcreate-brand (Apple-style dark or light, Netflix-style, Google-style light): a curated palette, one accent, huge type, lots of space, one hero visual. Copy their marketing approach, never their logos or brand marks. Only the VCreate logo is fixed. Render any mockup in a preset with `node vcreate-mockups/render.js <post.html> <out.png> <preset>` (icons recolour automatically via `library/icons-<preset>/`). No pale ghost icons.
@@ -28,7 +30,7 @@ Grade every finished image with **vcreate-design-standard** (ship at 90+).
 | Product / menu shots | **Client supplies**; we only crop, colour-correct and frame | Never generate a client's product or menu |
 | Testimonial cards | **HTML** with real, consented name, text and photo | Quote exactly as given |
 | Team / behind-the-scenes | Real photos or screen recordings | |
-| Package / service cards | **HTML** with exact brand-book prices and inclusions | Copy figures exactly |
+| Package / service cards | **HTML** with the package name, timeline and what is included. **No prices.** | Copy timelines and inclusions exactly |
 | Offer / festival banners | **HTML**, one CTA | No claims beyond the brand book |
 | Contact blocks | **HTML**: QR code, WhatsApp +91 63636 04062, vcreateofficial.com | Test the QR code scans |
 
@@ -54,6 +56,6 @@ Use the connected image tool (`generate_image` / `edit_image`; load it with Tool
 1. **Foundations:** a shared HTML base (1080×1350, fonts, tokens, logo), plus a reusable device-frame set (laptop, phone, tablet) with a screenshot slot.
 2. **Highest value first:** device mockups for website showcases and before/after pairs.
 3. **Education set:** the search → website → WhatsApp diagram, the 5-step client journey graphic, 6 to 8 flat icons.
-4. **Trust and conversion set:** testimonial card, package cards (prices from the brand book), offer/festival banner, contact block with QR.
+4. **Trust and conversion set:** testimonial card, package cards (timelines and inclusions, no prices), offer/festival banner, contact block with QR.
 5. **Scene library:** a few illustrative business scenes per industry, with the leftover space for text.
 6. **Review each batch** against the QA checklist before it goes into a carousel; keep approved assets in `vcreate-mockups/library/` with their consent notes.

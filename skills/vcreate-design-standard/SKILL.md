@@ -18,7 +18,7 @@ In one second a stranger must be able to say: **what is this** (headline), **why
 5. **Colour discipline (60-30-10).** About 60% neutral base, 30% surface or secondary, 10% accent. Use a curated preset (see vcreate-brand: Apple-style, Netflix-style, Google-style). Never random hues. Hierarchy must survive in grayscale.
 6. **Type.** One family (two at most), two weights, tight tracking on big type (-0.03 to -0.045em), line height about 1.0 for headlines and 1.4 for body. Left-aligned. No decorative fonts.
 7. **Layout.** 72px margins on a 1080 canvas, an 8px spacing scale, one left edge, at least 35% empty space, group related items by proximity and separate groups by clearly larger gaps. Consistent corner radius.
-8. **Copy.** Benefit first, concrete and plain, speak to "you". Verbs on buttons. One CTA. Telugu or English as the audience needs. No invented stats, prices or claims.
+8. **Copy.** Benefit first, concrete and plain, speak to "you". Verbs on buttons. One CTA. Telugu or English as the audience needs. No prices anywhere (owner rule). No invented stats or claims.
 9. **One hero visual.** V, a device mockup, a real photo or a UI moment, not several. Real work over stock. High resolution, never stretched.
 10. **One effect.** A soft glow or gradient or blur, not all three. Depth comes from light and space, not decoration.
 11. **Craft.** Optical alignment, equal edges, no orphan words, no text over faces, nothing touching the edge by accident, consistent logo position.

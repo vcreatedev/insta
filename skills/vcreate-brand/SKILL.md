@@ -1,13 +1,16 @@
 ---
 name: vcreate-brand
-description: VCreate's brand book (vcreate® digital studio) — identity, voice, colours, typography, logo, services, packages and prices, quotations, Instagram strategy, messaging, client journey and roadmap. Use whenever creating anything for or about VCreate (Instagram posts and captions, website copy, proposals, quotations, decks, documents, emails, ads, videos/films, designs, UI), whenever the user asks a question about VCreate's brand, offer or prices ("what's our Business Website price?", "what's our bio?", "what colours do we use?"), or when making a film with lemo-opuscar for VCreate (apply this brand on top of the chosen style).
+description: VCreate's brand book (vcreate® digital studio) — identity, voice, colours, typography, logo, services, packages, what's included, Instagram strategy, messaging, client journey and roadmap. Use whenever creating anything for or about VCreate (Instagram posts and captions, website copy, proposals, quotations, decks, documents, emails, ads, videos/films, designs, UI), whenever the user asks a question about VCreate's brand or offer ("what's our bio?", "what colours do we use?"), or when making a film with lemo-opuscar for VCreate (apply this brand on top of the chosen style).
 ---
 
 # VCreate brand
 
+> **NO PRICING, ANYWHERE (owner rule, Dec 2026).** Never put prices, "fixed price", "starting price", quotes, discounts or payment splits (50/30/20) in any post, poster, carousel, reel, mockup, caption, website copy, deck or reply. Talk about value, timelines and what is included instead, and send price questions to DM or WhatsApp without quoting a figure. If the user explicitly asks for a quotation or proposal that contains prices, confirm once before including them. The brand book file still contains prices as internal reference; don't copy them into content.
+
+
 Source: the **VCreate Brand Book v1.0** (Nov 2026), https://claude.ai/artifact/C8mqzFCv47mhPL2XkKD6jy
 
-- Full brand book content (every section, every figure): `references/brand-book.md`. Read it for questions about the brand, and before writing offers, prices, quotations, roadmap or audience content. Quote prices and quote numbers exactly as written there, and never make up new ones.
+- Full brand book content (every section, every figure): `references/brand-book.md`. Read it for questions about the brand, and before writing offers, prices, quotations, roadmap or audience content. Never put prices or quote numbers in content (see the no-pricing rule above), and never make up new figures.
 - Logos: `assets/logo-black.png` (for light backgrounds), `assets/logo-white.png` (for dark backgrounds), `assets/monogram-v.png` (the v icon for favicons, avatars and small spaces).
 - Ready CSS tokens and components (the deck's own stylesheet): `assets/brand-tokens.css`.
 
@@ -79,7 +82,7 @@ Updated Dec 2026. These are the colours of the live site vcreateofficial.com. Th
 | WhatsApp green | `#25D366` | the WhatsApp button only |
 Style cues from the site: big, tight, heavy grotesk headlines with one orange word; small uppercase monospace-style eyebrow labels with wide letter spacing; a green "booking" dot; pill buttons (orange filled, and dark outline); dark rounded cards; floating browser-window mockups of client sites; stat cards (price, days, live sites, reply time).
 Electric Blue `#3867FF` (brand book v1.0) and the orange above are both optional. Documents, decks and proposals may still use the brand-book palette.
-Site facts that may be reused (they are on the live site, and ₹7,000 matches the brand book's Business Website): starting price ₹7,000, average delivery 7 days, a full year of support, 19 live websites, 2 hrs average reply on WhatsApp, based in Hyderabad and serving India, the UK and the Philippines. Keep them in sync with the site and don't change the numbers.
+Site facts that may be reused (they are on the live site): average delivery 7 days, a full year of support, 19 live websites, 2 hrs average reply on WhatsApp, based in Hyderabad and serving India, the UK and the Philippines. Never quote prices. Keep the numbers in sync with the site and don't change them.
 
 ### Typography
 - **Space Grotesk** for display and headings (600 weight, tight tracking of -0.02em).
@@ -100,9 +103,9 @@ Premium, minimal, technology-led: minimal layouts, strong typography, consistent
 ## By format
 
 - **Instagram (@vcreatewebsites):** follow the "Social posts, reels and posters" rules above (flexible colour, fixed logo and fonts, V or a needed image), and use the five content pillars (Website showcases, Education, Creative, Trust and credibility, Conversion) in `references/brand-book.md` §15. The bio and introductions are in §16.
-- **Proposals and quotations:** use the packages (§8), what's included (§9), the standard quotes and quote-number format `VC-2026-…` (§10), and the 50/30/20 payment milestones.
+- **Proposals:** use the packages (§8, without prices), what's included (§9) and the client journey (§17). No prices or payment splits unless the user explicitly asks for a quotation and confirms.
 - **Website copy:** hero line "Digital Experiences That Move Your Business Forward.", plus services (§7) and the client journey (§17).
 - **Films with lemo-opuscar:** keep the chosen style's technique, but keep the chosen style's colours (no brand colour is required, per the social rules above), Space Grotesk and Inter for any on-screen type, and an end card with the logo image (`logo-white.png` on dark) plus the tagline and vcreateofficial.com.
 - **Decks and documents:** follow `assets/brand-tokens.css` (eyebrow labels in blue small caps, 72px Space Grotesk headings, white cards with 20px radius, a short blue rule).
 
-If something isn't covered in the brand book (a new price or service, a client name), ask the user or leave a clear `[placeholder]`. Never invent it.
+If something isn't covered in the brand book (a new service, a client name), ask the user or leave a clear `[placeholder]`. Never invent it.
