@@ -7,6 +7,8 @@ description: Create the supporting images for VCreate content (device mockups of
 
 One visual per post: **V (v-character) or a needed image, never both.** This skill makes the "needed image". Load **vcreate-brand** for colours, fonts, logo and prices, and **chat-image** for the generation tool. Posters themselves are laid out with **vcreate-poster**.
 
+Grade every finished image with **vcreate-design-standard** (ship at 90+).
+
 ## Golden rules
 1. **Text, logos, prices and real screens are never AI-generated.** Build them in HTML or Figma (Space Grotesk and Inter, the official logo files, exact prices from `vcreate-brand/references/brand-book.md`). AI makes only scenes, icons, illustrations and blank-screen devices.
 2. **Real work only.** No invented clients, results, reviews, prices or stats. Use the client's real, approved material or a clear `[placeholder]`.

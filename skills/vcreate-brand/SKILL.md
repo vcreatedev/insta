@@ -38,6 +38,8 @@ Speak to small and medium businesses in plain language and focus on the business
 
 Use blue sparingly: one highlight, link or call to action per layout. Supporting tones from the deck: paper `#FAFAF8`, soft blue `#8EA6FF` (the accent on dark backgrounds), muted text `#62666D` / `#A3A8B0` on dark, lines `#E3E5E9`.
 
+**Before designing any visual, follow the `vcreate-design-standard` skill (the 1-second rule, hierarchy, type, contrast, and the 100-point grading scorecard).**
+
 ### Social posts, reels, posters and mockups: premium style, not random colour
 Updated Dec 2026 (owner decision). No fixed brand colour is required, but colours must **never look random**. Copy the *marketing approach* of premium brands (Apple, Netflix, Google): a curated palette, one disciplined accent, huge type, lots of space and one hero visual. Do not copy their logos, product shots, slogans or brand marks, and don't pass the piece off as theirs.
 **The fixed rule is the logo:** image files only (`logo-black.png`, `logo-white.png`, `monogram-v.png`), white on dark and black on light, clear space at least the height of the "v", never retyped, stretched, rotated, outlined or recoloured.
