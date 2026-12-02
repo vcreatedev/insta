@@ -12,3 +12,8 @@ Rules: no AI-drawn text, logos or prices; real work only; consent before showing
 ## Ready-made mockups (`posts/`, 1080×1350, website palette, rendered at 2x)
 01 website showcase (laptop + phone) · 02 result views · 03 search → website → WhatsApp diagram · 04 seven-step client journey · 05 six packages (exact brand-book prices) · 06 what every package includes + 50/30/20 · 07 testimonial card · 08 offer/festival banner · 09 contact block with QR.
 Edit the `.html` and re-render. Anything in `[square brackets]` is a placeholder and must be replaced with real, approved content (01 phone screen, 02, 07, 08). The laptop screen in 01 is VCreate's own site.
+
+## Colour is free (no brand colour required)
+Only the logo is fixed. Re-render any post in any colours:
+`node vcreate-mockups/render.js vcreate-mockups/posts/05-packages.html out.png <bg> <card> <line> <accent>`
+Examples are in `posts/themes/` (midnight/yellow, forest/green, plum/pink). The orange icon PNGs and the placeholder phone screen stay orange unless recoloured (recolour the PNGs or regenerate with the new hex).

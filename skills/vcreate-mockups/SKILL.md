@@ -12,7 +12,7 @@ One visual per post: **V (v-character) or a needed image, never both.** This ski
 2. **Real work only.** No invented clients, results, reviews, prices or stats. Use the client's real, approved material or a clear `[placeholder]`.
 3. **Consent first.** Get permission before showing a client name, review, photo, message or screenshot. Note the approval in the file name or a `README` beside the output.
 4. **One image, one idea,** understood in one second without the caption.
-5. **Colour:** use the VCreate website palette from vcreate-brand (ink `#0A0A0A`, cream `#F3F1EB`, one orange accent `#FF6A3D`), flexible per topic only when the post needs it. One dominant accent, high contrast, readable on a phone. No pale ghost icons. Icons are in `vcreate-mockups/library/icons-orange/` (blue versions in `icons/`). In generation prompts use orange `#FF6A3D` instead of blue.
+5. **Colour is free:** no brand colour is required. Choose colours that suit the topic or industry and attract attention, with one dominant colour or colour pair, high contrast and readable text on a phone. Only the logo is fixed (proper image file, clear space, visible on the background). No pale ghost icons. Icons exist in blue (`library/icons/`) and orange (`library/icons-orange/`); for other colours recolour them or generate new ones with the colour hex in the prompt. The HTML mockups in `posts/` take an accent and background through CSS variables (`base.css`), so they can be re-rendered in any colour.
 
 ## Which method for which image
 | Image | Method | Quality notes |
