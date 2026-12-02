@@ -38,20 +38,36 @@ Speak to small and medium businesses in plain language and focus on the business
 
 Use blue sparingly: one highlight, link or call to action per layout. Supporting tones from the deck: paper `#FAFAF8`, soft blue `#8EA6FF` (the accent on dark backgrounds), muted text `#62666D` / `#A3A8B0` on dark, lines `#E3E5E9`.
 
-### Social posts, reels, posters and mockups: colour is free, only the logo is fixed
-Updated Dec 2026 (owner decision). **Do not follow any brand colour** for Instagram posts, carousels, reels, posters or supporting mockups. Pick the colours that suit the topic, the industry or the mood and that attract attention (for example warm colours for food, calm blues and greens for clinics, bold contrast for offers). The only fixed rule is the logo.
-1. **The logo is always proper:** image files only (`logo-black.png`, `logo-white.png`, `monogram-v.png`), white on dark and black on light, clear space at least the height of the "v", never retyped, stretched, rotated, outlined or recoloured. Check it stays clearly visible on the chosen background.
-2. **Everything else is flexible:** colours, backgrounds, patterns, gradients, blur. Fonts: Space Grotesk and Inter are a good default but are not mandatory.
-3. **Keep each piece effective:** one dominant colour or a clear colour pair, high contrast, big readable text on a phone, one focal point, one call to action. Don't use too many colours in one piece.
-4. **Vary the colour between posts** when it helps (topic or industry), and keep consistent habits that make the feed recognisable: the logo position, margins and the reel end card (logo, tagline, vcreateofficial.com).
-5. **Client website showcases:** match the client's own colours or industry.
+### Social posts, reels, posters and mockups: premium style, not random colour
+Updated Dec 2026 (owner decision). No fixed brand colour is required, but colours must **never look random**. Copy the *marketing approach* of premium brands (Apple, Netflix, Google): a curated palette, one disciplined accent, huge type, lots of space and one hero visual. Do not copy their logos, product shots, slogans or brand marks, and don't pass the piece off as theirs.
+**The fixed rule is the logo:** image files only (`logo-black.png`, `logo-white.png`, `monogram-v.png`), white on dark and black on light, clear space at least the height of the "v", never retyped, stretched, rotated, outlined or recoloured.
 
-What attracts (test, don't assume): strong contrast, one focal point, big headline with highlighted key words, real visuals (screenshots, mockups, before/after) instead of faint icons, motion in the first 1 to 2 seconds of a reel, numbered carousel slides with a progress cue. Compare saves, shares, watch time and profile visits over a few weeks and keep the styles that win.
+**Choose one style preset per post (or per campaign), then stick to it:**
+| Preset | Palette (hex) | How to use it |
+|---|---|---|
+| **Apple-style, dark** | bg `#000000`, card `#1D1D1F`, text `#F5F5F7`, muted `#86868B`, accent `#2997FF` | Product-launch feel: one huge headline, one hero visual, lots of black space, accent only for one word or link |
+| **Apple-style, light** | bg `#F5F5F7`, card `#FFFFFF`, text `#1D1D1F`, muted `#6E6E73`, accent `#0071E3` | Clean, calm, trust and education posts; tight sans headlines, soft shadows |
+| **Netflix-style** | bg `#141414`, card `#1F1F1F`, text `#FFFFFF`, muted `#B3B3B3`, accent `#E50914` | Cinematic: big title cards, strong imagery, red only for the key word, CTA or number; teasers and "coming soon" |
+| **Google-style, light** | bg `#FFFFFF`, card `#F8F9FA`, text `#202124`, muted `#5F6368`, accent `#1A73E8` | Friendly and simple: white space, clear steps, helpful tone, how-to carousels. Playful multi-colour (blue `#4285F4`, red `#EA4335`, yellow `#FBBC04`, green `#34A853`) only in small shapes or icons, never as big random blocks |
+Presets can be extended by the owner. A client post may use the client's colours. Never mix presets in one piece.
+
+**The premium marketing approach (what makes them work):**
+1. **Restraint:** one neutral base plus one accent (or a strict small set). The accent marks the single most important word, number or button.
+2. **Huge, tight, confident type** with short sentences. One idea per post or slide.
+3. **One hero visual** (device, screen, V, a real photo), given lots of empty space. No clutter.
+4. **Depth by light, not by more colour:** a soft glow or gradient behind the hero, subtle cards, thin borders.
+5. **A consistent system:** same grid, margins, logo position, type and end card across every post, so the feed looks like one product.
+6. **Benefit-first, plain copy** and one clear call to action.
+7. **Cinematic motion for reels:** a strong first frame, slow push-ins, clean cuts and a logo end card.
+
+Rendering: `vcreate-mockups/render.js <post.html> <out.png> <preset>` re-renders any mockup in a preset (`apple-dark`, `apple-light`, `netflix`, `google-light`). Check contrast and legibility on a phone, and keep the logo clearly visible on the chosen background.
+
+What attracts (test, don't assume): compare saves, shares, watch time and profile visits over a few weeks per preset and keep the winners.
 
 **One visual per post: V or a needed image, never both.** Use the **v-character** skill for feeling-led posts (hooks, pain points, tips, wins, thank-yous, CTAs). Use a relevant needed image (client website screenshot, mockup, before/after, photo) for proof-led posts such as website showcases and process. Carousel structure: a strong cover, numbered inner slides with one visual each, and a last slide with the logo, tagline, one call to action and vcreateofficial.com.
 
-### VCreate website palette (reference only, NOT a rule for posts)
-Updated Dec 2026. These are the colours of the live site vcreateofficial.com. They are a reference for the website itself and an optional starting point, but **no brand colour is required for posts, reels, posters or mockups**: choose whatever colours suit each piece (see the social rules above).
+### VCreate website palette (reference only; posts use the style presets above)
+Updated Dec 2026. These are the colours of the live site vcreateofficial.com. They are a reference for the website itself and an optional starting point, but **no brand colour is required for posts, reels, posters or mockups**: use one of the style presets above.
 | Name | Hex | Use |
 |---|---|---|
 | Ink | `#0A0A0A` | page background (cards `#0F0F0F` with a thin dark border) |
