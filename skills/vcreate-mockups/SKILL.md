@@ -12,7 +12,7 @@ One visual per post: **V (v-character) or a needed image, never both.** This ski
 2. **Real work only.** No invented clients, results, reviews, prices or stats. Use the client's real, approved material or a clear `[placeholder]`.
 3. **Consent first.** Get permission before showing a client name, review, photo, message or screenshot. Note the approval in the file name or a `README` beside the output.
 4. **One image, one idea,** understood in one second without the caption.
-5. **Colour:** per the social rules in vcreate-brand: flexible per topic, one dominant colour, high contrast, readable on a phone. No pale ghost icons.
+5. **Colour:** use the VCreate website palette from vcreate-brand (ink `#0A0A0A`, cream `#F3F1EB`, one orange accent `#FF6A3D`), flexible per topic only when the post needs it. One dominant accent, high contrast, readable on a phone. No pale ghost icons. Icons are in `vcreate-mockups/library/icons-orange/` (blue versions in `icons/`). In generation prompts use orange `#FF6A3D` instead of blue.
 
 ## Which method for which image
 | Image | Method | Quality notes |
@@ -44,7 +44,7 @@ Use the connected image tool (`generate_image` / `edit_image`; load it with Tool
 - **Always generate 2 or 3 variations, pick the best,** and regenerate once with a fixed prompt if a check fails. Use `edit_image` to fix a small flaw while keeping the rest identical.
 - **Prompt skeleton:** subject and composition, style (clean, modern, soft studio light, high detail, sharp focus), palette hexes, camera/angle, background, then the negatives: "no text, no letters, no logos, no watermark, no brand marks, blank screen". Leave clear empty space where the HTML will add text.
 - **Blank-screen device prompt:** "Photoreal [laptop/phone/tablet], front-on, perfectly flat blank white screen with sharp rectangular edges, soft studio lighting, subtle shadow, plain light-grey background, no text, no logos, no reflections on the screen." Then place the real screenshot over the screen area in HTML (measure the screen corners; use CSS `clip-path` or a perspective transform if angled). Prefer front-on or a gentle angle, as that keeps the screenshot sharp and easy to fit.
-- **Flat icon/illustration prompt:** "Flat vector style [concept] icon, bold simple shapes, single strong colour [hex] on transparent background, centred, thick clean edges, no text, no gradients that look faded."
+- **Flat icon/illustration prompt:** "Flat vector style [concept] icon, bold simple shapes, single strong colour [hex, default #FF6A3D] on transparent background, centred, thick clean edges, no text, no gradients that look faded."
 - **Business scene prompt:** "Photoreal [restaurant/salon/clinic/shop/gym] interior, warm natural light, shallow depth of field, empty area on the left for text, no people's faces in focus, no signage, no text or logos." Treat as illustrative.
 - V is never generated here. If V is needed, use the official v-character files.
 
