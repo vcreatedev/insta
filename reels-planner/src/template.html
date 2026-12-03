@@ -46,23 +46,33 @@ ul.g li{margin:4px 0}
 <section class="tab" id="t-reels"></section>
 <section class="tab" id="t-show"></section>
 <section class="tab" id="t-sched"></section>
+<section class="tab" id="t-brief"></section>
 <section class="tab" id="t-guide"></section>
 <section class="tab" id="t-data"></section>
 </main>
+<script type="application/json" id="state">{}</script>
 <script>
-const D=__DATA__;const R=D.reels;const KEY="vc-reels-planner-v1";
+const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const D=__DATA__;const BRIEF=__BRIEF__;const R=D.reels;const KEY="vc-reels-planner-v1";
 const STEPS=[["voice","Voiceover generated"],["video","Video created"],["review","Reviewed and approved"],["sched","Scheduled"],["posted","Posted"]];
-let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let S={};try{S=JSON.parse(document.getElementById("state").textContent||"{}")}catch(e){}
+if(!Object.keys(S).length){try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}}
+let ART=null,tmr=null;(window.claude?claude.use("artifact"):Promise.resolve(null)).then(a=>{ART=a;status()}).catch(()=>{});
+function status(m){const e=document.getElementById("saved");if(e)e.textContent=m||(ART?"Saved in this artifact. Opens the same in every chat.":"Progress saves in this browser only. Use Export to back it up.")}
 const st=i=>S[i]||(S[i]={});
 function init(){const s=st(0);if(s.video===undefined){s.voice=true;s.video=true;s.review=true;s.vstatus="Done";s.note="Existing reel. Mark Scheduled or Posted once confirmed."}}
 init();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(now){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(!ART){status();return}status("Unsaved changes...");clearTimeout(tmr);tmr=setTimeout(push,now?50:4000)}
+async function push(){const json=JSON.stringify(S).replace(/</g,"\\u003c");
+ const doc=SRC.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+ status("Saving...");try{await ART.publish(doc);status("Saved")}catch(e){status(e&&e.code==="conflict"?"Updated elsewhere, reloading":"Could not save to the artifact; kept in this browser")}}
 const $=s=>document.querySelector(s),el=(h)=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild};
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const scriptReady=r=>!r.pending;
 const stage=r=>{const s=st(r.id);if(s.posted)return"Posted";if(s.sched&&s.date)return"Scheduled";if(s.review)return"Approved";if(s.video)return"Video ready";if(s.voice)return"Voiceover ready";return r.pending?"Script pending":"Script ready"};
 const STAGES=["Script pending","Script ready","Voiceover ready","Video ready","Approved","Scheduled","Posted"];
-const tabs=[["dash","Dashboard"],["reels","Reels (main order)"],["show","Website showcases"],["sched","Schedule"],["guide","Guidelines"],["data","Export / Import"]];
+const tabs=[["dash","Dashboard"],["reels","Reels (main order)"],["show","Website showcases"],["sched","Schedule"],["brief","Project brief"],["guide","Guidelines"],["data","Export / Import"]];
 $("#nav").innerHTML=tabs.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join("");
 function show(k){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+k));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));location.hash=k;if(k==="dash")dash();if(k==="sched")sched()}
 $("#nav").onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k)};
@@ -122,7 +132,7 @@ function fill(c,r){
  ${r.voice?blk("5. ElevenLabs: [VOICE_SCRIPT]","paste only this into text-to-speech",r.voice,"vo")+blk("[SSML]","only for models that support break tags",r.ssml,"ss")+blk("[CAPTIONS]","on-screen subtitles, original spelling",r.subs.join("\n"),"sb")+`<div class="sec"><h3>[PRONUNCIATION]</h3><pre>${esc(r.pron.join("\n")||"No special terms")}</pre></div><div class="sec"><h3>[DELIVERY]</h3><pre>voice: warm, friendly, young male (V), same voice every video
 pace: calm, about 2.4 words/sec · model: Eleven v3 or Multilingual v2 · language: Telugu + English / Indian English
 length: about ${r.seconds} seconds (estimate, ${r.words} words)</pre></div>`:`<div class="sec"><h3>5. ElevenLabs script</h3><div class="note">Script pending. ${r.series==="S8"||r.id===72?"Inspect the live website, confirm features, then write the script.":""}</div></div>`}`;
- b.querySelectorAll("[data-k]").forEach(i=>{i.onchange=i.oninput=()=>{const k=i.dataset.k;s[k]=i.type==="checkbox"?i.checked:i.value;if(k==="sched"&&i.checked&&!s.date)alert("Set a post date under Schedule.");if(k==="date"&&i.value)s.sched=true;save();const sm=c.querySelector("summary .pipe");if(sm)sm.innerHTML=STEPS.map(([kk])=>`<i class="${s[kk]?"d":""}"></i>`).join("");if(k==="date"||k==="sched"){const cb=b.querySelector('[data-k="sched"]');if(cb)cb.checked=!!s.sched}}});
+ b.querySelectorAll("[data-k]").forEach(i=>{i.onchange=i.oninput=()=>{const k=i.dataset.k;s[k]=i.type==="checkbox"?i.checked:i.value;if(k==="sched"&&i.checked&&!s.date)toast("Set a post date under Schedule.");if(k==="date"&&i.value)s.sched=true;save();const sm=c.querySelector("summary .pipe");if(sm)sm.innerHTML=STEPS.map(([kk])=>`<i class="${s[kk]?"d":""}"></i>`).join("");if(k==="date"||k==="sched"){const cb=b.querySelector('[data-k="sched"]');if(cb)cb.checked=!!s.sched}}});
  b.querySelectorAll("[data-copy]").forEach(bt=>bt.onclick=()=>copy(document.getElementById(bt.dataset.copy+"-"+r.id).textContent,bt))}
 
 /* Schedule */
@@ -141,12 +151,20 @@ function sched(){
   const q=[...R].sort((a,b)=>a.order-b.order).filter(r=>r.id!==0&&SET[$("#set").value](r)&&!st(r.id).posted&&!(st(r.id).date&&st(r.id).sched)&&(!only||st(r.id).video)&&!(r.pending&&!only));
   const cur=new Date(start);cur.setHours(0,0,0,0);
   q.forEach(r=>{while(!days.includes(cur.getDay()))cur.setDate(cur.getDate()+1);const s=st(r.id);s.date=cur.toISOString().slice(0,10);s.time=tm;s.sched=true;cur.setDate(cur.getDate()+1)});save();sched()};
- $("#cl").onclick=()=>{if(confirm("Clear dates on all reels that are not posted?")){R.forEach(r=>{const s=st(r.id);if(!s.posted){delete s.date;s.sched=false}});save();sched()}};
+ $("#cl").onclick=()=>ask("Clear dates on all reels that are not posted?").then(ok=>{if(ok){R.forEach(r=>{const s=st(r.id);if(!s.posted){delete s.date;s.sched=false}});save();sched()}});
  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{st(+b.dataset.p).posted=true;save();sched()});
  $("#csv").onclick=()=>dl("vee-create-schedule.csv",["Date,Time IST,Reel,Title,Platform,Video ready,Posted,Caption"].concat(items.map(r=>{const s=st(r.id);return[s.date,s.time||"",r.num,r.title,s.plat||"Instagram Reel",s.video?"yes":"no",s.posted?"yes":"no",r.caption].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")})).join("\n"),"text/csv");
  $("#ics").onclick=()=>{const p=n=>String(n).padStart(2,"0");const ev=items.map(r=>{const s=st(r.id),[y,m,d]=s.date.split("-"),[hh,mm]=(s.time||"19:00").split(":");return`BEGIN:VEVENT\nUID:vc-reel-${r.num}@veecreate\nDTSTAMP:20261203T000000Z\nDTSTART;TZID=Asia/Kolkata:${y}${m}${d}T${hh}${mm}00\nDURATION:PT30M\nSUMMARY:Post reel ${r.num}: ${r.title.replace(/[,;]/g," ")}\nEND:VEVENT`}).join("\n");dl("vee-create-schedule.ics","BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Vee Create//Reels Planner//EN\n"+ev+"\nEND:VCALENDAR","text/calendar")}}
-function dl(n,t,m){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+function modal(title,body,btns){const o=el(`<div style="position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;border-radius:12px;max-width:760px;width:100%;max-height:90vh;display:flex;flex-direction:column;padding:16px;gap:10px"><h3>${esc(title)}</h3><div class="mb" style="overflow:auto"></div><div class="tools mbtn" style="margin:0"></div></div></div>`);
+ o.querySelector(".mb").appendChild(body);const bx=o.querySelector(".mbtn");btns.forEach(([n,f,p])=>{const b=el(`<button class="btn ${p?"pri":""}">${n}</button>`);b.onclick=()=>{f(b);};bx.appendChild(b)});const close=()=>o.remove();o._close=close;document.body.appendChild(o);return o}
+function dl(n,t){const ta=document.createElement("textarea");ta.value=t;ta.readOnly=true;ta.style.minHeight="300px";const o=modal(n+" (copy and paste into a file)",ta,[["Copy",b=>copy(t,b),1],["Close",()=>o._close()]]);ta.select()}
+function ask(msg){return new Promise(res=>{const p=document.createElement("p");p.textContent=msg;const o=modal("Please confirm",p,[["OK",()=>{o._close();res(true)},1],["Cancel",()=>{o._close();res(false)}]])})}
+function toast(m){const d=el(`<div style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:8px;z-index:60"></div>`);d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}
 
+/* Brief */
+$("#t-brief").innerHTML=BRIEF;
+const HANDOFF='Continue the Vee Create reels project. Open the artifact titled "Vee Create Reels Planner" (list_artifacts, then read_artifact): it has 87 reels (00-86), captions, hashtags, keywords, ElevenLabs scripts, a mixed posting order for reels 00-63, a separate set for website showcases 64-86, live progress state and a Project brief tab. Read the Project brief first, follow its rules, then help with: ';
+$("#cb").onclick=b=>copy(HANDOFF,b.target);
 /* Guidelines */
 $("#t-guide").innerHTML=`<h2>Production guidelines</h2><ul class="g"><li><b>Language:</b> natural conversational Telugu and English (Tenglish), Roman letters only.</li><li><b>Length:</b> about 25 to 45 seconds. Vertical 9:16, 1080 x 1920. Character: V. Brand colours: Electric Blue #3867FF, black, white.</li><li><b>Voiceover:</b> ElevenLabs (Eleven v3 or Multilingual v2), the same Indian male voice every time. Calm pace, no newsreader or advert tone, do not force emotion tags.</li><li><b>Visuals:</b> real website footage, desktop and mobile. No random stock footage or AI mockups of client websites.</li><li><b>Subtitles:</b> readable and synced; use the [CAPTIONS] block.</li><li><b>Audio:</b> licensed or original music only, kept under the voice.</li><li><b>CTA:</b> use only where natural. Do not force a pitch into educational reels.</li><li><b>Claims:</b> no unmeasured business results. Verify prices and support terms before offer reels.</li></ul>
 <h2>Content formats</h2><ol class="g"><li>V explaining a business problem</li><li>V explaining a technical concept</li><li>Real website walkthroughs</li><li>Behind-the-scenes development</li><li>Animated owner and customer interactions</li><li>Website feature demonstrations</li><li>Before-and-after comparisons</li><li>Business education</li><li>Direct offer ads</li><li>Development procedure explainers</li></ol>
@@ -156,8 +174,8 @@ $("#t-guide").innerHTML=`<h2>Production guidelines</h2><ul class="g"><li><b>Lang
 $("#t-data").innerHTML=`<h2>Backup and restore</h2><p>Progress is stored in this browser only. Export it regularly.</p><div class="tools"><button class="btn pri" id="eb">Export progress (JSON)</button><label class="btn">Import progress<input type="file" id="ib" accept=".json" hidden></label><button class="btn" id="rb">Reset everything</button></div>
 <h2>All captions and scripts</h2><p>Plain-text copies are in the repo: <code>captions.md</code> and <code>elevenlabs-scripts.md</code>.</p><div class="tools"><button class="btn" id="ac">Download all captions (.txt)</button><button class="btn" id="av">Download all ElevenLabs scripts (.txt)</button></div>`;
 $("#eb").onclick=()=>dl("vee-create-planner-progress.json",JSON.stringify(S,null,1),"application/json");
-$("#ib").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{S=JSON.parse(t);save();init();alert("Imported.");location.reload()})};
-$("#rb").onclick=()=>{if(confirm("Delete all saved progress?")){localStorage.removeItem(KEY);location.reload()}};
+$("#ib").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{S=JSON.parse(t);init();save(true);toast("Imported");dash()})};
+$("#rb").onclick=()=>ask("Delete all saved progress?").then(ok=>{if(ok){S={};init();save(true);toast("Reset");dash()}});
 $("#ac").onclick=()=>dl("vee-create-captions.txt",R.map(r=>`=== ${r.num} ${r.title} ===\n${r.caption}\nKeywords: ${r.keywords.join(", ")}`).join("\n\n"),"text/plain");
 $("#av").onclick=()=>dl("vee-create-elevenlabs-scripts.txt",R.filter(r=>r.voice).map(r=>`=== ${r.num} ${r.title} (~${r.seconds}s) ===\n[VOICE_SCRIPT]\n${r.voice}\n\n[SSML]\n${r.ssml}\n\n[CAPTIONS]\n${r.subs.join("\n")}\n\n[PRONUNCIATION]\n${r.pron.join("\n")}`).join("\n\n"),"text/plain");
 reelsTab("main");reelsTab("show");show((location.hash||"#dash").slice(1)||"dash");

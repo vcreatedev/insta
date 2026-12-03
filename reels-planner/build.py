@@ -129,7 +129,7 @@ for pos,r in enumerate(SHOW,1): r["order"]=pos
 data = {"generated": "2026-12-03", "phone": PHONE_W, "series": [{"key":k,"name":n,"first":a,"last":b} for k,n,a,b in SERIES], "reels": reels}
 (ROOT/"data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 tpl = (ROOT/"src/template.html").read_text(encoding="utf-8")
-(ROOT/"index.html").write_text(tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")), encoding="utf-8")
+(ROOT/"index.html").write_text(tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")).replace("__BRIEF__", json.dumps((ROOT/"src/brief.html").read_text(encoding="utf-8")).replace("</", "<\\/")), encoding="utf-8")
 
 with open(ROOT/"captions.md", "w", encoding="utf-8") as f:
     f.write("# Vee Create reels: captions, hashtags, keywords\n\nCopy-ready. Reels marked DRAFT need the live site inspected before posting.\n")
