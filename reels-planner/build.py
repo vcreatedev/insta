@@ -108,16 +108,23 @@ for i in range(87):
         r["voice"] = r["ssml"] = ""; r["subs"] = []; r["pron"] = []; r["seconds"] = 0; r["words"] = 0
     reels.append(r)
 
-# suggested posting order: interleave series so showcases/education/offers alternate
-queues = {k: [r["id"] for r in reels if r["series"] == k and r["id"] != 0] for k,_,_,_ in SERIES}
-weights = [("S1",5),("S7",3),("S2",3),("S6",3),("S3",1),("S4",1),("S5",1),("S8",2)]
-order = []
+# one mixed posting order for the main reels (00-63); website showcases (64-86) are a separate set
+MAIN=[r for r in reels if r["id"]<64]; SHOW=[r for r in reels if r["id"]>=64]
+for r in MAIN: r["set"]="main"
+for r in SHOW: r["set"]="showcase"
+queues={}
+for r in MAIN:
+    if r["id"]!=0: queues.setdefault(r["series"],[]).append(r)
+total={k:len(v) for k,v in queues.items()}; taken={k:0 for k in queues}
+order=[reels[0]]; prev=reels[0]
 while any(queues.values()):
-    for k, w in weights:
-        for _ in range(w):
-            if queues[k]: order.append(queues[k].pop(0))
-order = [0] + order
-for pos, i in enumerate(order, 1): reels[i]["order"] = pos
+    cands=[k for k in queues if queues[k]]
+    def score(k):
+        nxt=queues[k][0]
+        return (k==prev["series"], nxt["format"]==prev["format"], taken[k]/total[k])
+    k=min(cands,key=score); order.append(queues[k].pop(0)); taken[k]+=1; prev=order[-1]
+for pos,r in enumerate(order,1): r["order"]=pos
+for pos,r in enumerate(SHOW,1): r["order"]=pos
 
 data = {"generated": "2026-12-03", "phone": PHONE_W, "series": [{"key":k,"name":n,"first":a,"last":b} for k,n,a,b in SERIES], "reels": reels}
 (ROOT/"data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

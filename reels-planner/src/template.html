@@ -44,6 +44,7 @@ ul.g li{margin:4px 0}
 <main>
 <section class="tab" id="t-dash"></section>
 <section class="tab" id="t-reels"></section>
+<section class="tab" id="t-show"></section>
 <section class="tab" id="t-sched"></section>
 <section class="tab" id="t-guide"></section>
 <section class="tab" id="t-data"></section>
@@ -61,7 +62,7 @@ const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"
 const scriptReady=r=>!r.pending;
 const stage=r=>{const s=st(r.id);if(s.posted)return"Posted";if(s.sched&&s.date)return"Scheduled";if(s.review)return"Approved";if(s.video)return"Video ready";if(s.voice)return"Voiceover ready";return r.pending?"Script pending":"Script ready"};
 const STAGES=["Script pending","Script ready","Voiceover ready","Video ready","Approved","Scheduled","Posted"];
-const tabs=[["dash","Dashboard"],["reels","Reels"],["sched","Schedule"],["guide","Guidelines"],["data","Export / Import"]];
+const tabs=[["dash","Dashboard"],["reels","Reels (main order)"],["show","Website showcases"],["sched","Schedule"],["guide","Guidelines"],["data","Export / Import"]];
 $("#nav").innerHTML=tabs.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join("");
 function show(k){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+k));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));location.hash=k;if(k==="dash")dash();if(k==="sched")sched()}
 $("#nav").onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k)};
@@ -70,13 +71,13 @@ const fmtDate=d=>d?new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"sho
 
 /* Dashboard */
 function dash(){
- const n=R.length,c=f=>R.filter(f).length;
- const stats=[["Total reels",n,0],["Scripts drafted",c(r=>!r.pending),c(r=>!r.pending)/n],["Voiceovers generated",c(r=>st(r.id).voice),c(r=>st(r.id).voice)/n],["Videos created",c(r=>st(r.id).video),c(r=>st(r.id).video)/n],["Approved",c(r=>st(r.id).review),c(r=>st(r.id).review)/n],["Scheduled",c(r=>st(r.id).sched&&st(r.id).date),c(r=>st(r.id).sched&&st(r.id).date)/n],["Posted",c(r=>st(r.id).posted),c(r=>st(r.id).posted)/n]];
+ const n=R.length,c=f=>R.filter(f).length;const nm=R.filter(SET.main).length,ns=n-nm;
+ const stats=[["Main reels",nm,0],["Website showcases",ns,0],["Scripts drafted",c(r=>!r.pending),c(r=>!r.pending)/n],["Voiceovers generated",c(r=>st(r.id).voice),c(r=>st(r.id).voice)/n],["Videos created",c(r=>st(r.id).video),c(r=>st(r.id).video)/n],["Approved",c(r=>st(r.id).review),c(r=>st(r.id).review)/n],["Scheduled",c(r=>st(r.id).sched&&st(r.id).date),c(r=>st(r.id).sched&&st(r.id).date)/n],["Posted",c(r=>st(r.id).posted),c(r=>st(r.id).posted)/n]];
  const bySeries=D.series.map(s=>{const rs=R.filter(r=>r.series===s.key);return`<tr><td>${s.name}</td><td>${rs.length}</td><td>${rs.filter(r=>!r.pending).length}</td><td>${rs.filter(r=>st(r.id).video).length}</td><td>${rs.filter(r=>st(r.id).sched&&st(r.id).date).length}</td><td>${rs.filter(r=>st(r.id).posted).length}</td></tr>`}).join("");
  const next=R.filter(r=>!st(r.id).posted&&st(r.id).sched&&st(r.id).date).sort((a,b)=>(st(a.id).date+(st(a.id).time||"")).localeCompare(st(b.id).date+(st(b.id).time||""))).slice(0,5);
  $("#t-dash").innerHTML=`<h2>Pipeline</h2><div class="stats">${stats.map(([a,b,p])=>`<div class="stat"><b>${b}</b><span>${a}</span><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div>`).join("")}</div>
  <div class="note"><b>Workflow:</b> script drafted → ElevenLabs voiceover → video created (V + real website footage) → review → schedule → posted. Tick each step inside a reel as you finish it. The Schedule tab lists everything with a date.</div>
- <h2>By series</h2><table><tr><th>Series</th><th>Reels</th><th>Scripts</th><th>Videos</th><th>Scheduled</th><th>Posted</th></tr>${bySeries}</table>
+ <h2>By series</h2><table><tr><th>Series</th><th>Videos</th><th>Scripts</th><th>Videos</th><th>Scheduled</th><th>Posted</th></tr>${bySeries}</table>
  <h2 style="margin-top:20px">Next up</h2>${next.length?`<table>${next.map(r=>`<tr><td>${fmtDate(st(r.id).date)} ${st(r.id).time||""}</td><td>${r.num} ${esc(r.title)}</td></tr>`).join("")}</table>`:"<p>Nothing scheduled yet. Create videos first, then use the Schedule tab.</p>"}
  <h2 style="margin-top:20px">Open items before recording</h2><ul class="g">
  <li><b>13 showcase scripts pending:</b> 72 and 75 to 86. Inspect each live site, then write the script (captions for these are DRAFT and make no feature claims).</li>
@@ -86,17 +87,21 @@ function dash(){
  <li><b>Durations are estimates</b> from word count at about 2.4 words per second. Generate the audio and re-check; trim anything that runs past 45 seconds.</li></ul>`}
 
 /* Reels list */
-let F={q:"",series:"",stage:"",fmt:""};
-function reelsTab(){
- const fmts=[...new Set(R.map(r=>r.format))].sort();
- $("#t-reels").innerHTML=`<div class="tools"><input id="q" placeholder="Search title, caption, keyword" size="28"><select id="fs"><option value="">All series</option>${D.series.map(s=>`<option value="${s.key}">${s.name}</option>`).join("")}</select><select id="fst"><option value="">All stages</option>${STAGES.map(s=>`<option>${s}</option>`).join("")}</select><select id="ff"><option value="">All formats</option>${fmts.map(f=>`<option>${f}</option>`).join("")}</select><button class="btn" id="ex">Expand all</button></div><div id="list"></div>`;
- $("#q").oninput=e=>{F.q=e.target.value.toLowerCase();list()};$("#fs").onchange=e=>{F.series=e.target.value;list()};$("#fst").onchange=e=>{F.stage=e.target.value;list()};$("#ff").onchange=e=>{F.fmt=e.target.value;list()};
- $("#ex").onclick=()=>{const ds=document.querySelectorAll("#list details");const o=![...ds].every(d=>d.open);ds.forEach(d=>d.open=o)};list()}
-function list(){
- const rs=R.filter(r=>(!F.series||r.series===F.series)&&(!F.stage||stage(r)===F.stage)&&(!F.fmt||r.format===F.fmt)&&(!F.q||(r.title+r.caption+r.keywords.join(" ")+r.voice).toLowerCase().includes(F.q)));
- const box=$("#list");box.innerHTML="";const open=rs.length<=3;
- rs.forEach(r=>{const s=st(r.id);const done=STEPS.filter(([k])=>s[k]).length;
-  const c=el(`<details class="card" ${open?"open":""}><summary><span class="num">${r.num}</span><span class="ttl">${esc(r.title)}</span><span class="chip">${esc(r.seriesName)}</span><span class="chip blue">${esc(r.format)}</span>${r.pending?'<span class="chip warn">Script pending</span>':'<span class="chip ok">Script ready</span>'}${r.seconds?`<span class="chip">~${r.seconds}s</span>`:""}<span class="pipe" title="voice, video, review, scheduled, posted">${STEPS.map(([k])=>`<i class="${s[k]?"d":""}"></i>`).join("")}</span></summary><div class="body"></div></details>`);
+const FS={main:{q:"",series:"",stage:"",fmt:""},show:{q:"",series:"",stage:"",fmt:""}};
+const SET={main:r=>r.set==="main",show:r=>r.set==="showcase"};
+function reelsTab(k){
+ const F=FS[k],root=$(k==="main"?"#t-reels":"#t-show"),pool=R.filter(SET[k]);
+ const fmts=[...new Set(pool.map(r=>r.format))].sort(),sers=D.series.filter(s=>pool.some(r=>r.series===s.key));
+ root.innerHTML=(k==="main"?`<div class="note">One mixed sequence: series and formats alternate, so you can go one by one from #1 down. Website showcase videos are in their own tab.</div>`:`<div class="note">Website showcase videos are kept separate from the main order. Record these yourself from the live sites, then schedule them on their own in the Schedule tab.</div>`)+`<div class="tools"><input class="q" placeholder="Search title, caption, keyword" size="28"><select class="fs"><option value="">All series</option>${sers.map(s=>`<option value="${s.key}">${s.name}</option>`).join("")}</select><select class="fst"><option value="">All stages</option>${STAGES.map(s=>`<option>${s}</option>`).join("")}</select><select class="ff"><option value="">All formats</option>${fmts.map(f=>`<option>${f}</option>`).join("")}</select><button class="btn ex">Expand all</button></div><div class="list"></div>`;
+ const L=()=>list(k);
+ root.querySelector(".q").oninput=e=>{F.q=e.target.value.toLowerCase();L()};root.querySelector(".fs").onchange=e=>{F.series=e.target.value;L()};root.querySelector(".fst").onchange=e=>{F.stage=e.target.value;L()};root.querySelector(".ff").onchange=e=>{F.fmt=e.target.value;L()};
+ root.querySelector(".ex").onclick=()=>{const ds=root.querySelectorAll(".list details");const o=![...ds].every(d=>d.open);ds.forEach(d=>d.open=o)};L()}
+function list(k){
+ const F=FS[k],root=$(k==="main"?"#t-reels":"#t-show");
+ const rs=R.filter(SET[k]).sort((a,b)=>a.order-b.order).filter(r=>(!F.series||r.series===F.series)&&(!F.stage||stage(r)===F.stage)&&(!F.fmt||r.format===F.fmt)&&(!F.q||(r.title+r.caption+r.keywords.join(" ")+r.voice).toLowerCase().includes(F.q)));
+ const box=root.querySelector(".list");box.innerHTML="";const open=rs.length<=3;
+ rs.forEach(r=>{const s=st(r.id);
+  const c=el(`<details class="card" ${open?"open":""}><summary>${k==="main"?`<span class="chip blue">#${r.order}</span>`:""}<span class="num">${r.num}</span><span class="ttl">${esc(r.title)}</span><span class="chip">${esc(r.seriesName)}</span><span class="chip blue">${esc(r.format)}</span>${r.pending?'<span class="chip warn">Script pending</span>':'<span class="chip ok">Script ready</span>'}${r.seconds?`<span class="chip">~${r.seconds}s</span>`:""}<span class="pipe" title="voice, video, review, scheduled, posted">${STEPS.map(([kk])=>`<i class="${s[kk]?"d":""}"></i>`).join("")}</span></summary><div class="body"></div></details>`);
   c.addEventListener("toggle",()=>{if(c.open&&!c.dataset.b){fill(c,r);c.dataset.b=1}});box.appendChild(c);if(open){fill(c,r);c.dataset.b=1}})}
 function fill(c,r){
  const s=st(r.id),b=c.querySelector(".body");
@@ -111,7 +116,7 @@ function fill(c,r){
   <label class="f">Footage / assets ready<select data-k="assets">${["","Yes","Partly","No"].map(o=>`<option ${s.assets===o?"selected":""}>${o}</option>`).join("")}</select></label></div>
   <label class="f" style="margin-top:8px">Production notes<textarea data-k="note" style="min-height:54px">${esc(s.note)}</textarea></label></div>
  <div class="sec"><h3>3. Schedule</h3><div class="grid"><label class="f">Post date<input type="date" data-k="date" value="${s.date||""}"></label><label class="f">Time (IST)<input type="time" data-k="time" value="${s.time||"19:00"}"></label>
-  <label class="f">Platforms<input data-k="plat" value="${esc(s.plat||"Instagram Reel")}"></label><label class="f">Suggested order<input disabled value="#${r.order} of ${R.length}"></label></div></div>
+  <label class="f">Platforms<input data-k="plat" value="${esc(s.plat||"Instagram Reel")}"></label><label class="f">Suggested order<input disabled value="${r.set==="main"?"#"+r.order+" of "+R.filter(SET.main).length+" (main order)":"Showcase #"+r.order}"></label></div></div>
  ${blk("4. Instagram caption","caption + hashtags",r.caption,"cap")}
  <div class="sec"><h3>Keywords <span>for Instagram search, on-screen text and alt text <button class="btn" data-copy="kw">Copy</button></h3><pre id="kw-${r.id}">${esc(r.keywords.join(", "))}</pre></div>
  ${r.voice?blk("5. ElevenLabs: [VOICE_SCRIPT]","paste only this into text-to-speech",r.voice,"vo")+blk("[SSML]","only for models that support break tags",r.ssml,"ss")+blk("[CAPTIONS]","on-screen subtitles, original spelling",r.subs.join("\n"),"sb")+`<div class="sec"><h3>[PRONUNCIATION]</h3><pre>${esc(r.pron.join("\n")||"No special terms")}</pre></div><div class="sec"><h3>[DELIVERY]</h3><pre>voice: warm, friendly, young male (V), same voice every video
@@ -124,8 +129,8 @@ length: about ${r.seconds} seconds (estimate, ${r.words} words)</pre></div>`:`<d
 function sched(){
  const items=R.filter(r=>st(r.id).date).sort((a,b)=>(st(a.id).date+(st(a.id).time||"")).localeCompare(st(b.id).date+(st(b.id).time||"")));
  const t=new Date();t.setDate(t.getDate()+1);const def=t.toISOString().slice(0,10);
- let h=`<h2>Schedule</h2><div class="note">Reels are scheduled <b>after</b> their video is created. Auto-fill only places reels that have a finished video, in suggested posting order (series are mixed so showcases, education and offers alternate). Actual publishing happens in Instagram / Meta Business Suite or your scheduler; this planner tracks the plan and exports it.</div>
- <div class="tools"><label class="f">Start date<input type="date" id="sd" value="${def}"></label><label class="f">Reels per week<select id="pw">${[2,3,4,5,6,7].map(n=>`<option ${n===4?"selected":""}>${n}</option>`).join("")}</select></label><label class="f">Time (IST)<input type="time" id="stm" value="19:00"></label><label class="f">Include<select id="inc"><option value="video">Only videos created</option><option value="all">All reels (planning slots)</option></select></label>
+ let h=`<h2>Schedule</h2><div class="note">Reels are scheduled <b>after</b> their video is created. Auto-fill only places reels that have a finished video, in suggested posting order (the main reels follow their mixed order; website showcases are a separate set you choose above). Actual publishing happens in Instagram / Meta Business Suite or your scheduler; this planner tracks the plan and exports it.</div>
+ <div class="tools"><label class="f">Start date<input type="date" id="sd" value="${def}"></label><label class="f">Reels per week<select id="pw">${[2,3,4,5,6,7].map(n=>`<option ${n===4?"selected":""}>${n}</option>`).join("")}</select></label><label class="f">Time (IST)<input type="time" id="stm" value="19:00"></label><label class="f">Set<select id="set"><option value="main">Main reels (mixed order)</option><option value="show">Website showcases (separate)</option></select></label><label class="f">Include<select id="inc"><option value="video">Only videos created</option><option value="all">All reels (planning slots)</option></select></label>
  <label class="f">&nbsp;<button class="btn pri" id="af">Auto-fill dates</button></label><label class="f">&nbsp;<button class="btn" id="cl">Clear unposted dates</button></label></div>
  <div class="tools"><button class="btn" id="csv">Download CSV</button><button class="btn" id="ics">Download calendar (.ics)</button></div>`;
  if(!items.length)h+="<p>No dates yet.</p>";else{let wk="";h+="<table>";items.forEach(r=>{const s=st(r.id),d=new Date(s.date+"T00:00");const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const w="Week of "+fmtDate(mon.toISOString().slice(0,10));if(w!==wk){wk=w;h+=`<tr><td colspan="5" class="wk">${w}</td></tr>`}
@@ -133,7 +138,7 @@ function sched(){
  $("#t-sched").innerHTML=h;
  $("#af").onclick=()=>{const only=$("#inc").value==="video",per=+$("#pw").value,start=new Date($("#sd").value+"T00:00"),tm=$("#stm").value;
   const days={2:[1,4],3:[1,3,5],4:[1,2,4,6],5:[1,2,3,4,5],6:[1,2,3,4,5,6],7:[0,1,2,3,4,5,6]}[per];
-  const q=[...R].sort((a,b)=>a.order-b.order).filter(r=>r.id!==0&&!st(r.id).posted&&!(st(r.id).date&&st(r.id).sched)&&(!only||st(r.id).video)&&!(r.pending&&!only));
+  const q=[...R].sort((a,b)=>a.order-b.order).filter(r=>r.id!==0&&SET[$("#set").value](r)&&!st(r.id).posted&&!(st(r.id).date&&st(r.id).sched)&&(!only||st(r.id).video)&&!(r.pending&&!only));
   const cur=new Date(start);cur.setHours(0,0,0,0);
   q.forEach(r=>{while(!days.includes(cur.getDay()))cur.setDate(cur.getDate()+1);const s=st(r.id);s.date=cur.toISOString().slice(0,10);s.time=tm;s.sched=true;cur.setDate(cur.getDate()+1)});save();sched()};
  $("#cl").onclick=()=>{if(confirm("Clear dates on all reels that are not posted?")){R.forEach(r=>{const s=st(r.id);if(!s.posted){delete s.date;s.sched=false}});save();sched()}};
@@ -155,5 +160,5 @@ $("#ib").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{S
 $("#rb").onclick=()=>{if(confirm("Delete all saved progress?")){localStorage.removeItem(KEY);location.reload()}};
 $("#ac").onclick=()=>dl("vee-create-captions.txt",R.map(r=>`=== ${r.num} ${r.title} ===\n${r.caption}\nKeywords: ${r.keywords.join(", ")}`).join("\n\n"),"text/plain");
 $("#av").onclick=()=>dl("vee-create-elevenlabs-scripts.txt",R.filter(r=>r.voice).map(r=>`=== ${r.num} ${r.title} (~${r.seconds}s) ===\n[VOICE_SCRIPT]\n${r.voice}\n\n[SSML]\n${r.ssml}\n\n[CAPTIONS]\n${r.subs.join("\n")}\n\n[PRONUNCIATION]\n${r.pron.join("\n")}`).join("\n\n"),"text/plain");
-reelsTab();show((location.hash||"#dash").slice(1)||"dash");
+reelsTab("main");reelsTab("show");show((location.hash||"#dash").slice(1)||"dash");
 </script></body></html>
