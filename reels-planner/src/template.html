@@ -66,7 +66,7 @@ function save(now){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(!ART){status();return}status("Unsaved changes...");clearTimeout(tmr);tmr=setTimeout(push,now?50:4000)}
 async function push(){const json=JSON.stringify(S).replace(/</g,"\\u003c");
  const doc=SRC.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
- status("Saving...");try{await ART.publish(doc);status("Saved")}catch(e){status(e&&e.code==="conflict"?"Updated elsewhere, reloading":"Could not save to the artifact; kept in this browser")}}
+ status("Saving...");try{await ART.publish(doc);status("Saved")}catch(e){status(e&&e.code==="conflict"?"Updated elsewhere; this page will reload to the latest":"Could not save to the artifact; kept in this browser")}}
 const $=s=>document.querySelector(s),el=(h)=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild};
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const scriptReady=r=>!r.pending;
@@ -77,6 +77,7 @@ $("#nav").innerHTML=tabs.map(([k,n])=>`<button data-k="${k}">${n}</button>`).joi
 function show(k){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+k));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));location.hash=k;if(k==="dash")dash();if(k==="sched")sched()}
 $("#nav").onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k)};
 async function copy(t,btn){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}if(btn){const o=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=o,1200)}}
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const fmtDate=d=>d?new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";
 
 /* Dashboard */
@@ -87,7 +88,7 @@ function dash(){
  const next=R.filter(r=>!st(r.id).posted&&st(r.id).sched&&st(r.id).date).sort((a,b)=>(st(a.id).date+(st(a.id).time||"")).localeCompare(st(b.id).date+(st(b.id).time||""))).slice(0,5);
  $("#t-dash").innerHTML=`<h2>Pipeline</h2><div class="stats">${stats.map(([a,b,p])=>`<div class="stat"><b>${b}</b><span>${a}</span><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div>`).join("")}</div>
  <div class="note"><b>Workflow:</b> script drafted → ElevenLabs voiceover → video created (V + real website footage) → review → schedule → posted. Tick each step inside a reel as you finish it. The Schedule tab lists everything with a date.</div>
- <h2>By series</h2><table><tr><th>Series</th><th>Videos</th><th>Scripts</th><th>Videos</th><th>Scheduled</th><th>Posted</th></tr>${bySeries}</table>
+ <h2>By series</h2><table><tr><th>Series</th><th>Reels</th><th>Scripts</th><th>Videos made</th><th>Scheduled</th><th>Posted</th></tr>${bySeries}</table>
  <h2 style="margin-top:20px">Next up</h2>${next.length?`<table>${next.map(r=>`<tr><td>${fmtDate(st(r.id).date)} ${st(r.id).time||""}</td><td>${r.num} ${esc(r.title)}</td></tr>`).join("")}</table>`:"<p>Nothing scheduled yet. Create videos first, then use the Schedule tab.</p>"}
  <h2 style="margin-top:20px">Open items before recording</h2><ul class="g">
  <li><b>13 showcase scripts pending:</b> 72 and 75 to 86. Inspect each live site, then write the script (captions for these are DRAFT and make no feature claims).</li>
@@ -138,19 +139,19 @@ length: about ${r.seconds} seconds (estimate, ${r.words} words)</pre></div>`:`<d
 /* Schedule */
 function sched(){
  const items=R.filter(r=>st(r.id).date).sort((a,b)=>(st(a.id).date+(st(a.id).time||"")).localeCompare(st(b.id).date+(st(b.id).time||"")));
- const t=new Date();t.setDate(t.getDate()+1);const def=t.toISOString().slice(0,10);
+ const t=new Date();t.setDate(t.getDate()+1);const def=iso(t);
  let h=`<h2>Schedule</h2><div class="note">Reels are scheduled <b>after</b> their video is created. Auto-fill only places reels that have a finished video, in suggested posting order (the main reels follow their mixed order; website showcases are a separate set you choose above). Actual publishing happens in Instagram / Meta Business Suite or your scheduler; this planner tracks the plan and exports it.</div>
  <div class="tools"><label class="f">Start date<input type="date" id="sd" value="${def}"></label><label class="f">Reels per week<select id="pw">${[2,3,4,5,6,7].map(n=>`<option ${n===4?"selected":""}>${n}</option>`).join("")}</select></label><label class="f">Time (IST)<input type="time" id="stm" value="19:00"></label><label class="f">Set<select id="set"><option value="main">Main reels (mixed order)</option><option value="show">Website showcases (separate)</option></select></label><label class="f">Include<select id="inc"><option value="video">Only videos created</option><option value="all">All reels (planning slots)</option></select></label>
  <label class="f">&nbsp;<button class="btn pri" id="af">Auto-fill dates</button></label><label class="f">&nbsp;<button class="btn" id="cl">Clear unposted dates</button></label></div>
  <div class="tools"><button class="btn" id="csv">Download CSV</button><button class="btn" id="ics">Download calendar (.ics)</button></div>`;
- if(!items.length)h+="<p>No dates yet.</p>";else{let wk="";h+="<table>";items.forEach(r=>{const s=st(r.id),d=new Date(s.date+"T00:00");const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const w="Week of "+fmtDate(mon.toISOString().slice(0,10));if(w!==wk){wk=w;h+=`<tr><td colspan="5" class="wk">${w}</td></tr>`}
+ if(!items.length)h+="<p>No dates yet.</p>";else{let wk="";h+="<table>";items.forEach(r=>{const s=st(r.id),d=new Date(s.date+"T00:00");const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const w="Week of "+fmtDate(iso(mon));if(w!==wk){wk=w;h+=`<tr><td colspan="5" class="wk">${w}</td></tr>`}
   h+=`<tr><td>${fmtDate(s.date)}<br><small>${s.time||""} IST</small></td><td>${r.num} ${esc(r.title)}</td><td>${esc(s.plat||"Instagram Reel")}</td><td>${s.video?'<span class="chip ok">Video ready</span>':'<span class="chip warn">Video not ready</span>'}</td><td>${s.posted?'<span class="chip ok">Posted</span>':`<button class="btn" data-p="${r.id}">Mark posted</button>`}</td></tr>`});h+="</table>"}
  $("#t-sched").innerHTML=h;
  $("#af").onclick=()=>{const only=$("#inc").value==="video",per=+$("#pw").value,start=new Date($("#sd").value+"T00:00"),tm=$("#stm").value;
   const days={2:[1,4],3:[1,3,5],4:[1,2,4,6],5:[1,2,3,4,5],6:[1,2,3,4,5,6],7:[0,1,2,3,4,5,6]}[per];
   const q=[...R].sort((a,b)=>a.order-b.order).filter(r=>r.id!==0&&SET[$("#set").value](r)&&!st(r.id).posted&&!(st(r.id).date&&st(r.id).sched)&&(!only||st(r.id).video)&&!(r.pending&&!only));
   const cur=new Date(start);cur.setHours(0,0,0,0);
-  q.forEach(r=>{while(!days.includes(cur.getDay()))cur.setDate(cur.getDate()+1);const s=st(r.id);s.date=cur.toISOString().slice(0,10);s.time=tm;s.sched=true;cur.setDate(cur.getDate()+1)});save();sched()};
+  q.forEach(r=>{while(!days.includes(cur.getDay()))cur.setDate(cur.getDate()+1);const s=st(r.id);s.date=iso(cur);s.time=tm;s.sched=true;cur.setDate(cur.getDate()+1)});save();sched()};
  $("#cl").onclick=()=>ask("Clear dates on all reels that are not posted?").then(ok=>{if(ok){R.forEach(r=>{const s=st(r.id);if(!s.posted){delete s.date;s.sched=false}});save();sched()}});
  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{st(+b.dataset.p).posted=true;save();sched()});
  $("#csv").onclick=()=>dl("vee-create-schedule.csv",["Date,Time IST,Reel,Title,Platform,Video ready,Posted,Caption"].concat(items.map(r=>{const s=st(r.id);return[s.date,s.time||"",r.num,r.title,s.plat||"Instagram Reel",s.video?"yes":"no",s.posted?"yes":"no",r.caption].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")})).join("\n"),"text/csv");
@@ -174,8 +175,8 @@ $("#t-guide").innerHTML=`<h2>Production guidelines</h2><ul class="g"><li><b>Lang
 $("#t-data").innerHTML=`<h2>Backup and restore</h2><p>Progress is stored in this browser only. Export it regularly.</p><div class="tools"><button class="btn pri" id="eb">Export progress (JSON)</button><label class="btn">Import progress<input type="file" id="ib" accept=".json" hidden></label><button class="btn" id="rb">Reset everything</button></div>
 <h2>All captions and scripts</h2><p>Plain-text copies are in the repo: <code>captions.md</code> and <code>elevenlabs-scripts.md</code>.</p><div class="tools"><button class="btn" id="ac">Download all captions (.txt)</button><button class="btn" id="av">Download all ElevenLabs scripts (.txt)</button></div>`;
 $("#eb").onclick=()=>dl("vee-create-planner-progress.json",JSON.stringify(S,null,1),"application/json");
-$("#ib").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{S=JSON.parse(t);init();save(true);toast("Imported");dash()})};
-$("#rb").onclick=()=>ask("Delete all saved progress?").then(ok=>{if(ok){S={};init();save(true);toast("Reset");dash()}});
+$("#ib").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{S=JSON.parse(t);init();save(true);toast("Imported");reelsTab("main");reelsTab("show");dash()})};
+$("#rb").onclick=()=>ask("Delete all saved progress?").then(ok=>{if(ok){S={};init();save(true);toast("Reset");reelsTab("main");reelsTab("show");dash()}});
 $("#ac").onclick=()=>dl("vee-create-captions.txt",R.map(r=>`=== ${r.num} ${r.title} ===\n${r.caption}\nKeywords: ${r.keywords.join(", ")}`).join("\n\n"),"text/plain");
 $("#av").onclick=()=>dl("vee-create-elevenlabs-scripts.txt",R.filter(r=>r.voice).map(r=>`=== ${r.num} ${r.title} (~${r.seconds}s) ===\n[VOICE_SCRIPT]\n${r.voice}\n\n[SSML]\n${r.ssml}\n\n[CAPTIONS]\n${r.subs.join("\n")}\n\n[PRONUNCIATION]\n${r.pron.join("\n")}`).join("\n\n"),"text/plain");
 reelsTab("main");reelsTab("show");show((location.hash||"#dash").slice(1)||"dash");
