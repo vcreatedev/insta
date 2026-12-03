@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vee Create Reels Planner</title>
+<style>
+:root{--blue:#3867FF;--ink:#111;--char:#292929;--grey:#F3F4F6;--line:#e3e5ea;--ok:#12805c;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--char);background:#fff}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;color:var(--ink);margin:0}
+header{background:var(--ink);color:#fff;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{color:#fff;font-size:22px}header h1 b{color:var(--blue)}header small{color:#aab}
+nav{display:flex;gap:4px;padding:0 24px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav button{border:0;background:none;padding:12px 14px;font:600 14px Inter,sans-serif;color:#666;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ink);border-color:var(--blue)}
+main{max-width:1100px;margin:0 auto;padding:20px 24px 80px}
+.tab{display:none}.tab.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 20px}
+.stat{background:var(--grey);border-radius:10px;padding:14px}.stat b{display:block;font:700 28px "Space Grotesk",sans-serif;color:var(--ink)}.stat span{font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--blue)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+input,select,textarea,button.btn{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff}
+textarea{width:100%;min-height:90px;font:13px/1.45 ui-monospace,Menlo,monospace}
+button.btn{cursor:pointer;font-weight:600}button.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff}
+.card>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card>summary::-webkit-details-marker{display:none}
+.num{font:700 13px "Space Grotesk",sans-serif;background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px}
+.ttl{font-weight:600;color:var(--ink);flex:1;min-width:200px}
+.chip{font-size:12px;border-radius:99px;padding:2px 9px;background:var(--grey);white-space:nowrap}
+.chip.ok{background:#dff5ec;color:var(--ok)}.chip.warn{background:#fdf0dc;color:var(--warn)}.chip.blue{background:#e6ecff;color:var(--blue)}
+.pipe{display:flex;gap:3px}.pipe i{width:14px;height:14px;border-radius:50%;background:var(--line)}.pipe i.d{background:var(--blue)}
+.body{padding:4px 14px 16px;border-top:1px solid var(--line)}
+.sec{margin:14px 0}.sec h3{font-size:14px;margin-bottom:6px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.sec h3 span{font-weight:400;font-size:12px;color:#777}
+pre{white-space:pre-wrap;background:var(--grey);border-radius:8px;padding:10px;margin:0;font:13px/1.5 ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#666}
+.steps{display:flex;flex-wrap:wrap;gap:8px 16px}.steps label{display:flex;gap:6px;align-items:center;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:#666}
+.note{background:#fff8e6;border:1px solid #f1dca0;border-radius:8px;padding:10px 12px;font-size:13px;margin:10px 0}
+.wk{margin:16px 0 4px;font:700 14px "Space Grotesk",sans-serif;color:var(--ink)}
+ul.g li{margin:4px 0}
+@media(max-width:600px){main{padding:14px}header,nav{padding-left:14px;padding-right:14px}}
+</style></head><body>
+<header><div><h1>Vee Create <b>Reels Planner</b></h1><small>We Build. You Grow. · @vcreatewebsites</small></div><small id="saved">Progress saves in this browser. Use Export to back it up.</small></header>
+<nav id="nav"></nav>
+<main>
+<section class="tab" id="t-dash"></section>
+<section class="tab" id="t-reels"></section>
+<section class="tab" id="t-sched"></section>
+<section class="tab" id="t-guide"></section>
+<section class="tab" id="t-data"></section>
+</main>
+<script>
+const D=__DATA__;const R=D.reels;const KEY="vc-reels-planner-v1";
+const STEPS=[["voice","Voiceover generated"],["video","Video created"],["review","Reviewed and approved"],["sched","Scheduled"],["posted","Posted"]];
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const st=i=>S[i]||(S[i]={});
+function init(){const s=st(0);if(s.video===undefined){s.voice=true;s.video=true;s.review=true;s.vstatus="Done";s.note="Existing reel. Mark Scheduled or Posted once confirmed."}}
+init();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s),el=(h)=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild};
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const scriptReady=r=>!r.pending;
+const stage=r=>{const s=st(r.id);if(s.posted)return"Posted";if(s.sched&&s.date)return"Scheduled";if(s.review)return"Approved";if(s.video)return"Video ready";if(s.voice)return"Voiceover ready";return r.pending?"Script pending":"Script ready"};
+const STAGES=["Script pending","Script ready","Voiceover ready","Video ready","Approved","Scheduled","Posted"];
+const tabs=[["dash","Dashboard"],["reels","Reels"],["sched","Schedule"],["guide","Guidelines"],["data","Export / Import"]];
+$("#nav").innerHTML=tabs.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join("");
+function show(k){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+k));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));location.hash=k;if(k==="dash")dash();if(k==="sched")sched()}
+$("#nav").onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k)};
+async function copy(t,btn){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}if(btn){const o=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=o,1200)}}
+const fmtDate=d=>d?new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";
+
+/* Dashboard */
+function dash(){
+ const n=R.length,c=f=>R.filter(f).length;
+ const stats=[["Total reels",n,0],["Scripts drafted",c(r=>!r.pending),c(r=>!r.pending)/n],["Voiceovers generated",c(r=>st(r.id).voice),c(r=>st(r.id).voice)/n],["Videos created",c(r=>st(r.id).video),c(r=>st(r.id).video)/n],["Approved",c(r=>st(r.id).review),c(r=>st(r.id).review)/n],["Scheduled",c(r=>st(r.id).sched&&st(r.id).date),c(r=>st(r.id).sched&&st(r.id).date)/n],["Posted",c(r=>st(r.id).posted),c(r=>st(r.id).posted)/n]];
+ const bySeries=D.series.map(s=>{const rs=R.filter(r=>r.series===s.key);return`<tr><td>${s.name}</td><td>${rs.length}</td><td>${rs.filter(r=>!r.pending).length}</td><td>${rs.filter(r=>st(r.id).video).length}</td><td>${rs.filter(r=>st(r.id).sched&&st(r.id).date).length}</td><td>${rs.filter(r=>st(r.id).posted).length}</td></tr>`}).join("");
+ const next=R.filter(r=>!st(r.id).posted&&st(r.id).sched&&st(r.id).date).sort((a,b)=>(st(a.id).date+(st(a.id).time||"")).localeCompare(st(b.id).date+(st(b.id).time||""))).slice(0,5);
+ $("#t-dash").innerHTML=`<h2>Pipeline</h2><div class="stats">${stats.map(([a,b,p])=>`<div class="stat"><b>${b}</b><span>${a}</span><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div>`).join("")}</div>
+ <div class="note"><b>Workflow:</b> script drafted → ElevenLabs voiceover → video created (V + real website footage) → review → schedule → posted. Tick each step inside a reel as you finish it. The Schedule tab lists everything with a date.</div>
+ <h2>By series</h2><table><tr><th>Series</th><th>Reels</th><th>Scripts</th><th>Videos</th><th>Scheduled</th><th>Posted</th></tr>${bySeries}</table>
+ <h2 style="margin-top:20px">Next up</h2>${next.length?`<table>${next.map(r=>`<tr><td>${fmtDate(st(r.id).date)} ${st(r.id).time||""}</td><td>${r.num} ${esc(r.title)}</td></tr>`).join("")}</table>`:"<p>Nothing scheduled yet. Create videos first, then use the Schedule tab.</p>"}
+ <h2 style="margin-top:20px">Open items before recording</h2><ul class="g">
+ <li><b>13 showcase scripts pending:</b> 72 and 75 to 86. Inspect each live site, then write the script (captions for these are DRAFT and make no feature claims).</li>
+ <li><b>Video 73:</b> website URL not provided. Add it before recording.</li>
+ <li><b>Offer reels (00, 05, 13, 63):</b> confirm the price, one-year hosting and maintenance terms are current before publishing. Brand book: Complete E-commerce is ₹15,000, 10 to 15 days, domain extra (about ₹600 a year).</li>
+ <li><b>Showcases 64 to 71, 73, 74, 86:</b> confirm client permission and that every feature shown is live today. No admin logins or private client data on screen.</li>
+ <li><b>Durations are estimates</b> from word count at about 2.4 words per second. Generate the audio and re-check; trim anything that runs past 45 seconds.</li></ul>`}
+
+/* Reels list */
+let F={q:"",series:"",stage:"",fmt:""};
+function reelsTab(){
+ const fmts=[...new Set(R.map(r=>r.format))].sort();
+ $("#t-reels").innerHTML=`<div class="tools"><input id="q" placeholder="Search title, caption, keyword" size="28"><select id="fs"><option value="">All series</option>${D.series.map(s=>`<option value="${s.key}">${s.name}</option>`).join("")}</select><select id="fst"><option value="">All stages</option>${STAGES.map(s=>`<option>${s}</option>`).join("")}</select><select id="ff"><option value="">All formats</option>${fmts.map(f=>`<option>${f}</option>`).join("")}</select><button class="btn" id="ex">Expand all</button></div><div id="list"></div>`;
+ $("#q").oninput=e=>{F.q=e.target.value.toLowerCase();list()};$("#fs").onchange=e=>{F.series=e.target.value;list()};$("#fst").onchange=e=>{F.stage=e.target.value;list()};$("#ff").onchange=e=>{F.fmt=e.target.value;list()};
+ $("#ex").onclick=()=>{const ds=document.querySelectorAll("#list details");const o=![...ds].every(d=>d.open);ds.forEach(d=>d.open=o)};list()}
+function list(){
+ const rs=R.filter(r=>(!F.series||r.series===F.series)&&(!F.stage||stage(r)===F.stage)&&(!F.fmt||r.format===F.fmt)&&(!F.q||(r.title+r.caption+r.keywords.join(" ")+r.voice).toLowerCase().includes(F.q)));
+ const box=$("#list");box.innerHTML="";const open=rs.length<=3;
+ rs.forEach(r=>{const s=st(r.id);const done=STEPS.filter(([k])=>s[k]).length;
+  const c=el(`<details class="card" ${open?"open":""}><summary><span class="num">${r.num}</span><span class="ttl">${esc(r.title)}</span><span class="chip">${esc(r.seriesName)}</span><span class="chip blue">${esc(r.format)}</span>${r.pending?'<span class="chip warn">Script pending</span>':'<span class="chip ok">Script ready</span>'}${r.seconds?`<span class="chip">~${r.seconds}s</span>`:""}<span class="pipe" title="voice, video, review, scheduled, posted">${STEPS.map(([k])=>`<i class="${s[k]?"d":""}"></i>`).join("")}</span></summary><div class="body"></div></details>`);
+  c.addEventListener("toggle",()=>{if(c.open&&!c.dataset.b){fill(c,r);c.dataset.b=1}});box.appendChild(c);if(open){fill(c,r);c.dataset.b=1}})}
+function fill(c,r){
+ const s=st(r.id),b=c.querySelector(".body");
+ const blk=(t,sub,txt,id)=>`<div class="sec"><h3>${t}<span>${sub||""} <button class="btn" data-copy="${id}">Copy</button></span></h3><pre id="${id}-${r.id}">${esc(txt)}</pre></div>`;
+ b.innerHTML=`
+ <div class="sec"><h3>1. Status</h3><div class="steps"><label><input type="checkbox" disabled ${r.pending?"":"checked"}> Script ${r.pending?"pending":"drafted"}</label>${STEPS.map(([k,n])=>`<label><input type="checkbox" data-k="${k}" ${s[k]?"checked":""}> ${n}</label>`).join("")}</div></div>
+ <div class="sec"><h3>2. Video section <span>${esc(r.format)}${r.site?` · <a href="${r.site}" target="_blank" rel="noopener">${r.site.replace("https://","")}</a>`:""}</span></h3>
+  <div class="note" style="margin-top:0"><b>Visual brief:</b> ${esc(r.visual)}${r.series==="S7"||r.series==="S8"?"<br>Real screen recordings only (desktop and mobile). No AI mockups. Confirm client permission and current features. No admin credentials or private data on screen.":""}</div>
+  <div class="grid"><label class="f">Video status<select data-k="vstatus">${["Not started","Storyboard","Recording","Editing","Review","Done"].map(o=>`<option ${s.vstatus===o||(!s.vstatus&&o==="Not started")?"selected":""}>${o}</option>`).join("")}</select></label>
+  <label class="f">Final duration (sec)<input data-k="dur" type="number" value="${s.dur||""}" placeholder="${r.seconds||""}"></label>
+  <label class="f">Video file / link<input data-k="file" value="${esc(s.file)}" placeholder="Drive link or filename"></label>
+  <label class="f">Footage / assets ready<select data-k="assets">${["","Yes","Partly","No"].map(o=>`<option ${s.assets===o?"selected":""}>${o}</option>`).join("")}</select></label></div>
+  <label class="f" style="margin-top:8px">Production notes<textarea data-k="note" style="min-height:54px">${esc(s.note)}</textarea></label></div>
+ <div class="sec"><h3>3. Schedule</h3><div class="grid"><label class="f">Post date<input type="date" data-k="date" value="${s.date||""}"></label><label class="f">Time (IST)<input type="time" data-k="time" value="${s.time||"19:00"}"></label>
+  <label class="f">Platforms<input data-k="plat" value="${esc(s.plat||"Instagram Reel")}"></label><label class="f">Suggested order<input disabled value="#${r.order} of ${R.length}"></label></div></div>
+ ${blk("4. Instagram caption","caption + hashtags",r.caption,"cap")}
+ <div class="sec"><h3>Keywords <span>for Instagram search, on-screen text and alt text <button class="btn" data-copy="kw">Copy</button></h3><pre id="kw-${r.id}">${esc(r.keywords.join(", "))}</pre></div>
+ ${r.voice?blk("5. ElevenLabs: [VOICE_SCRIPT]","paste only this into text-to-speech",r.voice,"vo")+blk("[SSML]","only for models that support break tags",r.ssml,"ss")+blk("[CAPTIONS]","on-screen subtitles, original spelling",r.subs.join("\n"),"sb")+`<div class="sec"><h3>[PRONUNCIATION]</h3><pre>${esc(r.pron.join("\n")||"No special terms")}</pre></div><div class="sec"><h3>[DELIVERY]</h3><pre>voice: warm, friendly, young male (V), same voice every video
+pace: calm, about 2.4 words/sec · model: Eleven v3 or Multilingual v2 · language: Telugu + English / Indian English
+length: about ${r.seconds} seconds (estimate, ${r.words} words)</pre></div>`:`<div class="sec"><h3>5. ElevenLabs script</h3><div class="note">Script pending. ${r.series==="S8"||r.id===72?"Inspect the live website, confirm features, then write the script.":""}</div></div>`}`;
+ b.querySelectorAll("[data-k]").forEach(i=>{i.onchange=i.oninput=()=>{const k=i.dataset.k;s[k]=i.type==="checkbox"?i.checked:i.value;if(k==="sched"&&i.checked&&!s.date)alert("Set a post date under Schedule.");if(k==="date"&&i.value)s.sched=true;save();const sm=c.querySelector("summary .pipe");if(sm)sm.innerHTML=STEPS.map(([kk])=>`<i class="${s[kk]?"d":""}"></i>`).join("");if(k==="date"||k==="sched"){const cb=b.querySelector('[data-k="sched"]');if(cb)cb.checked=!!s.sched}}});
+ b.querySelectorAll("[data-copy]").forEach(bt=>bt.onclick=()=>copy(document.getElementById(bt.dataset.copy+"-"+r.id).textContent,bt))}
+
+/* Schedule */
+function sched(){
+ const items=R.filter(r=>st(r.id).date).sort((a,b)=>(st(a.id).date+(st(a.id).time||"")).localeCompare(st(b.id).date+(st(b.id).time||"")));
+ const t=new Date();t.setDate(t.getDate()+1);const def=t.toISOString().slice(0,10);
+ let h=`<h2>Schedule</h2><div class="note">Reels are scheduled <b>after</b> their video is created. Auto-fill only places reels that have a finished video, in suggested posting order (series are mixed so showcases, education and offers alternate). Actual publishing happens in Instagram / Meta Business Suite or your scheduler; this planner tracks the plan and exports it.</div>
+ <div class="tools"><label class="f">Start date<input type="date" id="sd" value="${def}"></label><label class="f">Reels per week<select id="pw">${[2,3,4,5,6,7].map(n=>`<option ${n===4?"selected":""}>${n}</option>`).join("")}</select></label><label class="f">Time (IST)<input type="time" id="stm" value="19:00"></label><label class="f">Include<select id="inc"><option value="video">Only videos created</option><option value="all">All reels (planning slots)</option></select></label>
+ <label class="f">&nbsp;<button class="btn pri" id="af">Auto-fill dates</button></label><label class="f">&nbsp;<button class="btn" id="cl">Clear unposted dates</button></label></div>
+ <div class="tools"><button class="btn" id="csv">Download CSV</button><button class="btn" id="ics">Download calendar (.ics)</button></div>`;
+ if(!items.length)h+="<p>No dates yet.</p>";else{let wk="";h+="<table>";items.forEach(r=>{const s=st(r.id),d=new Date(s.date+"T00:00");const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const w="Week of "+fmtDate(mon.toISOString().slice(0,10));if(w!==wk){wk=w;h+=`<tr><td colspan="5" class="wk">${w}</td></tr>`}
+  h+=`<tr><td>${fmtDate(s.date)}<br><small>${s.time||""} IST</small></td><td>${r.num} ${esc(r.title)}</td><td>${esc(s.plat||"Instagram Reel")}</td><td>${s.video?'<span class="chip ok">Video ready</span>':'<span class="chip warn">Video not ready</span>'}</td><td>${s.posted?'<span class="chip ok">Posted</span>':`<button class="btn" data-p="${r.id}">Mark posted</button>`}</td></tr>`});h+="</table>"}
+ $("#t-sched").innerHTML=h;
+ $("#af").onclick=()=>{const only=$("#inc").value==="video",per=+$("#pw").value,start=new Date($("#sd").value+"T00:00"),tm=$("#stm").value;
+  const days={2:[1,4],3:[1,3,5],4:[1,2,4,6],5:[1,2,3,4,5],6:[1,2,3,4,5,6],7:[0,1,2,3,4,5,6]}[per];
+  const q=[...R].sort((a,b)=>a.order-b.order).filter(r=>r.id!==0&&!st(r.id).posted&&!(st(r.id).date&&st(r.id).sched)&&(!only||st(r.id).video)&&!(r.pending&&!only));
+  const cur=new Date(start);cur.setHours(0,0,0,0);
+  q.forEach(r=>{while(!days.includes(cur.getDay()))cur.setDate(cur.getDate()+1);const s=st(r.id);s.date=cur.toISOString().slice(0,10);s.time=tm;s.sched=true;cur.setDate(cur.getDate()+1)});save();sched()};
+ $("#cl").onclick=()=>{if(confirm("Clear dates on all reels that are not posted?")){R.forEach(r=>{const s=st(r.id);if(!s.posted){delete s.date;s.sched=false}});save();sched()}};
+ document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{st(+b.dataset.p).posted=true;save();sched()});
+ $("#csv").onclick=()=>dl("vee-create-schedule.csv",["Date,Time IST,Reel,Title,Platform,Video ready,Posted,Caption"].concat(items.map(r=>{const s=st(r.id);return[s.date,s.time||"",r.num,r.title,s.plat||"Instagram Reel",s.video?"yes":"no",s.posted?"yes":"no",r.caption].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")})).join("\n"),"text/csv");
+ $("#ics").onclick=()=>{const p=n=>String(n).padStart(2,"0");const ev=items.map(r=>{const s=st(r.id),[y,m,d]=s.date.split("-"),[hh,mm]=(s.time||"19:00").split(":");return`BEGIN:VEVENT\nUID:vc-reel-${r.num}@veecreate\nDTSTAMP:20261203T000000Z\nDTSTART;TZID=Asia/Kolkata:${y}${m}${d}T${hh}${mm}00\nDURATION:PT30M\nSUMMARY:Post reel ${r.num}: ${r.title.replace(/[,;]/g," ")}\nEND:VEVENT`}).join("\n");dl("vee-create-schedule.ics","BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Vee Create//Reels Planner//EN\n"+ev+"\nEND:VCALENDAR","text/calendar")}}
+function dl(n,t,m){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+
+/* Guidelines */
+$("#t-guide").innerHTML=`<h2>Production guidelines</h2><ul class="g"><li><b>Language:</b> natural conversational Telugu and English (Tenglish), Roman letters only.</li><li><b>Length:</b> about 25 to 45 seconds. Vertical 9:16, 1080 x 1920. Character: V. Brand colours: Electric Blue #3867FF, black, white.</li><li><b>Voiceover:</b> ElevenLabs (Eleven v3 or Multilingual v2), the same Indian male voice every time. Calm pace, no newsreader or advert tone, do not force emotion tags.</li><li><b>Visuals:</b> real website footage, desktop and mobile. No random stock footage or AI mockups of client websites.</li><li><b>Subtitles:</b> readable and synced; use the [CAPTIONS] block.</li><li><b>Audio:</b> licensed or original music only, kept under the voice.</li><li><b>CTA:</b> use only where natural. Do not force a pitch into educational reels.</li><li><b>Claims:</b> no unmeasured business results. Verify prices and support terms before offer reels.</li></ul>
+<h2>Content formats</h2><ol class="g"><li>V explaining a business problem</li><li>V explaining a technical concept</li><li>Real website walkthroughs</li><li>Behind-the-scenes development</li><li>Animated owner and customer interactions</li><li>Website feature demonstrations</li><li>Before-and-after comparisons</li><li>Business education</li><li>Direct offer ads</li><li>Development procedure explainers</li></ol>
+<h2>How to use ElevenLabs scripts</h2><ol class="g"><li>Open a reel, copy <b>[VOICE_SCRIPT]</b>, paste into ElevenLabs text to speech.</li><li>Settings: stability mid, similarity high, style low, speaker boost on.</li><li>If a Tenglish word sounds wrong, respell it in the voice line only and regenerate that line.</li><li>Download the MP3, then build the video and sync subtitles from [CAPTIONS].</li></ol>`;
+
+/* Export */
+$("#t-data").innerHTML=`<h2>Backup and restore</h2><p>Progress is stored in this browser only. Export it regularly.</p><div class="tools"><button class="btn pri" id="eb">Export progress (JSON)</button><label class="btn">Import progress<input type="file" id="ib" accept=".json" hidden></label><button class="btn" id="rb">Reset everything</button></div>
+<h2>All captions and scripts</h2><p>Plain-text copies are in the repo: <code>captions.md</code> and <code>elevenlabs-scripts.md</code>.</p><div class="tools"><button class="btn" id="ac">Download all captions (.txt)</button><button class="btn" id="av">Download all ElevenLabs scripts (.txt)</button></div>`;
+$("#eb").onclick=()=>dl("vee-create-planner-progress.json",JSON.stringify(S,null,1),"application/json");
+$("#ib").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{S=JSON.parse(t);save();init();alert("Imported.");location.reload()})};
+$("#rb").onclick=()=>{if(confirm("Delete all saved progress?")){localStorage.removeItem(KEY);location.reload()}};
+$("#ac").onclick=()=>dl("vee-create-captions.txt",R.map(r=>`=== ${r.num} ${r.title} ===\n${r.caption}\nKeywords: ${r.keywords.join(", ")}`).join("\n\n"),"text/plain");
+$("#av").onclick=()=>dl("vee-create-elevenlabs-scripts.txt",R.filter(r=>r.voice).map(r=>`=== ${r.num} ${r.title} (~${r.seconds}s) ===\n[VOICE_SCRIPT]\n${r.voice}\n\n[SSML]\n${r.ssml}\n\n[CAPTIONS]\n${r.subs.join("\n")}\n\n[PRONUNCIATION]\n${r.pron.join("\n")}`).join("\n\n"),"text/plain");
+reelsTab();show((location.hash||"#dash").slice(1)||"dash");
+</script></body></html>
