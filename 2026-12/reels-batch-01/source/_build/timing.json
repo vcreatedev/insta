@@ -1,0 +1,2320 @@
+{
+ "r00": {
+  "audio": "8ea4f184-1.mp3",
+  "words": [
+   {
+    "w": "Hi",
+    "line": 0,
+    "s": 0.24,
+    "e": 0.3
+   },
+   {
+    "w": "guys!",
+    "line": 0,
+    "s": 0.3,
+    "e": 0.76
+   },
+   {
+    "w": "Budget",
+    "line": 1,
+    "s": 1.44,
+    "e": 1.44
+   },
+   {
+    "w": "lo",
+    "line": 1,
+    "s": 1.44,
+    "e": 1.62
+   },
+   {
+    "w": "e-commerce",
+    "line": 1,
+    "s": 1.62,
+    "e": 2.12
+   },
+   {
+    "w": "website",
+    "line": 1,
+    "s": 2.12,
+    "e": 2.5
+   },
+   {
+    "w": "kosam",
+    "line": 1,
+    "s": 2.5,
+    "e": 2.8
+   },
+   {
+    "w": "chustunnara?",
+    "line": 1,
+    "s": 2.8,
+    "e": 3.14
+   },
+   {
+    "w": "That",
+    "line": 2,
+    "s": 3.34,
+    "e": 3.92
+   },
+   {
+    "w": "too,",
+    "line": 2,
+    "s": 3.92,
+    "e": 4.2
+   },
+   {
+    "w": "completely",
+    "line": 2,
+    "s": 4.22,
+    "e": 4.8
+   },
+   {
+    "w": "custom",
+    "line": 2,
+    "s": 4.8,
+    "e": 5.18
+   },
+   {
+    "w": "design",
+    "line": 2,
+    "s": 5.18,
+    "e": 5.56
+   },
+   {
+    "w": "tho!",
+    "line": 2,
+    "s": 5.56,
+    "e": 6.04
+   },
+   {
+    "w": "Vee",
+    "line": 3,
+    "s": 6.28,
+    "e": 6.38
+   },
+   {
+    "w": "Create",
+    "line": 3,
+    "s": 6.38,
+    "e": 6.64
+   },
+   {
+    "w": "lo,",
+    "line": 3,
+    "s": 6.64,
+    "e": 6.92
+   },
+   {
+    "w": "fifteen",
+    "line": 3,
+    "s": 7.2,
+    "e": 7.32
+   },
+   {
+    "w": "thousand",
+    "line": 3,
+    "s": 7.32,
+    "e": 7.74
+   },
+   {
+    "w": "rupees",
+    "line": 3,
+    "s": 7.74,
+    "e": 8.02
+   },
+   {
+    "w": "lo",
+    "line": 3,
+    "s": 8.02,
+    "e": 8.28
+   },
+   {
+    "w": "complete",
+    "line": 3,
+    "s": 8.28,
+    "e": 8.76
+   },
+   {
+    "w": "e-commerce",
+    "line": 3,
+    "s": 8.76,
+    "e": 9.22
+   },
+   {
+    "w": "provide",
+    "line": 3,
+    "s": 9.22,
+    "e": 9.58
+   },
+   {
+    "w": "chestunnam.",
+    "line": 3,
+    "s": 9.58,
+    "e": 10.28
+   },
+   {
+    "w": "Custom",
+    "line": 4,
+    "s": 10.34,
+    "e": 10.76
+   },
+   {
+    "w": "CMS",
+    "line": 4,
+    "s": 10.76,
+    "e": 11.26
+   },
+   {
+    "w": "admin",
+    "line": 4,
+    "s": 11.26,
+    "e": 11.56
+   },
+   {
+    "w": "tho,",
+    "line": 4,
+    "s": 11.56,
+    "e": 11.92
+   },
+   {
+    "w": "mee",
+    "line": 4,
+    "s": 12.0,
+    "e": 12.04
+   },
+   {
+    "w": "website",
+    "line": 4,
+    "s": 12.04,
+    "e": 12.46
+   },
+   {
+    "w": "prathi",
+    "line": 4,
+    "s": 12.46,
+    "e": 12.9
+   },
+   {
+    "w": "corner",
+    "line": 4,
+    "s": 12.9,
+    "e": 13.26
+   },
+   {
+    "w": "meere",
+    "line": 4,
+    "s": 13.26,
+    "e": 13.58
+   },
+   {
+    "w": "change",
+    "line": 4,
+    "s": 13.58,
+    "e": 13.86
+   },
+   {
+    "w": "cheyyochu.",
+    "line": 4,
+    "s": 13.86,
+    "e": 14.34
+   },
+   {
+    "w": "Online",
+    "line": 5,
+    "s": 14.58,
+    "e": 14.96
+   },
+   {
+    "w": "payments,",
+    "line": 5,
+    "s": 14.96,
+    "e": 15.44
+   },
+   {
+    "w": "SEO,",
+    "line": 5,
+    "s": 15.76,
+    "e": 16.2
+   },
+   {
+    "w": "mobile",
+    "line": 5,
+    "s": 16.38,
+    "e": 16.6
+   },
+   {
+    "w": "friendly,",
+    "line": 5,
+    "s": 16.6,
+    "e": 17.02
+   },
+   {
+    "w": "free",
+    "line": 5,
+    "s": 17.3,
+    "e": 17.44
+   },
+   {
+    "w": "deployment,",
+    "line": 5,
+    "s": 17.44,
+    "e": 17.96
+   },
+   {
+    "w": "one",
+    "line": 5,
+    "s": 18.26,
+    "e": 18.4
+   },
+   {
+    "w": "year",
+    "line": 5,
+    "s": 18.4,
+    "e": 18.56
+   },
+   {
+    "w": "service",
+    "line": 5,
+    "s": 18.56,
+    "e": 18.94
+   },
+   {
+    "w": "and",
+    "line": 5,
+    "s": 18.94,
+    "e": 19.1
+   },
+   {
+    "w": "maintenance.",
+    "line": 5,
+    "s": 19.1,
+    "e": 19.58
+   },
+   {
+    "w": "Ten",
+    "line": 6,
+    "s": 19.92,
+    "e": 20.1
+   },
+   {
+    "w": "to",
+    "line": 6,
+    "s": 20.1,
+    "e": 20.28
+   },
+   {
+    "w": "fifteen",
+    "line": 6,
+    "s": 20.28,
+    "e": 20.6
+   },
+   {
+    "w": "days",
+    "line": 6,
+    "s": 20.6,
+    "e": 20.88
+   },
+   {
+    "w": "lo",
+    "line": 6,
+    "s": 20.88,
+    "e": 21.08
+   },
+   {
+    "w": "live.",
+    "line": 6,
+    "s": 21.08,
+    "e": 21.62
+   },
+   {
+    "w": "Screen",
+    "line": 7,
+    "s": 21.74,
+    "e": 22.06
+   },
+   {
+    "w": "paina",
+    "line": 7,
+    "s": 22.06,
+    "e": 22.38
+   },
+   {
+    "w": "kanipistunna",
+    "line": 7,
+    "s": 22.38,
+    "e": 22.9
+   },
+   {
+    "w": "number",
+    "line": 7,
+    "s": 22.9,
+    "e": 23.14
+   },
+   {
+    "w": "ki",
+    "line": 7,
+    "s": 23.14,
+    "e": 23.32
+   },
+   {
+    "w": "contact",
+    "line": 7,
+    "s": 23.32,
+    "e": 23.72
+   },
+   {
+    "w": "avvandi.",
+    "line": 7,
+    "s": 23.72,
+    "e": 24.08
+   }
+  ],
+  "lines": [
+   "Hi guys!",
+   "Budget lo e-commerce website kosam chustunnara?",
+   "That too, completely custom design tho!",
+   "Vee Create lo, fifteen thousand rupees lo complete e-commerce provide chestunnam.",
+   "Custom CMS admin tho, mee website prathi corner meere change cheyyochu.",
+   "Online payments, SEO, mobile friendly, free deployment, one year service and maintenance.",
+   "Ten to fifteen days lo live.",
+   "Screen paina kanipistunna number ki contact avvandi."
+  ],
+  "lineT": [
+   [
+    0.24,
+    0.76
+   ],
+   [
+    1.44,
+    3.14
+   ],
+   [
+    3.34,
+    6.04
+   ],
+   [
+    6.28,
+    10.28
+   ],
+   [
+    10.34,
+    14.34
+   ],
+   [
+    14.58,
+    19.58
+   ],
+   [
+    19.92,
+    21.62
+   ],
+   [
+    21.74,
+    24.08
+   ]
+  ]
+ },
+ "r01": {
+  "audio": "692a6c69-2.mp3",
+  "words": [
+   {
+    "w": "Instagram",
+    "line": 0,
+    "s": 0.1,
+    "e": 0.74
+   },
+   {
+    "w": "lo",
+    "line": 0,
+    "s": 0.74,
+    "e": 0.92
+   },
+   {
+    "w": "business",
+    "line": 0,
+    "s": 0.92,
+    "e": 1.28
+   },
+   {
+    "w": "chese",
+    "line": 0,
+    "s": 1.28,
+    "e": 1.62
+   },
+   {
+    "w": "vallaki",
+    "line": 0,
+    "s": 1.62,
+    "e": 2.18
+   },
+   {
+    "w": "oka",
+    "line": 0,
+    "s": 2.18,
+    "e": 2.64
+   },
+   {
+    "w": "common",
+    "line": 0,
+    "s": 2.64,
+    "e": 3.0
+   },
+   {
+    "w": "problem",
+    "line": 0,
+    "s": 3.0,
+    "e": 3.4
+   },
+   {
+    "w": "untundi.",
+    "line": 0,
+    "s": 3.4,
+    "e": 4.68
+   },
+   {
+    "w": "Customer",
+    "line": 1,
+    "s": 5.14,
+    "e": 5.14
+   },
+   {
+    "w": "ki",
+    "line": 1,
+    "s": 5.14,
+    "e": 5.42
+   },
+   {
+    "w": "oka",
+    "line": 1,
+    "s": 5.42,
+    "e": 5.68
+   },
+   {
+    "w": "product",
+    "line": 1,
+    "s": 5.68,
+    "e": 6.0
+   },
+   {
+    "w": "nachindi",
+    "line": 1,
+    "s": 6.0,
+    "e": 6.36
+   },
+   {
+    "w": "anukondi.",
+    "line": 1,
+    "s": 6.36,
+    "e": 7.42
+   },
+   {
+    "w": "Price",
+    "line": 2,
+    "s": 7.54,
+    "e": 7.86
+   },
+   {
+    "w": "entha",
+    "line": 2,
+    "s": 7.86,
+    "e": 8.52
+   },
+   {
+    "w": "ani",
+    "line": 2,
+    "s": 8.52,
+    "e": 8.74
+   },
+   {
+    "w": "message",
+    "line": 2,
+    "s": 8.74,
+    "e": 9.06
+   },
+   {
+    "w": "chestharu.",
+    "line": 2,
+    "s": 9.06,
+    "e": 10.02
+   },
+   {
+    "w": "Manam",
+    "line": 3,
+    "s": 10.68,
+    "e": 10.96
+   },
+   {
+    "w": "reply",
+    "line": 3,
+    "s": 10.96,
+    "e": 11.34
+   },
+   {
+    "w": "iche",
+    "line": 3,
+    "s": 11.34,
+    "e": 11.58
+   },
+   {
+    "w": "lopu,",
+    "line": 3,
+    "s": 11.58,
+    "e": 12.16
+   },
+   {
+    "w": "aa",
+    "line": 3,
+    "s": 12.22,
+    "e": 12.4
+   },
+   {
+    "w": "customer",
+    "line": 3,
+    "s": 12.4,
+    "e": 12.82
+   },
+   {
+    "w": "vere",
+    "line": 3,
+    "s": 12.82,
+    "e": 13.14
+   },
+   {
+    "w": "page",
+    "line": 3,
+    "s": 13.14,
+    "e": 13.54
+   },
+   {
+    "w": "lo",
+    "line": 3,
+    "s": 13.54,
+    "e": 13.68
+   },
+   {
+    "w": "ade",
+    "line": 3,
+    "s": 13.68,
+    "e": 14.0
+   },
+   {
+    "w": "product",
+    "line": 3,
+    "s": 14.0,
+    "e": 14.34
+   },
+   {
+    "w": "chusi",
+    "line": 3,
+    "s": 14.34,
+    "e": 14.66
+   },
+   {
+    "w": "undochu.",
+    "line": 3,
+    "s": 14.66,
+    "e": 15.14
+   },
+   {
+    "w": "Ade",
+    "line": 4,
+    "s": 15.66,
+    "e": 15.94
+   },
+   {
+    "w": "website",
+    "line": 4,
+    "s": 15.94,
+    "e": 16.32
+   },
+   {
+    "w": "unte,",
+    "line": 4,
+    "s": 16.32,
+    "e": 16.88
+   },
+   {
+    "w": "price,",
+    "line": 4,
+    "s": 17.18,
+    "e": 17.6
+   },
+   {
+    "w": "stock,",
+    "line": 4,
+    "s": 17.9,
+    "e": 18.22
+   },
+   {
+    "w": "delivery",
+    "line": 4,
+    "s": 18.5,
+    "e": 18.8
+   },
+   {
+    "w": "details",
+    "line": 4,
+    "s": 18.8,
+    "e": 19.24
+   },
+   {
+    "w": "anni",
+    "line": 4,
+    "s": 19.24,
+    "e": 19.72
+   },
+   {
+    "w": "akkade",
+    "line": 4,
+    "s": 19.72,
+    "e": 20.02
+   },
+   {
+    "w": "untayi.",
+    "line": 4,
+    "s": 20.02,
+    "e": 20.72
+   },
+   {
+    "w": "Customer",
+    "line": 5,
+    "s": 20.78,
+    "e": 21.26
+   },
+   {
+    "w": "mana",
+    "line": 5,
+    "s": 21.26,
+    "e": 21.46
+   },
+   {
+    "w": "reply",
+    "line": 5,
+    "s": 21.46,
+    "e": 21.84
+   },
+   {
+    "w": "kosam",
+    "line": 5,
+    "s": 21.84,
+    "e": 22.12
+   },
+   {
+    "w": "wait",
+    "line": 5,
+    "s": 22.12,
+    "e": 22.4
+   },
+   {
+    "w": "cheyyalsina",
+    "line": 5,
+    "s": 22.4,
+    "e": 22.71
+   },
+   {
+    "w": "avasaram",
+    "line": 5,
+    "s": 22.71,
+    "e": 23.03
+   },
+   {
+    "w": "undadu.",
+    "line": 5,
+    "s": 23.03,
+    "e": 23.34
+   },
+   {
+    "w": "Instagram",
+    "line": 6,
+    "s": 23.86,
+    "e": 24.4
+   },
+   {
+    "w": "lo",
+    "line": 6,
+    "s": 24.4,
+    "e": 24.64
+   },
+   {
+    "w": "marketing",
+    "line": 6,
+    "s": 24.64,
+    "e": 25.08
+   },
+   {
+    "w": "cheskovachu.",
+    "line": 6,
+    "s": 25.08,
+    "e": 25.76
+   },
+   {
+    "w": "Website",
+    "line": 7,
+    "s": 26.16,
+    "e": 26.62
+   },
+   {
+    "w": "lo",
+    "line": 7,
+    "s": 26.62,
+    "e": 26.76
+   },
+   {
+    "w": "orders",
+    "line": 7,
+    "s": 26.76,
+    "e": 27.14
+   },
+   {
+    "w": "manage",
+    "line": 7,
+    "s": 27.14,
+    "e": 27.46
+   },
+   {
+    "w": "cheskovachu.",
+    "line": 7,
+    "s": 27.46,
+    "e": 28.08
+   },
+   {
+    "w": "Renditiki",
+    "line": 8,
+    "s": 28.78,
+    "e": 29.34
+   },
+   {
+    "w": "different",
+    "line": 8,
+    "s": 29.34,
+    "e": 29.72
+   },
+   {
+    "w": "purpose",
+    "line": 8,
+    "s": 29.72,
+    "e": 29.98
+   },
+   {
+    "w": "undi.",
+    "line": 8,
+    "s": 29.98,
+    "e": 29.98
+   }
+  ],
+  "lines": [
+   "Instagram lo business chese vallaki oka common problem untundi.",
+   "Customer ki oka product nachindi anukondi.",
+   "Price entha ani message chestharu.",
+   "Manam reply iche lopu, aa customer vere page lo ade product chusi undochu.",
+   "Ade website unte, price, stock, delivery details anni akkade untayi.",
+   "Customer mana reply kosam wait cheyyalsina avasaram undadu.",
+   "Instagram lo marketing cheskovachu.",
+   "Website lo orders manage cheskovachu.",
+   "Renditiki different purpose undi."
+  ],
+  "lineT": [
+   [
+    0.1,
+    4.68
+   ],
+   [
+    5.14,
+    7.42
+   ],
+   [
+    7.54,
+    10.02
+   ],
+   [
+    10.68,
+    15.14
+   ],
+   [
+    15.66,
+    20.72
+   ],
+   [
+    20.78,
+    23.34
+   ],
+   [
+    23.86,
+    25.76
+   ],
+   [
+    26.16,
+    28.08
+   ],
+   [
+    28.78,
+    29.98
+   ]
+  ]
+ },
+ "r34": {
+  "audio": "8a5448b9-3.mp3",
+  "words": [
+   {
+    "w": "Real",
+    "line": 0,
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "w": "estate",
+    "line": 0,
+    "s": 0.4,
+    "e": 0.84
+   },
+   {
+    "w": "lo",
+    "line": 0,
+    "s": 0.84,
+    "e": 0.92
+   },
+   {
+    "w": "oka",
+    "line": 0,
+    "s": 0.92,
+    "e": 1.16
+   },
+   {
+    "w": "property",
+    "line": 0,
+    "s": 1.16,
+    "e": 1.58
+   },
+   {
+    "w": "gurinchi",
+    "line": 0,
+    "s": 1.58,
+    "e": 2.0
+   },
+   {
+    "w": "customer",
+    "line": 0,
+    "s": 2.0,
+    "e": 2.42
+   },
+   {
+    "w": "ki",
+    "line": 0,
+    "s": 2.42,
+    "e": 2.7
+   },
+   {
+    "w": "explain",
+    "line": 0,
+    "s": 2.7,
+    "e": 2.94
+   },
+   {
+    "w": "cheyyalante",
+    "line": 0,
+    "s": 2.94,
+    "e": 3.52
+   },
+   {
+    "w": "chala",
+    "line": 0,
+    "s": 3.52,
+    "e": 4.02
+   },
+   {
+    "w": "information",
+    "line": 0,
+    "s": 4.02,
+    "e": 4.54
+   },
+   {
+    "w": "untundi.",
+    "line": 0,
+    "s": 4.54,
+    "e": 5.38
+   },
+   {
+    "w": "Location,",
+    "line": 1,
+    "s": 5.72,
+    "e": 6.1
+   },
+   {
+    "w": "floor",
+    "line": 1,
+    "s": 6.26,
+    "e": 6.54
+   },
+   {
+    "w": "plans,",
+    "line": 1,
+    "s": 6.54,
+    "e": 6.92
+   },
+   {
+    "w": "amenities,",
+    "line": 1,
+    "s": 7.2,
+    "e": 7.64
+   },
+   {
+    "w": "nearby",
+    "line": 1,
+    "s": 8.04,
+    "e": 8.24
+   },
+   {
+    "w": "facilities,",
+    "line": 1,
+    "s": 8.24,
+    "e": 8.9
+   },
+   {
+    "w": "site",
+    "line": 1,
+    "s": 9.14,
+    "e": 9.42
+   },
+   {
+    "w": "visit",
+    "line": 1,
+    "s": 9.42,
+    "e": 9.66
+   },
+   {
+    "w": "details.",
+    "line": 1,
+    "s": 9.66,
+    "e": 10.22
+   },
+   {
+    "w": "Prathi",
+    "line": 2,
+    "s": 11.36,
+    "e": 11.5
+   },
+   {
+    "w": "enquiry",
+    "line": 2,
+    "s": 11.5,
+    "e": 12.02
+   },
+   {
+    "w": "ki",
+    "line": 2,
+    "s": 12.02,
+    "e": 12.16
+   },
+   {
+    "w": "photos",
+    "line": 2,
+    "s": 12.16,
+    "e": 12.58
+   },
+   {
+    "w": "and",
+    "line": 2,
+    "s": 12.58,
+    "e": 12.76
+   },
+   {
+    "w": "PDFs",
+    "line": 2,
+    "s": 12.76,
+    "e": 13.4
+   },
+   {
+    "w": "separate",
+    "line": 2,
+    "s": 13.4,
+    "e": 13.6
+   },
+   {
+    "w": "ga",
+    "line": 2,
+    "s": 13.6,
+    "e": 13.76
+   },
+   {
+    "w": "pampinchadam",
+    "line": 2,
+    "s": 13.76,
+    "e": 14.28
+   },
+   {
+    "w": "kanna,",
+    "line": 2,
+    "s": 14.28,
+    "e": 14.62
+   },
+   {
+    "w": "property",
+    "line": 3,
+    "s": 14.86,
+    "e": 15.36
+   },
+   {
+    "w": "ki",
+    "line": 3,
+    "s": 15.36,
+    "e": 15.52
+   },
+   {
+    "w": "sambandhinchina",
+    "line": 3,
+    "s": 15.52,
+    "e": 16.1
+   },
+   {
+    "w": "information",
+    "line": 3,
+    "s": 16.1,
+    "e": 16.68
+   },
+   {
+    "w": "antha",
+    "line": 3,
+    "s": 16.68,
+    "e": 17.12
+   },
+   {
+    "w": "oka",
+    "line": 3,
+    "s": 17.12,
+    "e": 17.4
+   },
+   {
+    "w": "page",
+    "line": 3,
+    "s": 17.4,
+    "e": 17.72
+   },
+   {
+    "w": "lo",
+    "line": 3,
+    "s": 17.72,
+    "e": 17.84
+   },
+   {
+    "w": "arrange",
+    "line": 3,
+    "s": 17.84,
+    "e": 18.1
+   },
+   {
+    "w": "cheyyochu.",
+    "line": 3,
+    "s": 18.1,
+    "e": 18.52
+   },
+   {
+    "w": "Customer",
+    "line": 4,
+    "s": 18.88,
+    "e": 19.26
+   },
+   {
+    "w": "family",
+    "line": 4,
+    "s": 19.26,
+    "e": 19.64
+   },
+   {
+    "w": "tho",
+    "line": 4,
+    "s": 19.64,
+    "e": 19.84
+   },
+   {
+    "w": "kurchuni",
+    "line": 4,
+    "s": 19.84,
+    "e": 20.22
+   },
+   {
+    "w": "details",
+    "line": 4,
+    "s": 20.22,
+    "e": 20.6
+   },
+   {
+    "w": "chusukovachu.",
+    "line": 4,
+    "s": 20.6,
+    "e": 21.24
+   },
+   {
+    "w": "Nachithe",
+    "line": 5,
+    "s": 21.64,
+    "e": 22.04
+   },
+   {
+    "w": "site",
+    "line": 5,
+    "s": 22.04,
+    "e": 22.36
+   },
+   {
+    "w": "visit",
+    "line": 5,
+    "s": 22.36,
+    "e": 22.62
+   },
+   {
+    "w": "kosam",
+    "line": 5,
+    "s": 22.62,
+    "e": 22.92
+   },
+   {
+    "w": "contact",
+    "line": 5,
+    "s": 22.92,
+    "e": 23.34
+   },
+   {
+    "w": "avvachu.",
+    "line": 5,
+    "s": 23.34,
+    "e": 23.72
+   },
+   {
+    "w": "Sales",
+    "line": 6,
+    "s": 24.18,
+    "e": 24.52
+   },
+   {
+    "w": "team",
+    "line": 6,
+    "s": 24.52,
+    "e": 24.72
+   },
+   {
+    "w": "ki",
+    "line": 6,
+    "s": 24.72,
+    "e": 24.9
+   },
+   {
+    "w": "kuda",
+    "line": 6,
+    "s": 24.9,
+    "e": 25.04
+   },
+   {
+    "w": "explain",
+    "line": 6,
+    "s": 25.04,
+    "e": 25.4
+   },
+   {
+    "w": "cheyyadam",
+    "line": 6,
+    "s": 25.4,
+    "e": 25.51
+   },
+   {
+    "w": "easy",
+    "line": 6,
+    "s": 25.51,
+    "e": 25.61
+   },
+   {
+    "w": "avuthundi.",
+    "line": 6,
+    "s": 25.61,
+    "e": 25.72
+   },
+   {
+    "w": "Budget",
+    "line": 7,
+    "s": 26.48,
+    "e": 27.16
+   },
+   {
+    "w": "lo",
+    "line": 7,
+    "s": 27.16,
+    "e": 27.34
+   },
+   {
+    "w": "website",
+    "line": 7,
+    "s": 27.34,
+    "e": 27.74
+   },
+   {
+    "w": "kosam",
+    "line": 7,
+    "s": 27.74,
+    "e": 28.06
+   },
+   {
+    "w": "chusthunte,",
+    "line": 7,
+    "s": 28.06,
+    "e": 28.48
+   },
+   {
+    "w": "screen",
+    "line": 7,
+    "s": 28.7,
+    "e": 29.04
+   },
+   {
+    "w": "paina",
+    "line": 7,
+    "s": 29.04,
+    "e": 29.42
+   },
+   {
+    "w": "kanipisthunna",
+    "line": 7,
+    "s": 29.42,
+    "e": 29.9
+   },
+   {
+    "w": "number",
+    "line": 7,
+    "s": 29.9,
+    "e": 30.16
+   },
+   {
+    "w": "ki",
+    "line": 7,
+    "s": 30.16,
+    "e": 30.32
+   },
+   {
+    "w": "contact",
+    "line": 7,
+    "s": 30.32,
+    "e": 30.7
+   },
+   {
+    "w": "avvandi.",
+    "line": 7,
+    "s": 30.7,
+    "e": 31.04
+   }
+  ],
+  "lines": [
+   "Real estate lo oka property gurinchi customer ki explain cheyyalante chala information untundi.",
+   "Location, floor plans, amenities, nearby facilities, site visit details.",
+   "Prathi enquiry ki photos and PDFs separate ga pampinchadam kanna,",
+   "property ki sambandhinchina information antha oka page lo arrange cheyyochu.",
+   "Customer family tho kurchuni details chusukovachu.",
+   "Nachithe site visit kosam contact avvachu.",
+   "Sales team ki kuda explain cheyyadam easy avuthundi.",
+   "Budget lo website kosam chusthunte, screen paina kanipisthunna number ki contact avvandi."
+  ],
+  "lineT": [
+   [
+    0.0,
+    5.38
+   ],
+   [
+    5.72,
+    10.22
+   ],
+   [
+    11.36,
+    14.62
+   ],
+   [
+    14.86,
+    18.52
+   ],
+   [
+    18.88,
+    21.24
+   ],
+   [
+    21.64,
+    23.72
+   ],
+   [
+    24.18,
+    25.72
+   ],
+   [
+    26.48,
+    31.04
+   ]
+  ]
+ },
+ "r24": {
+  "audio": "f415a36c-4.mp3",
+  "words": [
+   {
+    "w": "Suppose",
+    "line": 0,
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "w": "manam",
+    "line": 0,
+    "s": 0.48,
+    "e": 0.74
+   },
+   {
+    "w": "oka",
+    "line": 0,
+    "s": 0.74,
+    "e": 0.96
+   },
+   {
+    "w": "service",
+    "line": 0,
+    "s": 0.96,
+    "e": 1.3
+   },
+   {
+    "w": "kosam",
+    "line": 0,
+    "s": 1.3,
+    "e": 1.68
+   },
+   {
+    "w": "Google",
+    "line": 0,
+    "s": 1.68,
+    "e": 2.06
+   },
+   {
+    "w": "lo",
+    "line": 0,
+    "s": 2.06,
+    "e": 2.18
+   },
+   {
+    "w": "search",
+    "line": 0,
+    "s": 2.18,
+    "e": 2.46
+   },
+   {
+    "w": "chesam.",
+    "line": 0,
+    "s": 2.46,
+    "e": 3.1
+   },
+   {
+    "w": "Three",
+    "line": 1,
+    "s": 3.44,
+    "e": 3.44
+   },
+   {
+    "w": "or",
+    "line": 1,
+    "s": 3.44,
+    "e": 3.62
+   },
+   {
+    "w": "four",
+    "line": 1,
+    "s": 3.62,
+    "e": 3.88
+   },
+   {
+    "w": "businesses",
+    "line": 1,
+    "s": 3.88,
+    "e": 4.28
+   },
+   {
+    "w": "dorikayi.",
+    "line": 1,
+    "s": 4.28,
+    "e": 5.62
+   },
+   {
+    "w": "Andulo",
+    "line": 2,
+    "s": 5.9,
+    "e": 6.0
+   },
+   {
+    "w": "okari",
+    "line": 2,
+    "s": 6.0,
+    "e": 6.26
+   },
+   {
+    "w": "website",
+    "line": 2,
+    "s": 6.26,
+    "e": 6.72
+   },
+   {
+    "w": "lo",
+    "line": 2,
+    "s": 6.72,
+    "e": 6.92
+   },
+   {
+    "w": "services,",
+    "line": 2,
+    "s": 6.92,
+    "e": 7.54
+   },
+   {
+    "w": "previous",
+    "line": 2,
+    "s": 7.74,
+    "e": 8.1
+   },
+   {
+    "w": "work,",
+    "line": 2,
+    "s": 8.1,
+    "e": 8.44
+   },
+   {
+    "w": "reviews",
+    "line": 2,
+    "s": 8.54,
+    "e": 8.94
+   },
+   {
+    "w": "anni",
+    "line": 2,
+    "s": 8.94,
+    "e": 9.34
+   },
+   {
+    "w": "clear",
+    "line": 2,
+    "s": 9.34,
+    "e": 9.74
+   },
+   {
+    "w": "ga",
+    "line": 2,
+    "s": 9.74,
+    "e": 9.86
+   },
+   {
+    "w": "unnayi.",
+    "line": 2,
+    "s": 9.86,
+    "e": 10.46
+   },
+   {
+    "w": "Migatha",
+    "line": 3,
+    "s": 10.76,
+    "e": 10.98
+   },
+   {
+    "w": "vallaki",
+    "line": 3,
+    "s": 10.98,
+    "e": 11.32
+   },
+   {
+    "w": "just",
+    "line": 3,
+    "s": 11.32,
+    "e": 11.64
+   },
+   {
+    "w": "contact",
+    "line": 3,
+    "s": 11.64,
+    "e": 12.06
+   },
+   {
+    "w": "number",
+    "line": 3,
+    "s": 12.06,
+    "e": 12.28
+   },
+   {
+    "w": "undi.",
+    "line": 3,
+    "s": 12.28,
+    "e": 12.9
+   },
+   {
+    "w": "Manam",
+    "line": 4,
+    "s": 13.18,
+    "e": 13.34
+   },
+   {
+    "w": "naturally",
+    "line": 4,
+    "s": 13.34,
+    "e": 13.9
+   },
+   {
+    "w": "mundhu",
+    "line": 4,
+    "s": 13.9,
+    "e": 14.3
+   },
+   {
+    "w": "evari",
+    "line": 4,
+    "s": 14.3,
+    "e": 14.58
+   },
+   {
+    "w": "gurinchi",
+    "line": 4,
+    "s": 14.58,
+    "e": 14.9
+   },
+   {
+    "w": "ekkuva",
+    "line": 4,
+    "s": 14.9,
+    "e": 15.24
+   },
+   {
+    "w": "telusukogalamo",
+    "line": 4,
+    "s": 15.24,
+    "e": 15.94
+   },
+   {
+    "w": "vallani",
+    "line": 4,
+    "s": 15.94,
+    "e": 16.32
+   },
+   {
+    "w": "consider",
+    "line": 4,
+    "s": 16.32,
+    "e": 16.72
+   },
+   {
+    "w": "chestham.",
+    "line": 4,
+    "s": 16.72,
+    "e": 17.14
+   },
+   {
+    "w": "Mee",
+    "line": 5,
+    "s": 17.54,
+    "e": 17.68
+   },
+   {
+    "w": "customers",
+    "line": 5,
+    "s": 17.68,
+    "e": 18.18
+   },
+   {
+    "w": "kuda",
+    "line": 5,
+    "s": 18.18,
+    "e": 18.48
+   },
+   {
+    "w": "alane",
+    "line": 5,
+    "s": 18.48,
+    "e": 18.8
+   },
+   {
+    "w": "compare",
+    "line": 5,
+    "s": 18.8,
+    "e": 19.16
+   },
+   {
+    "w": "chesthuntaru.",
+    "line": 5,
+    "s": 19.16,
+    "e": 19.78
+   },
+   {
+    "w": "Meeru",
+    "line": 6,
+    "s": 20.2,
+    "e": 20.56
+   },
+   {
+    "w": "manchi",
+    "line": 6,
+    "s": 20.56,
+    "e": 20.84
+   },
+   {
+    "w": "service",
+    "line": 6,
+    "s": 20.84,
+    "e": 21.2
+   },
+   {
+    "w": "provide",
+    "line": 6,
+    "s": 21.2,
+    "e": 21.54
+   },
+   {
+    "w": "chesthe,",
+    "line": 6,
+    "s": 21.54,
+    "e": 22.0
+   },
+   {
+    "w": "aa",
+    "line": 6,
+    "s": 22.22,
+    "e": 22.36
+   },
+   {
+    "w": "quality",
+    "line": 6,
+    "s": 22.36,
+    "e": 22.82
+   },
+   {
+    "w": "online",
+    "line": 6,
+    "s": 22.82,
+    "e": 23.28
+   },
+   {
+    "w": "lo",
+    "line": 6,
+    "s": 23.28,
+    "e": 23.46
+   },
+   {
+    "w": "kuda",
+    "line": 6,
+    "s": 23.46,
+    "e": 23.58
+   },
+   {
+    "w": "kanipinchali.",
+    "line": 6,
+    "s": 23.58,
+    "e": 24.16
+   },
+   {
+    "w": "Budget",
+    "line": 7,
+    "s": 24.56,
+    "e": 24.94
+   },
+   {
+    "w": "lo",
+    "line": 7,
+    "s": 24.94,
+    "e": 25.1
+   },
+   {
+    "w": "website",
+    "line": 7,
+    "s": 25.1,
+    "e": 25.54
+   },
+   {
+    "w": "kosam",
+    "line": 7,
+    "s": 25.54,
+    "e": 25.86
+   },
+   {
+    "w": "chusthunte,",
+    "line": 7,
+    "s": 25.86,
+    "e": 26.44
+   },
+   {
+    "w": "screen",
+    "line": 7,
+    "s": 26.78,
+    "e": 26.98
+   },
+   {
+    "w": "paina",
+    "line": 7,
+    "s": 26.98,
+    "e": 27.32
+   },
+   {
+    "w": "kanipisthunna",
+    "line": 7,
+    "s": 27.32,
+    "e": 27.82
+   },
+   {
+    "w": "number",
+    "line": 7,
+    "s": 27.82,
+    "e": 28.08
+   },
+   {
+    "w": "ki",
+    "line": 7,
+    "s": 28.08,
+    "e": 28.22
+   },
+   {
+    "w": "contact",
+    "line": 7,
+    "s": 28.22,
+    "e": 28.64
+   },
+   {
+    "w": "avvandi.",
+    "line": 7,
+    "s": 28.64,
+    "e": 28.96
+   }
+  ],
+  "lines": [
+   "Suppose manam oka service kosam Google lo search chesam.",
+   "Three or four businesses dorikayi.",
+   "Andulo okari website lo services, previous work, reviews anni clear ga unnayi.",
+   "Migatha vallaki just contact number undi.",
+   "Manam naturally mundhu evari gurinchi ekkuva telusukogalamo vallani consider chestham.",
+   "Mee customers kuda alane compare chesthuntaru.",
+   "Meeru manchi service provide chesthe, aa quality online lo kuda kanipinchali.",
+   "Budget lo website kosam chusthunte, screen paina kanipisthunna number ki contact avvandi."
+  ],
+  "lineT": [
+   [
+    0.0,
+    3.1
+   ],
+   [
+    3.44,
+    5.62
+   ],
+   [
+    5.9,
+    10.46
+   ],
+   [
+    10.76,
+    12.9
+   ],
+   [
+    13.18,
+    17.14
+   ],
+   [
+    17.54,
+    19.78
+   ],
+   [
+    20.2,
+    24.16
+   ],
+   [
+    24.56,
+    28.96
+   ]
+  ]
+ },
+ "r21": {
+  "audio": "e5f0de90-5.mp3",
+  "words": [
+   {
+    "w": "Business",
+    "line": 0,
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "w": "manage",
+    "line": 0,
+    "s": 0.48,
+    "e": 0.87
+   },
+   {
+    "w": "cheyyadaniki",
+    "line": 0,
+    "s": 0.87,
+    "e": 1.54
+   },
+   {
+    "w": "Excel",
+    "line": 0,
+    "s": 1.54,
+    "e": 1.88
+   },
+   {
+    "w": "chala",
+    "line": 0,
+    "s": 1.88,
+    "e": 2.22
+   },
+   {
+    "w": "useful.",
+    "line": 0,
+    "s": 2.22,
+    "e": 2.65
+   },
+   {
+    "w": "Starting",
+    "line": 1,
+    "s": 2.8,
+    "e": 3.5
+   },
+   {
+    "w": "lo",
+    "line": 1,
+    "s": 3.5,
+    "e": 3.68
+   },
+   {
+    "w": "adhe",
+    "line": 1,
+    "s": 3.68,
+    "e": 3.88
+   },
+   {
+    "w": "saripothundi",
+    "line": 1,
+    "s": 3.88,
+    "e": 4.48
+   },
+   {
+    "w": "kuda.",
+    "line": 1,
+    "s": 4.48,
+    "e": 5.14
+   },
+   {
+    "w": "Kaani",
+    "line": 2,
+    "s": 5.78,
+    "e": 6.02
+   },
+   {
+    "w": "team",
+    "line": 2,
+    "s": 6.02,
+    "e": 6.3
+   },
+   {
+    "w": "lo",
+    "line": 2,
+    "s": 6.3,
+    "e": 6.42
+   },
+   {
+    "w": "five",
+    "line": 2,
+    "s": 6.42,
+    "e": 6.72
+   },
+   {
+    "w": "members",
+    "line": 2,
+    "s": 6.72,
+    "e": 7.06
+   },
+   {
+    "w": "unnaru,",
+    "line": 2,
+    "s": 7.06,
+    "e": 7.64
+   },
+   {
+    "w": "andaru",
+    "line": 3,
+    "s": 8.1,
+    "e": 8.4
+   },
+   {
+    "w": "customer",
+    "line": 3,
+    "s": 8.4,
+    "e": 8.77
+   },
+   {
+    "w": "details",
+    "line": 3,
+    "s": 8.77,
+    "e": 9.11
+   },
+   {
+    "w": "update",
+    "line": 3,
+    "s": 9.11,
+    "e": 9.41
+   },
+   {
+    "w": "chestunnaru",
+    "line": 3,
+    "s": 9.41,
+    "e": 9.89
+   },
+   {
+    "w": "anukondi.",
+    "line": 3,
+    "s": 9.89,
+    "e": 10.3
+   },
+   {
+    "w": "Evaru",
+    "line": 4,
+    "s": 10.8,
+    "e": 11.15
+   },
+   {
+    "w": "em",
+    "line": 4,
+    "s": 11.15,
+    "e": 11.36
+   },
+   {
+    "w": "update",
+    "line": 4,
+    "s": 11.36,
+    "e": 11.76
+   },
+   {
+    "w": "chesaru,",
+    "line": 4,
+    "s": 11.76,
+    "e": 12.27
+   },
+   {
+    "w": "latest",
+    "line": 4,
+    "s": 12.27,
+    "e": 12.67
+   },
+   {
+    "w": "information",
+    "line": 4,
+    "s": 12.67,
+    "e": 13.33
+   },
+   {
+    "w": "ekkada",
+    "line": 4,
+    "s": 13.33,
+    "e": 13.73
+   },
+   {
+    "w": "undi,",
+    "line": 4,
+    "s": 13.73,
+    "e": 14.08
+   },
+   {
+    "w": "payment",
+    "line": 4,
+    "s": 14.08,
+    "e": 14.54
+   },
+   {
+    "w": "status",
+    "line": 4,
+    "s": 14.54,
+    "e": 14.94
+   },
+   {
+    "w": "enti",
+    "line": 4,
+    "s": 14.94,
+    "e": 15.25
+   },
+   {
+    "w": "anedi",
+    "line": 4,
+    "s": 15.25,
+    "e": 15.6
+   },
+   {
+    "w": "track",
+    "line": 5,
+    "s": 15.66,
+    "e": 15.96
+   },
+   {
+    "w": "cheyyadam",
+    "line": 5,
+    "s": 15.96,
+    "e": 16.34
+   },
+   {
+    "w": "konchem",
+    "line": 5,
+    "s": 16.34,
+    "e": 16.74
+   },
+   {
+    "w": "difficult",
+    "line": 5,
+    "s": 16.74,
+    "e": 17.14
+   },
+   {
+    "w": "avvochu.",
+    "line": 5,
+    "s": 17.14,
+    "e": 17.58
+   },
+   {
+    "w": "Appudu",
+    "line": 6,
+    "s": 18.0,
+    "e": 18.3
+   },
+   {
+    "w": "oka",
+    "line": 6,
+    "s": 18.3,
+    "e": 18.48
+   },
+   {
+    "w": "central",
+    "line": 6,
+    "s": 18.48,
+    "e": 18.92
+   },
+   {
+    "w": "dashboard",
+    "line": 6,
+    "s": 18.92,
+    "e": 19.32
+   },
+   {
+    "w": "gurinchi",
+    "line": 6,
+    "s": 19.32,
+    "e": 19.66
+   },
+   {
+    "w": "alochinchavachu.",
+    "line": 6,
+    "s": 19.66,
+    "e": 20.4
+   },
+   {
+    "w": "Software",
+    "line": 7,
+    "s": 20.68,
+    "e": 21.1
+   },
+   {
+    "w": "kavali",
+    "line": 7,
+    "s": 21.1,
+    "e": 21.5
+   },
+   {
+    "w": "kabatti",
+    "line": 7,
+    "s": 21.5,
+    "e": 21.94
+   },
+   {
+    "w": "build",
+    "line": 7,
+    "s": 21.94,
+    "e": 22.2
+   },
+   {
+    "w": "cheyyadam",
+    "line": 7,
+    "s": 22.2,
+    "e": 22.52
+   },
+   {
+    "w": "kaadu.",
+    "line": 7,
+    "s": 22.52,
+    "e": 23.02
+   },
+   {
+    "w": "Existing",
+    "line": 8,
+    "s": 23.2,
+    "e": 23.72
+   },
+   {
+    "w": "process",
+    "line": 8,
+    "s": 23.72,
+    "e": 24.06
+   },
+   {
+    "w": "lo",
+    "line": 8,
+    "s": 24.06,
+    "e": 24.22
+   },
+   {
+    "w": "problem",
+    "line": 8,
+    "s": 24.22,
+    "e": 24.62
+   },
+   {
+    "w": "vachinappudu,",
+    "line": 8,
+    "s": 24.62,
+    "e": 25.24
+   },
+   {
+    "w": "solution",
+    "line": 8,
+    "s": 25.24,
+    "e": 25.7
+   },
+   {
+    "w": "kosam",
+    "line": 8,
+    "s": 25.7,
+    "e": 26.0
+   },
+   {
+    "w": "build",
+    "line": 8,
+    "s": 26.0,
+    "e": 26.26
+   },
+   {
+    "w": "cheyyali.",
+    "line": 8,
+    "s": 26.26,
+    "e": 26.6
+   },
+   {
+    "w": "Budget",
+    "line": 9,
+    "s": 26.65,
+    "e": 27.03
+   },
+   {
+    "w": "lo",
+    "line": 9,
+    "s": 27.03,
+    "e": 27.22
+   },
+   {
+    "w": "website",
+    "line": 9,
+    "s": 27.22,
+    "e": 27.65
+   },
+   {
+    "w": "kosam",
+    "line": 9,
+    "s": 27.65,
+    "e": 27.98
+   },
+   {
+    "w": "chusthunte,",
+    "line": 9,
+    "s": 27.98,
+    "e": 28.6
+   },
+   {
+    "w": "screen",
+    "line": 9,
+    "s": 28.9,
+    "e": 29.18
+   },
+   {
+    "w": "paina",
+    "line": 9,
+    "s": 29.18,
+    "e": 29.42
+   },
+   {
+    "w": "kanipisthunna",
+    "line": 9,
+    "s": 29.42,
+    "e": 29.93
+   },
+   {
+    "w": "number",
+    "line": 9,
+    "s": 29.93,
+    "e": 30.21
+   },
+   {
+    "w": "ki",
+    "line": 9,
+    "s": 30.21,
+    "e": 30.35
+   },
+   {
+    "w": "contact",
+    "line": 9,
+    "s": 30.35,
+    "e": 30.66
+   },
+   {
+    "w": "avvandi.",
+    "line": 9,
+    "s": 30.66,
+    "e": 31.0
+   }
+  ],
+  "lines": [
+   "Business manage cheyyadaniki Excel chala useful.",
+   "Starting lo adhe saripothundi kuda.",
+   "Kaani team lo five members unnaru,",
+   "andaru customer details update chestunnaru anukondi.",
+   "Evaru em update chesaru, latest information ekkada undi, payment status enti anedi",
+   "track cheyyadam konchem difficult avvochu.",
+   "Appudu oka central dashboard gurinchi alochinchavachu.",
+   "Software kavali kabatti build cheyyadam kaadu.",
+   "Existing process lo problem vachinappudu, solution kosam build cheyyali.",
+   "Budget lo website kosam chusthunte, screen paina kanipisthunna number ki contact avvandi."
+  ],
+  "lineT": [
+   [
+    0.0,
+    2.65
+   ],
+   [
+    2.8,
+    5.14
+   ],
+   [
+    5.78,
+    7.64
+   ],
+   [
+    8.1,
+    10.3
+   ],
+   [
+    10.8,
+    15.6
+   ],
+   [
+    15.66,
+    17.58
+   ],
+   [
+    18.0,
+    20.4
+   ],
+   [
+    20.68,
+    23.02
+   ],
+   [
+    23.2,
+    26.6
+   ],
+   [
+    26.65,
+    31.0
+   ]
+  ]
+ }
+}

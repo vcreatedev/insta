@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>VCreate · Instagram okkate saripothunda?</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: 'Space Grotesk'; font-weight: 600; src: url('assets/fonts/SpaceGrotesk-600.woff2') format('woff2'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#F3F4F6; }
+#root { position:relative; width:100%; height:100%; font-family:Inter, sans-serif; overflow:hidden; }
+.abs { position:absolute; }
+.scene { position:absolute; inset:0; overflow:hidden; }
+.disp { font-family:'Space Grotesk', Inter, sans-serif; font-weight:600; letter-spacing:-.03em; }
+.v { position:absolute; }
+.ic { display:block; }
+
+.capg{position:absolute;left:0;width:1080px;display:flex;align-items:center;justify-content:center;z-index:50;overflow:visible}
+.capin{max-width:860px;text-align:center;line-height:1.18;font-weight:700;letter-spacing:-.01em}
+.cw{display:inline-block;padding:0 .08em;border-radius:.14em}
+.cap-pop .capin{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+.cap-pill .capin{font-family:Inter;color:#111;background:#fff;padding:18px 34px;border-radius:40px;box-shadow:0 10px 30px rgba(17,17,17,.14)}
+.cap-underline .capin{font-family:Inter;color:#292929}
+.cap-underline .cw{--u:0;background:linear-gradient(#3867FF,#3867FF) no-repeat 0 92%/calc(var(--u)*100%) 6px}
+.cap-marker .capin{font-family:Inter;color:#111}
+.cap-marker .cw{--m:0;background:linear-gradient(#DCE4FF,#DCE4FF) no-repeat 0 60%/calc(var(--m)*100%) 70%}
+.cap-type .capin{font-family:'JetBrains Mono',monospace;font-weight:700;color:#EDEEF0;background:rgba(17,17,17,.82);border:1px solid #2c2f36;padding:18px 30px;border-radius:14px}
+.cw.kw{color:#3867FF}
+.cap-pop .cw.kw{color:#fff}
+
+
+body{background:#F3F4F6}
+#bg{position:absolute;inset:0;background:radial-gradient(800px 600px at 50% 35%,#FFFFFF,#F3F4F6 70%)}
+.h{position:absolute;color:#111}
+.mute{color:#62666D}
+.blue{color:#3867FF}
+#ph{position:absolute;left:325px;top:300px;width:430px;height:760px;border-radius:58px;background:#111;padding:14px;box-shadow:0 40px 90px rgba(17,17,17,.22)}
+#scr{position:relative;width:402px;height:732px;border-radius:46px;background:#fff;overflow:hidden}
+.notch{position:absolute;left:146px;top:12px;width:110px;height:30px;border-radius:20px;background:#111;z-index:5}
+.screen{position:absolute;inset:0;background:#fff}
+.t28{font:600 28px Inter}
+.tile{position:absolute;width:126px;height:126px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.bub{position:absolute;max-width:300px;padding:16px 22px;border-radius:26px;font:600 28px Inter}
+.portal{position:absolute;width:250px;height:250px;border-radius:50%;overflow:hidden;background:#E3E5E9;border:6px solid #fff;box-shadow:0 20px 50px rgba(17,17,17,.18)}
+.portal img{position:absolute;left:-10px;top:10px;width:270px}
+.ann{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:18px;background:#111;color:#fff;font:700 30px Inter}
+.ann .dot{width:34px;height:34px;border-radius:50%;background:#3867FF;display:flex;align-items:center;justify-content:center}
+.big{position:absolute;top:330px;width:420px;height:640px;border-radius:40px;padding:44px 38px;box-shadow:0 30px 70px rgba(17,17,17,.14)}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.0" data-width="1080" data-height="1920">
+<div id="bg"></div>
+<div id="s1" class="clip scene" data-start="0" data-duration="23.75" data-track-index="1" style="">
+
+<div class="h disp" id="hk1" style="left:0;width:1080px;text-align:center;top:300px;font-size:92px;line-height:1">Instagram okkate</div>
+<div class="h disp blue" id="hk2" style="left:0;width:1080px;text-align:center;top:400px;font-size:92px;line-height:1">saripothunda?</div>
+<div id="ph"><div id="scr"><div class="notch"></div>
+  <div class="screen" id="pf">
+    <div class="abs" style="left:24px;top:64px;font:800 32px Inter;color:#111">yourshop</div>
+    <div class="abs" style="left:24px;top:124px;width:110px;height:110px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center"><svg class="ic " width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+    <div class="abs" style="left:160px;top:140px;font:800 30px Inter;color:#111">128</div><div class="abs" style="left:150px;top:180px;font:500 22px Inter;color:#62666D" data-layout-ignore>posts</div>
+    <div class="abs" style="left:262px;top:140px;font:800 30px Inter;color:#111">4.2k</div><div class="abs" style="left:250px;top:180px;font:500 22px Inter;color:#62666D" data-layout-ignore>followers</div>
+    <div class="abs" style="left:24px;top:248px;width:354px;height:40px;border-radius:10px;background:#EEF0F3"></div>
+    <div class="tile" id="tl0" style="left:6px;top:300px;background:#E7E9EE"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><div class="tile" id="tl1" style="left:136px;top:300px;background:#DADDE3"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><div class="tile" id="tl2" style="left:266px;top:300px;background:#EEF0F3"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div><div class="tile" id="tl3" style="left:6px;top:430px;background:#D5D9E0"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="tile" id="tl4" style="left:136px;top:430px;background:#C9D3F5"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><div class="tile" id="tl5" style="left:266px;top:430px;background:#E3E5E9"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div><div class="tile" id="tl6" style="left:6px;top:560px;background:#EDEFF2"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><div class="tile" id="tl7" style="left:136px;top:560px;background:#DCDFE5"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><div class="tile" id="tl8" style="left:266px;top:560px;background:#E6E8EC"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+    <svg id="tap" class="abs" style="left:240px;top:520px;opacity:0" width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="26" fill="rgba(17,17,17,.18)" stroke="#111" stroke-width="3"/></svg>
+  </div>
+  <div class="screen" id="post" style="opacity:0">
+    <div class="abs" style="left:24px;top:64px;font:800 30px Inter;color:#111">yourshop</div>
+    <div class="abs" style="left:0;top:116px;width:402px;height:402px;background:#C9D3F5;display:flex;align-items:center;justify-content:center"><svg class="ic " width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#3867FF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+    <div class="abs" id="hrt" style="left:24px;top:540px;color:#111"><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+    <div class="abs" style="left:100px;top:540px;color:#111"><svg class="ic " width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div>
+    <svg id="bighrt" class="abs" style="left:126px;top:242px;opacity:0" width="150" height="150" viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+    <div class="abs" style="left:24px;top:620px;font:600 28px Inter;color:#111">New collection 🛍</div>
+  </div>
+  <div class="screen" id="dm" style="opacity:0;background:#fff">
+    <div class="abs" style="left:0;top:0;width:402px;height:118px;border-bottom:2px solid #EEF0F3"></div>
+    <div class="abs" style="left:24px;top:60px;width:46px;height:46px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center"><svg class="ic " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+    <div class="abs" style="left:84px;top:66px;font:800 30px Inter;color:#111">yourshop</div>
+    <div class="abs" style="left:110px;top:150px;width:180px;height:180px;border-radius:18px;background:#C9D3F5;display:flex;align-items:center;justify-content:center" id="dmimg"><svg class="ic " width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#3867FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+    <div class="bub" id="b1" style="right:20px;top:360px;background:#111;color:#fff">Hi, price entha?</div>
+    <div class="abs" id="sent" style="right:26px;top:440px;font:600 24px Inter;color:#9AA0A8" data-layout-ignore>Sent</div>
+    <div class="abs" id="waitdots" style="left:24px;top:500px;padding:18px 24px;border-radius:26px;background:#EEF0F3;display:flex;gap:10px"><i class="d" style="width:14px;height:14px;border-radius:50%;background:#9AA0A8;display:block"></i><i class="d" style="width:14px;height:14px;border-radius:50%;background:#9AA0A8;display:block"></i><i class="d" style="width:14px;height:14px;border-radius:50%;background:#9AA0A8;display:block"></i></div>
+    <div class="abs" style="left:20px;top:650px;width:362px;height:60px;border-radius:30px;border:2px solid #E3E5E9;font:500 26px Inter;color:#9AA0A8;padding:14px 22px" data-layout-ignore>Message…</div>
+  </div>
+  <div class="screen" id="other" style="opacity:0;background:#fff">
+    <div class="abs" style="left:24px;top:64px;font:800 30px Inter;color:#111">othershop</div>
+    <div class="abs" style="left:0;top:116px;width:402px;height:402px;background:#C9D3F5;display:flex;align-items:center;justify-content:center"><svg class="ic " width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#3867FF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+    <div class="abs" style="left:24px;top:540px;font:800 34px Inter;color:#111">₹2,499</div>
+    <div class="abs" id="obtn" style="left:24px;top:610px;width:354px;height:74px;border-radius:16px;background:#111;color:#fff;font:700 30px Inter;display:flex;align-items:center;justify-content:center">Order now</div>
+  </div>
+  <div class="screen" id="web" style="opacity:0;background:#fff">
+    <div class="abs" style="left:16px;top:56px;width:370px;height:50px;border-radius:25px;background:#EEF0F3;font:600 24px Inter;color:#62666D;display:flex;align-items:center;justify-content:center;gap:8px" data-layout-ignore><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#62666D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>yourshop.com</div>
+    <div class="abs" style="left:16px;top:124px;width:370px;height:270px;border-radius:20px;background:#C9D3F5;display:flex;align-items:center;justify-content:center"><svg class="ic " width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#3867FF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+    <div class="abs" style="left:24px;top:410px;font:700 30px Inter;color:#111">Handloom Saree</div>
+    <div class="abs" id="wprice" style="left:24px;top:452px;font:800 40px Inter;color:#111">₹2,499</div>
+    <div class="abs" id="wstock" style="left:220px;top:458px;padding:6px 14px;border-radius:12px;background:#E8F0FF;color:#3867FF;font:700 24px Inter" data-layout-ignore>In stock</div>
+    <div class="abs" id="wdel" style="left:24px;top:518px;display:flex;gap:10px;align-items:center;font:600 26px Inter;color:#292929" data-layout-ignore><svg class="ic " width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#292929" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Delivery in 3–5 days</div>
+    <div class="abs" id="wbtn" style="left:16px;top:590px;width:370px;height:80px;border-radius:18px;background:#3867FF;color:#fff;font:700 30px Inter;display:flex;align-items:center;justify-content:center">Buy now</div>
+    <div class="abs" id="wok" style="left:16px;top:590px;width:370px;height:80px;border-radius:18px;background:#111;color:#fff;font:700 30px Inter;display:flex;align-items:center;justify-content:center;gap:10px;opacity:0"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Order placed</div>
+  </div>
+</div></div>
+<div class="abs" id="clk" style="left:40px;top:560px;width:250px;opacity:0">
+  <div style="width:150px;height:150px;border-radius:50%;background:#fff;border:6px solid #111;position:relative;margin:0 auto">
+    <div id="hand1" style="position:absolute;left:69px;top:24px;width:6px;height:52px;background:#111;border-radius:3px;transform-origin:3px 51px"></div>
+    <div id="hand2" style="position:absolute;left:69px;top:40px;width:6px;height:36px;background:#3867FF;border-radius:3px;transform-origin:3px 35px"></div>
+  </div>
+  <div class="disp" id="clkt" style="text-align:center;font-size:44px;margin-top:18px;color:#111">10:02</div>
+  <div style="text-align:center;font:700 28px Inter;color:#62666D">no reply yet</div>
+</div>
+<div class="ann" id="a1" style="left:775px;top:740px;opacity:0"><span class="dot"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Price</div>
+<div class="ann" id="a2" style="left:775px;top:820px;opacity:0"><span class="dot"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Stock</div>
+<div class="ann" id="a3" style="left:40px;top:800px;opacity:0"><span class="dot"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Delivery</div>
+<div class="ann" id="a4" style="left:40px;top:560px;opacity:0;background:#3867FF"><svg class="ic " width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>0 min wait</div>
+<div class="portal" id="pv1" style="left:770px;top:600px;opacity:0"><img src="assets/v-confused.png" alt="V"></div>
+<div class="portal" id="pv2" style="left:780px;top:330px;opacity:0"><img src="assets/v-worried.png" alt="V"></div>
+<div class="portal" id="pv3" style="left:780px;top:330px;opacity:0"><img src="assets/v-excited.png" alt="V"></div>
+
+</div>
+<div id="s2" class="clip scene" data-start="23.75" data-duration="6.45" data-track-index="1" style="">
+
+<div class="big" id="c1" style="left:90px;background:#111;color:#fff">
+  <svg class="ic " width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+  <div style="font:700 30px Inter;color:#A3A8B0;margin-top:40px;letter-spacing:.08em">INSTAGRAM</div>
+  <div class="disp" style="font-size:70px;line-height:1;margin-top:12px">Marketing</div>
+  <svg width="340" height="160" viewBox="0 0 340 160" style="margin-top:60px"><path id="reach" d="M0 150 C60 140 90 110 140 100 S230 40 340 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+  <div style="font:600 28px Inter;color:#A3A8B0;margin-top:20px">Reach · reels · followers</div>
+</div>
+<div class="big" id="c2" style="left:570px;background:#fff;color:#111">
+  <svg class="ic " width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#3867FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+  <div style="font:700 30px Inter;color:#62666D;margin-top:40px;letter-spacing:.08em">WEBSITE</div>
+  <div class="disp" style="font-size:70px;line-height:1;margin-top:12px">Orders</div>
+  <div id="ordlist" style="margin-top:50px;display:flex;flex-direction:column;gap:14px">
+    <div class="ord" style="display:flex;gap:12px;align-items:center;font:600 28px Inter"><span style="width:30px;height:30px;border-radius:50%;background:#3867FF;display:flex;align-items:center;justify-content:center"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Order #1024</div>
+    <div class="ord" style="display:flex;gap:12px;align-items:center;font:600 28px Inter"><span style="width:30px;height:30px;border-radius:50%;background:#3867FF;display:flex;align-items:center;justify-content:center"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Order #1025</div>
+    <div class="ord" style="display:flex;gap:12px;align-items:center;font:600 28px Inter"><span style="width:30px;height:30px;border-radius:50%;background:#3867FF;display:flex;align-items:center;justify-content:center"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Order #1026</div>
+  </div>
+</div>
+<div class="abs disp" id="plus" style="left:490px;top:600px;width:100px;height:100px;border-radius:50%;background:#3867FF;color:#fff;font-size:70px;display:flex;align-items:center;justify-content:center;opacity:0">+</div>
+
+</div>
+<div id="s3" class="clip scene" data-start="30.2" data-duration="2.8" data-track-index="1" style="">
+
+<div class="portal" id="pv4" style="left:415px;top:300px;opacity:0"><img src="assets/v-ok.png" alt="V"></div>
+<div class="h disp" id="e1" style="left:0;width:1080px;text-align:center;top:600px;font-size:68px;line-height:1.05">Marketing + Orders<br><span class="blue">= one strong business</span></div>
+<div class="abs" id="e2" style="left:160px;top:800px;width:760px;height:110px;border-radius:999px;background:#111;color:#fff;font-family:'Space Grotesk';font-weight:600;font-size:56px;display:flex;align-items:center;justify-content:center;gap:20px"><svg class="ic " width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 63636 04062</div>
+<img id="e3" src="assets/logo-black.png" class="abs" style="left:370px;top:960px;width:340px" alt="vcreate">
+<div class="h disp mute" id="e4" style="left:0;width:1080px;text-align:center;top:1040px;font-size:38px">We Build. You Grow.</div>
+
+</div>
+<div id="cg0" class="clip capg cap-pill" data-start="0.1" data-duration="1.44" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg0w0">Instagram</span> <span class="cw" id="cg0w1">lo</span> <span class="cw" id="cg0w2">business</span> <span class="cw" id="cg0w3">chese</span></div></div>
+<div id="cg1" class="clip capg cap-pill" data-start="1.54" data-duration="1.78" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg1w0">vallaki</span> <span class="cw" id="cg1w1">oka</span> <span class="cw" id="cg1w2">common</span> <span class="cw" id="cg1w3">problem</span></div></div>
+<div id="cg2" class="clip capg cap-pill" data-start="3.32" data-duration="1.74" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg2w0">untundi.</span></div></div>
+<div id="cg3" class="clip capg cap-pill" data-start="5.06" data-duration="0.86" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg3w0">Customer</span> <span class="cw" id="cg3w1">ki</span> <span class="cw" id="cg3w2">oka</span> <span class="cw" id="cg3w3">product</span></div></div>
+<div id="cg4" class="clip capg cap-pill" data-start="5.92" data-duration="1.54" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg4w0">nachindi</span> <span class="cw" id="cg4w1">anukondi.</span></div></div>
+<div id="cg5" class="clip capg cap-pill" data-start="7.46" data-duration="1.52" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw kw" id="cg5w0">Price</span> <span class="cw" id="cg5w1">entha</span> <span class="cw" id="cg5w2">ani</span> <span class="cw" id="cg5w3">message</span></div></div>
+<div id="cg6" class="clip capg cap-pill" data-start="8.98" data-duration="1.62" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg6w0">chestharu.</span></div></div>
+<div id="cg7" class="clip capg cap-pill" data-start="10.6" data-duration="1.54" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg7w0">Manam</span> <span class="cw" id="cg7w1">reply</span> <span class="cw" id="cg7w2">iche</span> <span class="cw" id="cg7w3">lopu,</span></div></div>
+<div id="cg8" class="clip capg cap-pill" data-start="12.14" data-duration="1.46" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg8w0">aa</span> <span class="cw" id="cg8w1">customer</span> <span class="cw" id="cg8w2">vere</span> <span class="cw" id="cg8w3">page</span> <span class="cw" id="cg8w4">lo</span></div></div>
+<div id="cg9" class="clip capg cap-pill" data-start="13.6" data-duration="1.98" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg9w0">ade</span> <span class="cw" id="cg9w1">product</span> <span class="cw" id="cg9w2">chusi</span> <span class="cw" id="cg9w3">undochu.</span></div></div>
+<div id="cg10" class="clip capg cap-pill" data-start="15.58" data-duration="1.52" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg10w0">Ade</span> <span class="cw kw" id="cg10w1">website</span> <span class="cw" id="cg10w2">unte,</span></div></div>
+<div id="cg11" class="clip capg cap-pill" data-start="17.1" data-duration="0.72" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw kw" id="cg11w0">price,</span></div></div>
+<div id="cg12" class="clip capg cap-pill" data-start="17.82" data-duration="0.6" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg12w0">stock,</span></div></div>
+<div id="cg13" class="clip capg cap-pill" data-start="18.42" data-duration="1.52" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg13w0">delivery</span> <span class="cw" id="cg13w1">details</span> <span class="cw" id="cg13w2">anni</span> <span class="cw" id="cg13w3">akkade</span></div></div>
+<div id="cg14" class="clip capg cap-pill" data-start="19.94" data-duration="0.76" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg14w0">untayi.</span></div></div>
+<div id="cg15" class="clip capg cap-pill" data-start="20.7" data-duration="1.62" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg15w0">Customer</span> <span class="cw" id="cg15w1">mana</span> <span class="cw" id="cg15w2">reply</span> <span class="cw" id="cg15w3">kosam</span> <span class="cw" id="cg15w4">wait</span></div></div>
+<div id="cg16" class="clip capg cap-pill" data-start="22.32" data-duration="1.46" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg16w0">cheyyalsina</span> <span class="cw" id="cg16w1">avasaram</span> <span class="cw" id="cg16w2">undadu.</span></div></div>
+<div id="cg17" class="clip capg cap-pill" data-start="23.78" data-duration="1.22" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg17w0">Instagram</span> <span class="cw" id="cg17w1">lo</span> <span class="cw kw" id="cg17w2">marketing</span></div></div>
+<div id="cg18" class="clip capg cap-pill" data-start="25.0" data-duration="1.08" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg18w0">cheskovachu.</span></div></div>
+<div id="cg19" class="clip capg cap-pill" data-start="26.08" data-duration="1.3" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw kw" id="cg19w0">Website</span> <span class="cw" id="cg19w1">lo</span> <span class="cw kw" id="cg19w2">orders</span> <span class="cw" id="cg19w3">manage</span></div></div>
+<div id="cg20" class="clip capg cap-pill" data-start="27.38" data-duration="1.32" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg20w0">cheskovachu.</span></div></div>
+<div id="cg21" class="clip capg cap-pill" data-start="28.7" data-duration="1.2" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg21w0">Renditiki</span> <span class="cw" id="cg21w1">different</span> <span class="cw" id="cg21w2">purpose</span></div></div>
+<div id="cg22" class="clip capg cap-pill" data-start="29.9" data-duration="0.68" data-track-index="9" style="top:1085px;height:150px;font-size:46px"><div class="capin"><span class="cw" id="cg22w0">undi.</span></div></div>
+<audio id="vo" class="clip" src="assets/vo.mp3" data-start="0" data-track-index="20" data-volume="1"></audio>
+<audio id="bgm" class="clip" src="assets/music.mp3" data-start="0" data-track-index="21" data-volume="0.11" data-fade-out="1.2"></audio>
+<audio id="sfx0" class="clip" src="assets/sfx/pop.mp3" data-start="2.54" data-duration="0.72" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.69" data-duration="0.57" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx2" class="clip" src="assets/sfx/click-soft.mp3" data-start="5.54" data-duration="0.37" data-track-index="22" data-volume="0.5" data-fade-out="0.15"></audio>
+<audio id="sfx3" class="clip" src="assets/sfx/pop.mp3" data-start="6.0" data-duration="0.72" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx4" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="7.44" data-duration="0.57" data-track-index="22" data-volume="0.25" data-fade-out="0.15"></audio>
+<audio id="sfx5" class="clip" src="assets/sfx/notification.mp3" data-start="8.64" data-duration="2.2" data-track-index="22" data-volume="0.25" data-fade-out="0.15"></audio>
+<audio id="sfx6" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="12.82" data-duration="0.57" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx7" class="clip" src="assets/sfx/click.mp3" data-start="14.54" data-duration="0.37" data-track-index="22" data-volume="0.4" data-fade-out="0.15"></audio>
+<audio id="sfx8" class="clip" src="assets/sfx/whoosh.mp3" data-start="15.56" data-duration="0.57" data-track-index="22" data-volume="0.35" data-fade-out="0.15"></audio>
+<audio id="sfx9" class="clip" src="assets/sfx/ping.mp3" data-start="17.18" data-duration="1.32" data-track-index="22" data-volume="0.25" data-fade-out="0.15"></audio>
+<audio id="sfx10" class="clip" src="assets/sfx/ping.mp3" data-start="17.9" data-duration="1.32" data-track-index="23" data-volume="0.25" data-fade-out="0.15"></audio>
+<audio id="sfx11" class="clip" src="assets/sfx/ping.mp3" data-start="18.5" data-duration="1.32" data-track-index="22" data-volume="0.25" data-fade-out="0.15"></audio>
+<audio id="sfx12" class="clip" src="assets/sfx/click.mp3" data-start="22.72" data-duration="0.37" data-track-index="22" data-volume="0.4" data-fade-out="0.15"></audio>
+<audio id="sfx13" class="clip" src="assets/sfx/chime.mp3" data-start="22.92" data-duration="2.2" data-track-index="23" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx14" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="23.71" data-duration="0.57" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx15" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="26.01" data-duration="0.57" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx16" class="clip" src="assets/sfx/pop.mp3" data-start="28.78" data-duration="0.72" data-track-index="22" data-volume="0.35" data-fade-out="0.15"></audio>
+<audio id="sfx17" class="clip" src="assets/sfx/sparkle.mp3" data-start="30.55" data-duration="1.8" data-track-index="22" data-volume="0.25" data-fade-out="0.15"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#ph",{scale:.62,y:150},{scale:.62,y:150,duration:.01},0);
+tl.fromTo("#hk1,#hk2",{scale:1.04},{scale:1,duration:.6,ease:"expo.out"},0);
+tl.fromTo("#tl0,#tl1,#tl2,#tl3,#tl4,#tl5,#tl6,#tl7,#tl8",{scale:.6,opacity:0},{scale:1,opacity:1,duration:.35,stagger:.06,ease:"back.out(2)"},0.15);
+tl.fromTo("#pv1",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.45,ease:"back.out(2)"},2.54);
+tl.to("#pv1",{rotation:-6,duration:.2,yoyo:true,repeat:1},3.04);
+tl.to("#hk1,#hk2",{opacity:0,y:-60,filter:"blur(8px)",duration:.3,ease:"power3.in"},4.6899999999999995);
+tl.to("#pv1",{opacity:0,scale:.5,duration:.25,ease:"power3.in"},4.739999999999999);
+tl.to("#ph",{scale:1,y:0,duration:.6,ease:"power3.inOut"},4.6899999999999995);
+tl.fromTo("#tap",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.2},5.54);
+tl.to("#tap",{opacity:0,duration:.15},5.89);
+tl.fromTo("#post",{opacity:0,scale:.3,transformOrigin:"68% 72%"},{opacity:1,scale:1,duration:.4,ease:"expo.out"},5.84);
+tl.fromTo("#bighrt",{opacity:0,scale:.2},{opacity:1,scale:1.15,duration:.3,ease:"back.out(3)"},6.0);
+tl.to("#bighrt",{opacity:0,scale:1.4,duration:.3},6.6);
+tl.to("#hrt",{color:"#3867FF",duration:.1},6.0);
+tl.fromTo("#hrt",{scale:1},{scale:1.35,duration:.12,yoyo:true,repeat:1},6.0);
+tl.set("#pf",{opacity:0},6.289999999999999);
+tl.fromTo("#dm",{opacity:0,x:402},{opacity:1,x:0,duration:.4,ease:"expo.out"},7.44);
+tl.fromTo("#b1",{opacity:0,y:30,scale:.8,transformOrigin:"100% 100%"},{opacity:1,y:0,scale:1,duration:.35,ease:"back.out(2)"},8.64);
+tl.fromTo("#sent",{opacity:0},{opacity:1,duration:.2},9.14);
+tl.fromTo("#waitdots",{opacity:0},{opacity:1,duration:.2},10.68);
+tl.fromTo("#dm .d",{y:0},{y:-8,duration:.25,stagger:.12,yoyo:true,repeat:9,ease:"sine.inOut"},10.68);
+tl.set("#post",{opacity:0},7.89);
+tl.fromTo("#clk",{opacity:0,x:-60},{opacity:1,x:0,duration:.4,ease:"expo.out"},10.68);
+tl.fromTo("#hand1",{rotation:0},{rotation:1440,duration:2.1400000000000006,ease:"power1.in"},10.68);
+tl.fromTo("#hand2",{rotation:60},{rotation:180,duration:2.1400000000000006,ease:"power1.in"},10.68);
+(function(){const o={m:602};tl.to(o,{m:827,duration:2.14,ease:"power1.in",onUpdate:()=>{const h=Math.floor(o.m/60),mm=Math.floor(o.m%60);document.getElementById("clkt").textContent=((h-1)%12+1)+":"+String(mm).padStart(2,"0")}},10.68);})();
+tl.fromTo("#pv2",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},12.52);
+tl.fromTo("#other",{opacity:0,x:402},{opacity:1,x:0,duration:.4,ease:"expo.out"},12.82);
+tl.fromTo("#obtn",{scale:1},{scale:.92,duration:.1,yoyo:true,repeat:1},14.54);
+tl.fromTo("#obtn",{backgroundColor:"#111111"},{backgroundColor:"#3867FF",duration:.2,immediateRender:false},14.64);
+tl.to("#clk",{opacity:0,x:-60,duration:.25,ease:"power3.in"},15.31);
+tl.to("#pv2",{opacity:0,scale:.5,duration:.2},15.36);
+tl.set("#dm",{opacity:0},13.27);
+tl.fromTo("#web",{clipPath:"circle(0px at 200px 360px)"},{clipPath:"circle(900px at 200px 360px)",duration:.55,ease:"power2.inOut"},15.56);
+tl.fromTo("#web",{opacity:0},{opacity:1,duration:.01},15.56);
+tl.set("#other",{opacity:0},16.16);
+tl.fromTo("#pv3",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},15.86);
+tl.to("#pv3",{opacity:0,scale:.5,duration:.2},16.83);
+tl.fromTo("#a1",{opacity:0,x:-40},{opacity:1,x:0,duration:.35,ease:"expo.out"},17.18);
+tl.fromTo("#wprice",{scale:1},{scale:1.15,duration:.15,yoyo:true,repeat:1,transformOrigin:"0 50%"},17.18);
+tl.fromTo("#a2",{opacity:0,x:-40},{opacity:1,x:0,duration:.35,ease:"expo.out"},17.9);
+tl.fromTo("#wstock",{scale:1},{scale:1.2,duration:.15,yoyo:true,repeat:1},17.9);
+tl.fromTo("#a3",{opacity:0,x:40},{opacity:1,x:0,duration:.35,ease:"expo.out"},18.5);
+tl.fromTo("#wdel",{scale:1},{scale:1.08,duration:.15,yoyo:true,repeat:1,transformOrigin:"0 50%"},18.5);
+tl.to("#a1,#a2,#a3",{opacity:0,duration:.2},20.68);
+tl.fromTo("#a4",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},22.02);
+tl.fromTo("#wbtn",{scale:1},{scale:.93,duration:.1,yoyo:true,repeat:1},22.720000000000002);
+tl.fromTo("#wok",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},22.92);
+tl.to("#ph",{scale:.55,y:-120,opacity:0,filter:"blur(10px)",duration:.35,ease:"power3.in"},23.37);
+tl.to("#a4",{opacity:0,duration:.2},23.45);
+tl.fromTo("#c1",{opacity:0,x:-120,rotation:-4},{opacity:1,x:0,rotation:0,duration:.55,ease:"expo.out"},23.71);
+tl.fromTo("#reach",{strokeDasharray:500,strokeDashoffset:500},{strokeDashoffset:0,duration:.9,ease:"power2.out"},24.64);
+tl.fromTo("#c2",{opacity:0,x:120,rotation:4},{opacity:1,x:0,rotation:0,duration:.55,ease:"expo.out"},26.01);
+tl.fromTo("#c2 .ord",{opacity:0,x:30},{opacity:1,x:0,duration:.3,stagger:.18,ease:"expo.out"},26.76);
+tl.fromTo("#plus",{opacity:0,scale:0,rotation:-90},{opacity:1,scale:1,rotation:0,duration:.45,ease:"back.out(2.5)"},28.78);
+tl.to("#c1",{x:-14,duration:.3,ease:"power2.out"},28.78);
+tl.to("#c2",{x:14,duration:.3,ease:"power2.out"},28.78);
+tl.to("#c1,#c2,#plus",{opacity:0,y:-60,filter:"blur(8px)",duration:.3,ease:"power3.in"},29.88);
+tl.fromTo("#pv4",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.45,ease:"back.out(2)"},30.2);
+tl.fromTo("#e1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:.25},30.3);
+tl.fromTo("#e2",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.45,ease:"back.out(2)"},30.55);
+tl.fromTo("#e3,#e4",{opacity:0,y:20},{opacity:1,y:0,duration:.4,stagger:.12,ease:"expo.out"},30.8);
+tl.fromTo("#cg0w0",{opacity:.28},{opacity:1,duration:.12},0.1);
+tl.fromTo("#cg0w1",{opacity:.28},{opacity:1,duration:.12},0.74);
+tl.fromTo("#cg0w2",{opacity:.28},{opacity:1,duration:.12},0.92);
+tl.fromTo("#cg0w3",{opacity:.28},{opacity:1,duration:.12},1.28);
+tl.fromTo("#cg0 .capin",{opacity:1},{opacity:0,duration:.1},1.44);
+tl.fromTo("#cg1w0",{opacity:.28},{opacity:1,duration:.12},1.62);
+tl.fromTo("#cg1w1",{opacity:.28},{opacity:1,duration:.12},2.18);
+tl.fromTo("#cg1w2",{opacity:.28},{opacity:1,duration:.12},2.64);
+tl.fromTo("#cg1w3",{opacity:.28},{opacity:1,duration:.12},3.0);
+tl.fromTo("#cg1 .capin",{opacity:1},{opacity:0,duration:.1},3.22);
+tl.fromTo("#cg2w0",{opacity:.28},{opacity:1,duration:.12},3.4);
+tl.fromTo("#cg2 .capin",{opacity:1},{opacity:0,duration:.1},4.96);
+tl.fromTo("#cg3w0",{opacity:.28},{opacity:1,duration:.12},5.14);
+tl.fromTo("#cg3w1",{opacity:.28},{opacity:1,duration:.12},5.14);
+tl.fromTo("#cg3w2",{opacity:.28},{opacity:1,duration:.12},5.42);
+tl.fromTo("#cg3w3",{opacity:.28},{opacity:1,duration:.12},5.68);
+tl.fromTo("#cg3 .capin",{opacity:1},{opacity:0,duration:.1},5.82);
+tl.fromTo("#cg4w0",{opacity:.28},{opacity:1,duration:.12},6.0);
+tl.fromTo("#cg4w1",{opacity:.28},{opacity:1,duration:.12},6.36);
+tl.fromTo("#cg4 .capin",{opacity:1},{opacity:0,duration:.1},7.36);
+tl.fromTo("#cg5w0",{opacity:.28},{opacity:1,duration:.12},7.54);
+tl.fromTo("#cg5w1",{opacity:.28},{opacity:1,duration:.12},7.86);
+tl.fromTo("#cg5w2",{opacity:.28},{opacity:1,duration:.12},8.52);
+tl.fromTo("#cg5w3",{opacity:.28},{opacity:1,duration:.12},8.74);
+tl.fromTo("#cg5 .capin",{opacity:1},{opacity:0,duration:.1},8.88);
+tl.fromTo("#cg6w0",{opacity:.28},{opacity:1,duration:.12},9.06);
+tl.fromTo("#cg6 .capin",{opacity:1},{opacity:0,duration:.1},10.5);
+tl.fromTo("#cg7w0",{opacity:.28},{opacity:1,duration:.12},10.68);
+tl.fromTo("#cg7w1",{opacity:.28},{opacity:1,duration:.12},10.96);
+tl.fromTo("#cg7w2",{opacity:.28},{opacity:1,duration:.12},11.34);
+tl.fromTo("#cg7w3",{opacity:.28},{opacity:1,duration:.12},11.58);
+tl.fromTo("#cg7 .capin",{opacity:1},{opacity:0,duration:.1},12.04);
+tl.fromTo("#cg8w0",{opacity:.28},{opacity:1,duration:.12},12.22);
+tl.fromTo("#cg8w1",{opacity:.28},{opacity:1,duration:.12},12.4);
+tl.fromTo("#cg8w2",{opacity:.28},{opacity:1,duration:.12},12.82);
+tl.fromTo("#cg8w3",{opacity:.28},{opacity:1,duration:.12},13.14);
+tl.fromTo("#cg8w4",{opacity:.28},{opacity:1,duration:.12},13.54);
+tl.fromTo("#cg8 .capin",{opacity:1},{opacity:0,duration:.1},13.5);
+tl.fromTo("#cg9w0",{opacity:.28},{opacity:1,duration:.12},13.68);
+tl.fromTo("#cg9w1",{opacity:.28},{opacity:1,duration:.12},14.0);
+tl.fromTo("#cg9w2",{opacity:.28},{opacity:1,duration:.12},14.34);
+tl.fromTo("#cg9w3",{opacity:.28},{opacity:1,duration:.12},14.66);
+tl.fromTo("#cg9 .capin",{opacity:1},{opacity:0,duration:.1},15.48);
+tl.fromTo("#cg10w0",{opacity:.28},{opacity:1,duration:.12},15.66);
+tl.fromTo("#cg10w1",{opacity:.28},{opacity:1,duration:.12},15.94);
+tl.fromTo("#cg10w2",{opacity:.28},{opacity:1,duration:.12},16.32);
+tl.fromTo("#cg10 .capin",{opacity:1},{opacity:0,duration:.1},17.0);
+tl.fromTo("#cg11w0",{opacity:.28},{opacity:1,duration:.12},17.18);
+tl.fromTo("#cg11 .capin",{opacity:1},{opacity:0,duration:.1},17.72);
+tl.fromTo("#cg12w0",{opacity:.28},{opacity:1,duration:.12},17.9);
+tl.fromTo("#cg12 .capin",{opacity:1},{opacity:0,duration:.1},18.32);
+tl.fromTo("#cg13w0",{opacity:.28},{opacity:1,duration:.12},18.5);
+tl.fromTo("#cg13w1",{opacity:.28},{opacity:1,duration:.12},18.8);
+tl.fromTo("#cg13w2",{opacity:.28},{opacity:1,duration:.12},19.24);
+tl.fromTo("#cg13w3",{opacity:.28},{opacity:1,duration:.12},19.72);
+tl.fromTo("#cg13 .capin",{opacity:1},{opacity:0,duration:.1},19.84);
+tl.fromTo("#cg14w0",{opacity:.28},{opacity:1,duration:.12},20.02);
+tl.fromTo("#cg14 .capin",{opacity:1},{opacity:0,duration:.1},20.6);
+tl.fromTo("#cg15w0",{opacity:.28},{opacity:1,duration:.12},20.78);
+tl.fromTo("#cg15w1",{opacity:.28},{opacity:1,duration:.12},21.26);
+tl.fromTo("#cg15w2",{opacity:.28},{opacity:1,duration:.12},21.46);
+tl.fromTo("#cg15w3",{opacity:.28},{opacity:1,duration:.12},21.84);
+tl.fromTo("#cg15w4",{opacity:.28},{opacity:1,duration:.12},22.12);
+tl.fromTo("#cg15 .capin",{opacity:1},{opacity:0,duration:.1},22.22);
+tl.fromTo("#cg16w0",{opacity:.28},{opacity:1,duration:.12},22.4);
+tl.fromTo("#cg16w1",{opacity:.28},{opacity:1,duration:.12},22.71);
+tl.fromTo("#cg16w2",{opacity:.28},{opacity:1,duration:.12},23.03);
+tl.fromTo("#cg16 .capin",{opacity:1},{opacity:0,duration:.1},23.68);
+tl.fromTo("#cg17w0",{opacity:.28},{opacity:1,duration:.12},23.86);
+tl.fromTo("#cg17w1",{opacity:.28},{opacity:1,duration:.12},24.4);
+tl.fromTo("#cg17w2",{opacity:.28},{opacity:1,duration:.12},24.64);
+tl.fromTo("#cg17 .capin",{opacity:1},{opacity:0,duration:.1},24.9);
+tl.fromTo("#cg18w0",{opacity:.28},{opacity:1,duration:.12},25.08);
+tl.fromTo("#cg18 .capin",{opacity:1},{opacity:0,duration:.1},25.98);
+tl.fromTo("#cg19w0",{opacity:.28},{opacity:1,duration:.12},26.16);
+tl.fromTo("#cg19w1",{opacity:.28},{opacity:1,duration:.12},26.62);
+tl.fromTo("#cg19w2",{opacity:.28},{opacity:1,duration:.12},26.76);
+tl.fromTo("#cg19w3",{opacity:.28},{opacity:1,duration:.12},27.14);
+tl.fromTo("#cg19 .capin",{opacity:1},{opacity:0,duration:.1},27.28);
+tl.fromTo("#cg20w0",{opacity:.28},{opacity:1,duration:.12},27.46);
+tl.fromTo("#cg20 .capin",{opacity:1},{opacity:0,duration:.1},28.6);
+tl.fromTo("#cg21w0",{opacity:.28},{opacity:1,duration:.12},28.78);
+tl.fromTo("#cg21w1",{opacity:.28},{opacity:1,duration:.12},29.34);
+tl.fromTo("#cg21w2",{opacity:.28},{opacity:1,duration:.12},29.72);
+tl.fromTo("#cg21 .capin",{opacity:1},{opacity:0,duration:.1},29.8);
+tl.fromTo("#cg22w0",{opacity:.28},{opacity:1,duration:.12},29.98);
+tl.fromTo("#cg22 .capin",{opacity:1},{opacity:0,duration:.1},30.48);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>VCreate · Business automation</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: 'Space Grotesk'; font-weight: 600; src: url('assets/fonts/SpaceGrotesk-600.woff2') format('woff2'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#0C0D10; }
+#root { position:relative; width:100%; height:100%; font-family:Inter, sans-serif; overflow:hidden; }
+.abs { position:absolute; }
+.scene { position:absolute; inset:0; overflow:hidden; }
+.disp { font-family:'Space Grotesk', Inter, sans-serif; font-weight:600; letter-spacing:-.03em; }
+.v { position:absolute; }
+.ic { display:block; }
+
+.capg{position:absolute;left:0;width:1080px;display:flex;align-items:center;justify-content:center;z-index:50;overflow:visible}
+.capin{max-width:860px;text-align:center;line-height:1.18;font-weight:700;letter-spacing:-.01em}
+.cw{display:inline-block;padding:0 .08em;border-radius:.14em}
+.cap-pop .capin{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+.cap-pill .capin{font-family:Inter;color:#111;background:#fff;padding:18px 34px;border-radius:40px;box-shadow:0 10px 30px rgba(17,17,17,.14)}
+.cap-underline .capin{font-family:Inter;color:#292929}
+.cap-underline .cw{--u:0;background:linear-gradient(#3867FF,#3867FF) no-repeat 0 92%/calc(var(--u)*100%) 6px}
+.cap-marker .capin{font-family:Inter;color:#111}
+.cap-marker .cw{--m:0;background:linear-gradient(#DCE4FF,#DCE4FF) no-repeat 0 60%/calc(var(--m)*100%) 70%}
+.cap-type .capin{font-family:'JetBrains Mono',monospace;font-weight:700;color:#EDEEF0;background:rgba(17,17,17,.82);border:1px solid #2c2f36;padding:18px 30px;border-radius:14px}
+.cw.kw{color:#3867FF}
+.cap-pop .cw.kw{color:#fff}
+
+
+body{background:#0C0D10}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 40%,rgba(56,103,255,.16),transparent 65%),#0C0D10}
+#dots{position:absolute;inset:-100px;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.5px);background-size:40px 40px}
+.h{position:absolute;color:#fff}
+.mute{color:#A3A8B0}
+.blue{color:#3867FF}
+.mono{font-family:'JetBrains Mono',monospace}
+#sheet{position:absolute;left:90px;top:470px;width:900px;border-radius:22px;background:#15171B;border:2px solid #2A2D33;overflow:hidden}
+.srow{display:grid;grid-template-columns:260px 210px 210px 220px;height:74px;border-bottom:1px solid #2A2D33}
+.srow div{display:flex;align-items:center;padding:0 18px;font:600 28px 'JetBrains Mono',monospace;color:#D7D9DE;border-right:1px solid #2A2D33;white-space:nowrap;overflow:hidden}
+.shead div{color:#A3A8B0;font-weight:700;background:#1B1E23}
+.av{position:absolute;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 40px Inter;color:#111;border:4px solid #0C0D10}
+.cur{position:absolute;width:44px;height:44px}
+.fchip{position:absolute;display:flex;gap:12px;align-items:center;padding:14px 20px;border-radius:14px;background:#1B1E23;border:2px solid #2A2D33;font:600 28px 'JetBrains Mono',monospace;color:#D7D9DE}
+.q{position:absolute;left:90px;width:900px;padding:28px 34px;border-radius:24px;background:#15171B;border:2px solid #2A2D33;display:flex;gap:24px;align-items:center}
+.q .qt{font-family:'Space Grotesk';font-weight:600;font-size:50px;color:#fff;letter-spacing:-.02em}
+.qm{width:70px;height:70px;border-radius:50%;background:#2A2D33;display:flex;align-items:center;justify-content:center;font:800 44px Inter;color:#fff;flex:none}
+#dash{position:absolute;left:90px;top:330px;width:900px;height:720px;border-radius:30px;background:#F3F4F6;overflow:hidden;color:#111}
+.kpi{position:absolute;top:110px;width:262px;height:170px;border-radius:20px;background:#fff;padding:22px}
+.kpi .n{font-family:'Space Grotesk';font-weight:600;font-size:72px;line-height:1;margin-top:12px}
+.kpi .l{font:700 28px Inter;color:#62666D}
+.node{position:absolute;left:190px;width:700px;height:150px;border-radius:28px;display:flex;align-items:center;gap:28px;padding:0 40px;font-family:'Space Grotesk';font-weight:600;font-size:56px}
+.portal{position:absolute;width:240px;height:240px;border-radius:50%;overflow:hidden;background:#1B1E23;border:6px solid #2A2D33}
+.portal img{position:absolute;left:-10px;top:10px;width:260px}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.4" data-width="1080" data-height="1920">
+<div id="bg"></div><div id="dots"></div>
+<div id="sa" class="clip scene" data-start="0" data-duration="17.85" data-track-index="1" style="">
+
+<div class="h disp" id="a1" style="left:90px;top:300px;font-size:84px;line-height:1">Excel tho<br><span class="blue">business?</span></div>
+<div class="abs" id="ok" style="left:640px;top:330px;display:flex;align-items:center;gap:14px;padding:16px 26px;border-radius:999px;background:#3867FF;font:700 34px Inter;color:#fff;opacity:0"><svg class="ic " width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Useful</div>
+<div id="sheet"><div class="srow shead"><div>Customer</div><div>Phone</div><div>Work</div><div>Payment</div></div><div class="srow" id="sr0"><div id="c00">Ravi Kumar</div><div id="c01">98XX..12</div><div id="c02">Logo</div><div id="c03">Paid</div></div><div class="srow" id="sr1"><div id="c10">Sita Rao</div><div id="c11">97XX..48</div><div id="c12">Website</div><div id="c13">Pending</div></div><div class="srow" id="sr2"><div id="c20">Kiran S</div><div id="c21">90XX..73</div><div id="c22">Store</div><div id="c23">Paid</div></div><div class="srow" id="sr3"><div id="c30">Anil V</div><div id="c31">99XX..05</div><div id="c32">Website</div><div id="c33">Pending</div></div><div class="srow" id="sr4"><div id="c40">Priya M</div><div id="c41">96XX..61</div><div id="c42">App</div><div id="c43">Paid</div></div></div>
+<div class="av" id="av0" style="left:110px;top:330px;background:#FFFFFF;opacity:0">R</div><div class="av" id="av1" style="left:230px;top:330px;background:#C9D3F5;opacity:0">S</div><div class="av" id="av2" style="left:350px;top:330px;background:#E3E5E9;opacity:0">K</div><div class="av" id="av3" style="left:470px;top:330px;background:#A3A8B0;opacity:0">A</div><div class="av" id="av4" style="left:590px;top:330px;background:#DCE4FF;opacity:0">P</div><svg class="cur" id="cu0" style="left:200px;top:560px;opacity:0" viewBox="0 0 24 24"><path d="M4 2l14 9-6 1.5L9 19z" fill="#3867FF" stroke="#0C0D10" stroke-width="1.4"/></svg><svg class="cur" id="cu1" style="left:350px;top:560px;opacity:0" viewBox="0 0 24 24"><path d="M4 2l14 9-6 1.5L9 19z" fill="#C9D3F5" stroke="#0C0D10" stroke-width="1.4"/></svg><svg class="cur" id="cu2" style="left:500px;top:560px;opacity:0" viewBox="0 0 24 24"><path d="M4 2l14 9-6 1.5L9 19z" fill="#E3E5E9" stroke="#0C0D10" stroke-width="1.4"/></svg><svg class="cur" id="cu3" style="left:650px;top:560px;opacity:0" viewBox="0 0 24 24"><path d="M4 2l14 9-6 1.5L9 19z" fill="#A3A8B0" stroke="#0C0D10" stroke-width="1.4"/></svg><svg class="cur" id="cu4" style="left:800px;top:560px;opacity:0" viewBox="0 0 24 24"><path d="M4 2l14 9-6 1.5L9 19z" fill="#DCE4FF" stroke="#0C0D10" stroke-width="1.4"/></svg><div class="fchip" id="fl0" style="left:90px;top:928px;opacity:0"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D7D9DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></svg>customers.xlsx</div><div class="fchip" id="fl1" style="left:545px;top:928px;opacity:0"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D7D9DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></svg>customers_v2.xlsx</div><div class="fchip" id="fl2" style="left:90px;top:1000px;opacity:0"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D7D9DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></svg>customers_final.xlsx</div><div class="fchip" id="fl3" style="left:545px;top:1000px;opacity:0"><svg class="ic " width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D7D9DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></svg>final(1).xlsx</div>
+<div class="h mono" id="tagd" style="left:90px;top:930px;font-size:32px;font-weight:700;color:#A3A8B0;opacity:0">Day 1 · 1 person · 5 customers</div>
+<div class="portal" id="pv1" style="left:770px;top:880px;opacity:0"><img src="assets/v-ok.png" alt="V"></div>
+<div class="q" id="q1" style="top:330px;opacity:0"><div class="qm">?</div><div class="qt">Evaru em update chesaru?</div></div>
+<div class="q" id="q2" style="top:500px;opacity:0"><div class="qm">?</div><div class="qt">Latest info ekkada undi?</div></div>
+<div class="q" id="q3" style="top:670px;opacity:0"><div class="qm">?</div><div class="qt">Payment status enti?</div></div>
+<svg id="tangle" class="abs" style="left:60px;top:300px" width="960" height="760" viewBox="0 0 960 760"><path class="tg" pathLength="1" stroke-dasharray="1" d="M80 80C400 20 120 400 520 260S300 700 880 520 600 120 200 640 760 720 900 120" fill="none" stroke="#A3A8B0" stroke-width="5" stroke-linecap="round"/><path class="tg" pathLength="1" stroke-dasharray="1" d="M900 60C600 300 860 640 300 420S100 140 640 700" fill="none" stroke="#A3A8B0" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="portal" id="pv2" style="left:420px;top:830px;opacity:0"><img src="assets/v-facepalm.png" alt="V"></div>
+
+</div>
+<div id="sd" class="clip scene" data-start="17.85" data-duration="2.73" data-track-index="1" style="">
+
+<div id="dash">
+  <div class="abs" style="left:0;top:0;width:900px;height:84px;background:#111;display:flex;align-items:center;gap:16px;padding:0 30px;color:#fff;font:700 30px Inter"><svg class="ic " width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>Business dashboard<span style="margin-left:auto;font:600 26px Inter;color:#A3A8B0" data-layout-ignore>sample</span></div>
+  <div class="kpi" style="left:30px"><div class="l">Payments pending</div><div class="n" id="k1">0</div></div>
+  <div class="kpi" style="left:318px"><div class="l">Work in progress</div><div class="n" id="k2">0</div></div>
+  <div class="kpi" style="left:606px"><div class="l">Completed</div><div class="n" id="k3" style="color:#3867FF">0</div></div>
+  <div class="abs" style="left:30px;top:310px;width:430px;height:380px;border-radius:20px;background:#fff;padding:22px"><div class="l" style="font:700 26px Inter;color:#62666D">Orders this week</div><div style="display:flex;align-items:flex-end;gap:12px;height:260px;margin-top:40px"><div class="bar" style="width:46px;height:90px;border-radius:8px 8px 0 0;background:#C9D3F5;transform-origin:50% 100%"></div><div class="bar" style="width:46px;height:130px;border-radius:8px 8px 0 0;background:#C9D3F5;transform-origin:50% 100%"></div><div class="bar" style="width:46px;height:110px;border-radius:8px 8px 0 0;background:#C9D3F5;transform-origin:50% 100%"></div><div class="bar" style="width:46px;height:160px;border-radius:8px 8px 0 0;background:#C9D3F5;transform-origin:50% 100%"></div><div class="bar" style="width:46px;height:140px;border-radius:8px 8px 0 0;background:#C9D3F5;transform-origin:50% 100%"></div><div class="bar" style="width:46px;height:190px;border-radius:8px 8px 0 0;background:#C9D3F5;transform-origin:50% 100%"></div><div class="bar" style="width:46px;height:230px;border-radius:8px 8px 0 0;background:#3867FF;transform-origin:50% 100%"></div></div></div>
+  <div class="abs" style="left:480px;top:310px;width:390px;height:380px;border-radius:20px;background:#fff;padding:22px;display:flex;flex-direction:column;gap:18px">
+    <div style="font:700 26px Inter;color:#62666D">Latest updates</div>
+    <div class="feed" style="font:600 28px Inter"><b>Ravi</b> · payment received</div>
+    <div class="feed" style="font:600 28px Inter"><b>Sita</b> · website started</div>
+    <div class="feed" style="font:600 28px Inter"><b>Kiran</b> · store delivered</div>
+    <div class="feed" style="font:600 28px Inter"><b>Anil</b> · follow-up call</div>
+  </div>
+</div>
+
+</div>
+<div id="se" class="clip scene" data-start="20.58" data-duration="2.52" data-track-index="1" style="">
+
+<div class="h disp" id="e1" style="left:90px;top:360px;font-size:74px;line-height:1.1">"Software<br>kavali<br>kabatti"</div>
+<svg class="abs" style="left:70px;top:390px" width="500" height="260"><path id="strike" d="M10 230L490 20" stroke="#3867FF" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg>
+<div class="h disp mute" id="e2" style="left:90px;top:720px;font-size:52px;opacity:0">build cheyyadam kaadu</div>
+<img id="ev" class="v" src="assets/v-pose-arms-crossed.png" style="left:600px;top:320px;height:740px;opacity:0" alt="V">
+
+</div>
+<div id="sf" class="clip scene" data-start="23.1" data-duration="3.52" data-track-index="1" style="">
+
+<div class="node" id="n1" style="top:340px;background:#15171B;border:2px solid #2A2D33;color:#fff"><svg class="ic " width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg>Existing process</div>
+<svg class="abs" style="left:520px;top:492px" width="40" height="90"><path id="ar1" d="M20 0V80M8 66l12 14 12-14" stroke="#A3A8B0" stroke-width="5" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg>
+<div class="node" id="n2" style="top:585px;background:#15171B;border:2px solid #A3A8B0;color:#fff"><svg class="ic " width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>Problem</div>
+<svg class="abs" style="left:520px;top:737px" width="40" height="90"><path id="ar2" d="M20 0V80M8 66l12 14 12-14" stroke="#3867FF" stroke-width="5" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg>
+<div class="node" id="n3" style="top:830px;background:#3867FF;color:#fff"><svg class="ic " width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Solution</div>
+
+</div>
+<div id="sg" class="clip scene" data-start="26.62" data-duration="6.78" data-track-index="1" style="">
+
+<img id="gv" class="v" src="assets/v-pose-sign.png" style="left:273px;top:300px;height:800px;opacity:0" alt="V">
+<div class="abs" id="board" style="left:393px;top:571px;width:292px;height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
+  <div style="font:800 28px Inter;color:#62666D;letter-spacing:.04em">CALL US</div>
+  <div class="disp" style="font-size:32px;color:#111;margin-top:6px;white-space:nowrap">+91 63636 04062</div>
+</div>
+<img id="gl" src="assets/logo-white.png" class="abs" style="left:70px;top:330px;width:220px;opacity:0" alt="vcreate">
+<div class="h disp mute" id="gt" style="left:70px;top:392px;font-size:28px;opacity:0">We Build. You Grow.</div>
+
+</div>
+<div id="cg0" class="clip capg cap-type" data-start="0.1" data-duration="1.36" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg0w0">Business</span> <span class="cw" id="cg0w1">manage</span> <span class="cw" id="cg0w2">cheyyadaniki</span></div></div>
+<div id="cg1" class="clip capg cap-type" data-start="1.46" data-duration="1.26" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg1w0">Excel</span> <span class="cw" id="cg1w1">chala</span> <span class="cw" id="cg1w2">useful.</span></div></div>
+<div id="cg2" class="clip capg cap-type" data-start="2.72" data-duration="1.08" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg2w0">Starting</span> <span class="cw" id="cg2w1">lo</span> <span class="cw" id="cg2w2">adhe</span></div></div>
+<div id="cg3" class="clip capg cap-type" data-start="3.8" data-duration="1.9" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg3w0">saripothundi</span> <span class="cw" id="cg3w1">kuda.</span></div></div>
+<div id="cg4" class="clip capg cap-type" data-start="5.7" data-duration="0.94" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg4w0">Kaani</span> <span class="cw" id="cg4w1">team</span> <span class="cw" id="cg4w2">lo</span> <span class="cw" id="cg4w3">five</span></div></div>
+<div id="cg5" class="clip capg cap-type" data-start="6.64" data-duration="1.38" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg5w0">members</span> <span class="cw" id="cg5w1">unnaru,</span></div></div>
+<div id="cg6" class="clip capg cap-type" data-start="8.02" data-duration="1.01" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg6w0">andaru</span> <span class="cw" id="cg6w1">customer</span> <span class="cw" id="cg6w2">details</span></div></div>
+<div id="cg7" class="clip capg cap-type" data-start="9.03" data-duration="1.69" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg7w0">update</span> <span class="cw" id="cg7w1">chestunnaru</span> <span class="cw" id="cg7w2">anukondi.</span></div></div>
+<div id="cg8" class="clip capg cap-type" data-start="10.72" data-duration="1.47" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg8w0">Evaru</span> <span class="cw" id="cg8w1">em</span> <span class="cw" id="cg8w2">update</span> <span class="cw" id="cg8w3">chesaru,</span></div></div>
+<div id="cg9" class="clip capg cap-type" data-start="12.19" data-duration="1.46" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg9w0">latest</span> <span class="cw" id="cg9w1">information</span> <span class="cw" id="cg9w2">ekkada</span></div></div>
+<div id="cg10" class="clip capg cap-type" data-start="13.65" data-duration="0.35" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg10w0">undi,</span></div></div>
+<div id="cg11" class="clip capg cap-type" data-start="14.0" data-duration="1.58" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg11w0">payment</span> <span class="cw" id="cg11w1">status</span> <span class="cw" id="cg11w2">enti</span> <span class="cw" id="cg11w3">anedi</span></div></div>
+<div id="cg12" class="clip capg cap-type" data-start="15.58" data-duration="1.08" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg12w0">track</span> <span class="cw" id="cg12w1">cheyyadam</span> <span class="cw" id="cg12w2">konchem</span></div></div>
+<div id="cg13" class="clip capg cap-type" data-start="16.66" data-duration="1.26" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg13w0">difficult</span> <span class="cw" id="cg13w1">avvochu.</span></div></div>
+<div id="cg14" class="clip capg cap-type" data-start="17.92" data-duration="1.32" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg14w0">Appudu</span> <span class="cw" id="cg14w1">oka</span> <span class="cw" id="cg14w2">central</span> <span class="cw" id="cg14w3">dashboard</span></div></div>
+<div id="cg15" class="clip capg cap-type" data-start="19.24" data-duration="1.36" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg15w0">gurinchi</span> <span class="cw" id="cg15w1">alochinchavachu.</span></div></div>
+<div id="cg16" class="clip capg cap-type" data-start="20.6" data-duration="1.26" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg16w0">Software</span> <span class="cw" id="cg16w1">kavali</span> <span class="cw" id="cg16w2">kabatti</span></div></div>
+<div id="cg17" class="clip capg cap-type" data-start="21.86" data-duration="1.26" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg17w0">build</span> <span class="cw" id="cg17w1">cheyyadam</span> <span class="cw" id="cg17w2">kaadu.</span></div></div>
+<div id="cg18" class="clip capg cap-type" data-start="23.12" data-duration="1.42" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg18w0">Existing</span> <span class="cw" id="cg18w1">process</span> <span class="cw" id="cg18w2">lo</span> <span class="cw" id="cg18w3">problem</span></div></div>
+<div id="cg19" class="clip capg cap-type" data-start="24.54" data-duration="0.62" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg19w0">vachinappudu,</span></div></div>
+<div id="cg20" class="clip capg cap-type" data-start="25.16" data-duration="1.02" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg20w0">solution</span> <span class="cw" id="cg20w1">kosam</span> <span class="cw" id="cg20w2">build</span></div></div>
+<div id="cg21" class="clip capg cap-type" data-start="26.18" data-duration="0.39" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg21w0">cheyyali.</span></div></div>
+<div id="cg22" class="clip capg cap-type" data-start="26.57" data-duration="1.33" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg22w0">Budget</span> <span class="cw" id="cg22w1">lo</span> <span class="cw" id="cg22w2">website</span> <span class="cw" id="cg22w3">kosam</span></div></div>
+<div id="cg23" class="clip capg cap-type" data-start="27.9" data-duration="0.92" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg23w0">chusthunte,</span></div></div>
+<div id="cg24" class="clip capg cap-type" data-start="28.82" data-duration="1.03" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg24w0">screen</span> <span class="cw" id="cg24w1">paina</span> <span class="cw" id="cg24w2">kanipisthunna</span></div></div>
+<div id="cg25" class="clip capg cap-type" data-start="29.85" data-duration="1.75" data-track-index="9" style="top:1085px;height:150px;font-size:40px"><div class="capin"><span class="cw" id="cg25w0">number</span> <span class="cw" id="cg25w1">ki</span> <span class="cw" id="cg25w2">contact</span> <span class="cw" id="cg25w3">avvandi.</span></div></div>
+<audio id="vo" class="clip" src="assets/vo.mp3" data-start="0" data-track-index="20" data-volume="1"></audio>
+<audio id="bgm" class="clip" src="assets/music.mp3" data-start="0" data-track-index="21" data-volume="0.12" data-fade-out="1.2"></audio>
+<audio id="sfx0" class="clip" src="assets/sfx/pop.mp3" data-start="2.22" data-duration="0.72" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx1" class="clip" src="assets/sfx/click-soft.mp3" data-start="2.8" data-duration="0.37" data-track-index="23" data-volume="0.4" data-fade-out="0.15"></audio>
+<audio id="sfx2" class="clip" src="assets/sfx/pop.mp3" data-start="6.32" data-duration="0.72" data-track-index="22" data-volume="0.25" data-fade-out="0.15"></audio>
+<audio id="sfx3" class="clip" src="assets/sfx/typing.mp3" data-start="8.5" data-duration="1.54" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx4" class="clip" src="assets/sfx/notification.mp3" data-start="9.41" data-duration="2.2" data-track-index="23" data-volume="0.2" data-fade-out="0.15"></audio>
+<audio id="sfx5" class="clip" src="assets/sfx/glitch-2.mp3" data-start="10.6" data-duration="2.2" data-track-index="22" data-volume="0.12" data-fade-out="0.15"></audio>
+<audio id="sfx6" class="clip" src="assets/sfx/click.mp3" data-start="10.8" data-duration="0.37" data-track-index="24" data-volume="0.35" data-fade-out="0.15"></audio>
+<audio id="sfx7" class="clip" src="assets/sfx/click.mp3" data-start="12.27" data-duration="0.37" data-track-index="23" data-volume="0.35" data-fade-out="0.15"></audio>
+<audio id="sfx8" class="clip" src="assets/sfx/click.mp3" data-start="14.08" data-duration="0.37" data-track-index="22" data-volume="0.35" data-fade-out="0.15"></audio>
+<audio id="sfx9" class="clip" src="assets/sfx/error.mp3" data-start="16.74" data-duration="1.62" data-track-index="22" data-volume="0.15" data-fade-out="0.15"></audio>
+<audio id="sfx10" class="clip" src="assets/sfx/whoosh.mp3" data-start="17.85" data-duration="0.57" data-track-index="23" data-volume="0.35" data-fade-out="0.15"></audio>
+<audio id="sfx11" class="clip" src="assets/sfx/sparkle.mp3" data-start="18.15" data-duration="1.8" data-track-index="24" data-volume="0.25" data-fade-out="0.15"></audio>
+<audio id="sfx12" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="20.58" data-duration="0.57" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx13" class="clip" src="assets/sfx/click.mp3" data-start="21.94" data-duration="0.37" data-track-index="22" data-volume="0.4" data-fade-out="0.15"></audio>
+<audio id="sfx14" class="clip" src="assets/sfx/pop.mp3" data-start="23.2" data-duration="0.72" data-track-index="22" data-volume="0.25" data-fade-out="0.15"></audio>
+<audio id="sfx15" class="clip" src="assets/sfx/glitch-1.mp3" data-start="24.22" data-duration="2.2" data-track-index="22" data-volume="0.12" data-fade-out="0.15"></audio>
+<audio id="sfx16" class="clip" src="assets/sfx/chime.mp3" data-start="25.24" data-duration="2.2" data-track-index="23" data-volume="0.35" data-fade-out="0.15"></audio>
+<audio id="sfx17" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="26.62" data-duration="0.57" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+<audio id="sfx18" class="clip" src="assets/sfx/ping.mp3" data-start="28.9" data-duration="1.32" data-track-index="22" data-volume="0.3" data-fade-out="0.15"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#dots",{y:0},{y:-80,duration:33.4,ease:"none"},0);
+tl.fromTo("#a1",{scale:1.05,transformOrigin:"0 0"},{scale:1,duration:.6,ease:"expo.out"},0);
+tl.fromTo("#sheet",{y:40},{y:0,duration:.6,ease:"expo.out"},0);
+tl.fromTo("#sheet .srow:not(.shead)",{opacity:.35,x:0},{opacity:1,x:0,duration:.3,stagger:.22,ease:"expo.out"},0.2);
+tl.fromTo("#ok",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,ease:"back.out(2.4)"},2.22);
+tl.fromTo("#tagd",{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:"expo.out"},2.8);
+tl.fromTo("#pv1",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},3.78);
+tl.to("#a1,#ok",{opacity:0,y:-40,duration:.25,ease:"power3.in"},5.430000000000001);
+tl.to("#tagd,#pv1",{opacity:0,duration:.2},5.48);
+tl.fromTo("#sa .av",{opacity:0,scale:.3,y:30},{opacity:1,scale:1,y:0,duration:.4,stagger:.1,ease:"back.out(2.2)"},6.32);
+tl.fromTo("#cu0",{opacity:0,x:0,y:0},{opacity:1,x:630,y:78,duration:.55,ease:"power2.inOut"},7.8999999999999995);
+tl.fromTo("#c13",{backgroundColor:"rgba(56,103,255,0)"},{backgroundColor:"rgba(56,103,255,.45)",duration:.15,yoyo:true,repeat:3},8.549999999999999);
+tl.set("#c13",{textContent:"Paid"},8.7);
+tl.fromTo("#cu1",{opacity:0,x:0,y:0},{opacity:1,x:270,y:226,duration:.55,ease:"power2.inOut"},8.02);
+tl.fromTo("#c32",{backgroundColor:"rgba(56,103,255,0)"},{backgroundColor:"rgba(56,103,255,.45)",duration:.15,yoyo:true,repeat:3},8.729999999999999);
+tl.set("#c32",{textContent:"Store"},8.879999999999999);
+tl.fromTo("#cu2",{opacity:0,x:0,y:0},{opacity:1,x:330,y:4,duration:.55,ease:"power2.inOut"},8.139999999999999);
+tl.fromTo("#c03",{backgroundColor:"rgba(56,103,255,0)"},{backgroundColor:"rgba(56,103,255,.45)",duration:.15,yoyo:true,repeat:3},8.909999999999998);
+tl.set("#c03",{textContent:"Pending"},9.059999999999999);
+tl.fromTo("#cu3",{opacity:0,x:0,y:0},{opacity:1,x:-240,y:300,duration:.55,ease:"power2.inOut"},8.26);
+tl.fromTo("#c41",{backgroundColor:"rgba(56,103,255,0)"},{backgroundColor:"rgba(56,103,255,.45)",duration:.15,yoyo:true,repeat:3},9.09);
+tl.set("#c41",{textContent:"96XX..16"},9.239999999999998);
+tl.fromTo("#cu4",{opacity:0,x:0,y:0},{opacity:1,x:30,y:152,duration:.55,ease:"power2.inOut"},8.379999999999999);
+tl.fromTo("#c23",{backgroundColor:"rgba(56,103,255,0)"},{backgroundColor:"rgba(56,103,255,.45)",duration:.15,yoyo:true,repeat:3},9.27);
+tl.set("#c23",{textContent:"Pending"},9.42);
+tl.fromTo("#fl0",{opacity:0,y:30},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},9.41);
+tl.fromTo("#fl1",{opacity:0,y:30},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},9.76);
+tl.fromTo("#fl2",{opacity:0,y:30},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},10.11);
+tl.fromTo("#fl3",{opacity:0,y:30},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},10.46);
+tl.to("#sheet,#sa .fchip,#sa .cur",{opacity:.18,filter:"blur(6px)",duration:.35},10.600000000000001);
+tl.to("#sa .av",{y:-0,opacity:0,duration:.25},10.600000000000001);
+tl.fromTo("#q1",{opacity:0,x:-80},{opacity:1,x:0,duration:.45,ease:"expo.out"},10.700000000000001);
+tl.fromTo("#q1 .qm",{rotation:-90,scale:.3},{rotation:0,scale:1,duration:.45,ease:"back.out(2.5)"},10.8);
+tl.fromTo("#q2",{opacity:0,x:-80},{opacity:1,x:0,duration:.45,ease:"expo.out"},12.17);
+tl.fromTo("#q2 .qm",{rotation:-90,scale:.3},{rotation:0,scale:1,duration:.45,ease:"back.out(2.5)"},12.27);
+tl.fromTo("#q3",{opacity:0,x:-80},{opacity:1,x:0,duration:.45,ease:"expo.out"},13.98);
+tl.fromTo("#q3 .qm",{rotation:-90,scale:.3},{rotation:0,scale:1,duration:.45,ease:"back.out(2.5)"},14.08);
+tl.to("#q1,#q2,#q3",{opacity:.25,scale:.96,duration:.3},15.56);
+tl.fromTo("#tangle .tg",{strokeDashoffset:1},{strokeDashoffset:0,duration:1.1,stagger:.2,ease:"power2.inOut"},15.66);
+tl.fromTo("#pv2",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},16.639999999999997);
+tl.to("#sa > *",{opacity:0,scale:.92,filter:"blur(10px)",duration:.3,ease:"power3.in"},17.53);
+tl.fromTo("#dash",{opacity:0,scale:.3,rotation:-4},{opacity:1,scale:1,rotation:0,duration:.6,ease:"expo.out"},17.85);
+tl.fromTo("#dash .kpi",{opacity:0,y:30},{opacity:1,y:0,duration:.35,stagger:.1,ease:"expo.out"},18.1);
+tl.fromTo("#dash .bar",{scaleY:0},{scaleY:1,duration:.45,stagger:.06,ease:"back.out(1.6)"},18.3);
+tl.fromTo("#dash .feed",{opacity:0,x:30},{opacity:1,x:0,duration:.3,stagger:.15,ease:"expo.out"},18.450000000000003);
+(function(){const o={v:0};tl.to(o,{v:7,duration:.9,ease:"power3.out",onUpdate:()=>{document.getElementById("k1").textContent=Math.round(o.v)}},18.150000000000002);})();
+(function(){const o={v:0};tl.to(o,{v:12,duration:.9,ease:"power3.out",onUpdate:()=>{document.getElementById("k2").textContent=Math.round(o.v)}},18.150000000000002);})();
+(function(){const o={v:0};tl.to(o,{v:34,duration:.9,ease:"power3.out",onUpdate:()=>{document.getElementById("k3").textContent=Math.round(o.v)}},18.150000000000002);})();
+tl.to("#dash",{opacity:0,scale:.9,y:-40,filter:"blur(8px)",duration:.3,ease:"power3.in"},20.259999999999998);
+tl.fromTo("#e1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:.25},20.58);
+tl.fromTo("#ev",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"expo.out"},20.68);
+tl.fromTo("#strike",{strokeDashoffset:1},{strokeDashoffset:0,duration:.3,ease:"power3.out"},21.94);
+tl.fromTo("#e2",{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:"expo.out"},22.040000000000003);
+tl.to("#se > *",{opacity:0,x:-60,duration:.28,ease:"power3.in"},22.8);
+tl.fromTo("#n1",{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"expo.out"},23.099999999999998);
+tl.fromTo("#ar1",{strokeDashoffset:1},{strokeDashoffset:0,duration:.3},23.869999999999997);
+tl.fromTo("#n2",{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"expo.out"},24.119999999999997);
+tl.fromTo("#n2",{x:0},{x:10,duration:.06,yoyo:true,repeat:5},24.52);
+tl.fromTo("#ar2",{strokeDashoffset:1},{strokeDashoffset:0,duration:.3},24.889999999999997);
+tl.fromTo("#n3",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.45,ease:"back.out(2)"},25.139999999999997);
+tl.to("#sf > *",{opacity:0,y:-50,duration:.28,stagger:.02,ease:"power3.in"},26.3);
+tl.fromTo("#gv",{opacity:0,y:200},{opacity:1,y:0,duration:.55,ease:"back.out(1.4)"},26.62);
+tl.fromTo("#board",{opacity:0,y:200},{opacity:1,y:0,duration:.55,ease:"back.out(1.4)"},26.62);
+tl.fromTo("#gl,#gt",{opacity:0,y:20},{opacity:1,y:0,duration:.4,stagger:.12,ease:"expo.out"},27.02);
+tl.fromTo("#cg0w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},0.1);
+tl.fromTo("#cg0w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},0.48);
+tl.fromTo("#cg0w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},0.87);
+tl.fromTo("#cg0 .capin",{opacity:1},{opacity:0,duration:.1},1.36);
+tl.fromTo("#cg1w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},1.46);
+tl.fromTo("#cg1w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},1.88);
+tl.fromTo("#cg1w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},2.22);
+tl.fromTo("#cg1 .capin",{opacity:1},{opacity:0,duration:.1},2.62);
+tl.fromTo("#cg2w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},2.72);
+tl.fromTo("#cg2w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},3.5);
+tl.fromTo("#cg2w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},3.68);
+tl.fromTo("#cg2 .capin",{opacity:1},{opacity:0,duration:.1},3.7);
+tl.fromTo("#cg3w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},3.8);
+tl.fromTo("#cg3w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},4.48);
+tl.fromTo("#cg3 .capin",{opacity:1},{opacity:0,duration:.1},5.6);
+tl.fromTo("#cg4w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},5.7);
+tl.fromTo("#cg4w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},6.02);
+tl.fromTo("#cg4w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},6.3);
+tl.fromTo("#cg4w3",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},6.42);
+tl.fromTo("#cg4 .capin",{opacity:1},{opacity:0,duration:.1},6.54);
+tl.fromTo("#cg5w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},6.64);
+tl.fromTo("#cg5w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},7.06);
+tl.fromTo("#cg5 .capin",{opacity:1},{opacity:0,duration:.1},7.92);
+tl.fromTo("#cg6w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},8.02);
+tl.fromTo("#cg6w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},8.4);
+tl.fromTo("#cg6w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},8.77);
+tl.fromTo("#cg6 .capin",{opacity:1},{opacity:0,duration:.1},8.93);
+tl.fromTo("#cg7w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},9.03);
+tl.fromTo("#cg7w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},9.41);
+tl.fromTo("#cg7w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},9.89);
+tl.fromTo("#cg7 .capin",{opacity:1},{opacity:0,duration:.1},10.62);
+tl.fromTo("#cg8w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},10.72);
+tl.fromTo("#cg8w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},11.15);
+tl.fromTo("#cg8w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},11.36);
+tl.fromTo("#cg8w3",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},11.76);
+tl.fromTo("#cg8 .capin",{opacity:1},{opacity:0,duration:.1},12.09);
+tl.fromTo("#cg9w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},12.19);
+tl.fromTo("#cg9w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},12.67);
+tl.fromTo("#cg9w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},13.33);
+tl.fromTo("#cg9 .capin",{opacity:1},{opacity:0,duration:.1},13.55);
+tl.fromTo("#cg10w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},13.65);
+tl.fromTo("#cg10 .capin",{opacity:1},{opacity:0,duration:.1},13.9);
+tl.fromTo("#cg11w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},14.0);
+tl.fromTo("#cg11w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},14.54);
+tl.fromTo("#cg11w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},14.94);
+tl.fromTo("#cg11w3",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},15.25);
+tl.fromTo("#cg11 .capin",{opacity:1},{opacity:0,duration:.1},15.48);
+tl.fromTo("#cg12w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},15.58);
+tl.fromTo("#cg12w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},15.96);
+tl.fromTo("#cg12w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},16.34);
+tl.fromTo("#cg12 .capin",{opacity:1},{opacity:0,duration:.1},16.56);
+tl.fromTo("#cg13w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},16.66);
+tl.fromTo("#cg13w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},17.14);
+tl.fromTo("#cg13 .capin",{opacity:1},{opacity:0,duration:.1},17.82);
+tl.fromTo("#cg14w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},17.92);
+tl.fromTo("#cg14w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},18.3);
+tl.fromTo("#cg14w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},18.48);
+tl.fromTo("#cg14w3",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},18.92);
+tl.fromTo("#cg14 .capin",{opacity:1},{opacity:0,duration:.1},19.14);
+tl.fromTo("#cg15w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},19.24);
+tl.fromTo("#cg15w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},19.66);
+tl.fromTo("#cg15 .capin",{opacity:1},{opacity:0,duration:.1},20.5);
+tl.fromTo("#cg16w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},20.6);
+tl.fromTo("#cg16w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},21.1);
+tl.fromTo("#cg16w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},21.5);
+tl.fromTo("#cg16 .capin",{opacity:1},{opacity:0,duration:.1},21.76);
+tl.fromTo("#cg17w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},21.86);
+tl.fromTo("#cg17w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},22.2);
+tl.fromTo("#cg17w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},22.52);
+tl.fromTo("#cg17 .capin",{opacity:1},{opacity:0,duration:.1},23.02);
+tl.fromTo("#cg18w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},23.12);
+tl.fromTo("#cg18w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},23.72);
+tl.fromTo("#cg18w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},24.06);
+tl.fromTo("#cg18w3",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},24.22);
+tl.fromTo("#cg18 .capin",{opacity:1},{opacity:0,duration:.1},24.44);
+tl.fromTo("#cg19w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},24.54);
+tl.fromTo("#cg19 .capin",{opacity:1},{opacity:0,duration:.1},25.06);
+tl.fromTo("#cg20w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},25.16);
+tl.fromTo("#cg20w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},25.7);
+tl.fromTo("#cg20w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},26.0);
+tl.fromTo("#cg20 .capin",{opacity:1},{opacity:0,duration:.1},26.08);
+tl.fromTo("#cg21w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},26.18);
+tl.fromTo("#cg21 .capin",{opacity:1},{opacity:0,duration:.1},26.47);
+tl.fromTo("#cg22w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},26.57);
+tl.fromTo("#cg22w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},27.03);
+tl.fromTo("#cg22w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},27.22);
+tl.fromTo("#cg22w3",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},27.65);
+tl.fromTo("#cg22 .capin",{opacity:1},{opacity:0,duration:.1},27.8);
+tl.fromTo("#cg23w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},27.9);
+tl.fromTo("#cg23 .capin",{opacity:1},{opacity:0,duration:.1},28.72);
+tl.fromTo("#cg24w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},28.82);
+tl.fromTo("#cg24w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},29.18);
+tl.fromTo("#cg24w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},29.42);
+tl.fromTo("#cg24 .capin",{opacity:1},{opacity:0,duration:.1},29.75);
+tl.fromTo("#cg25w0",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},29.85);
+tl.fromTo("#cg25w1",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},30.21);
+tl.fromTo("#cg25w2",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},30.35);
+tl.fromTo("#cg25w3",{opacity:0,x:-8},{opacity:1,x:0,duration:.1,ease:"power2.out"},30.66);
+tl.fromTo("#cg25 .capin",{opacity:1},{opacity:0,duration:.1},31.5);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
