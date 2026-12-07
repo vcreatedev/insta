@@ -2,6 +2,8 @@
 
 All reels are 1080×1920, 30 fps, H.264 + AAC, mixed to about −14 LUFS for Instagram.
 
+**Update (7 Dec):** reels 34, 21 and 00 were re-rendered in the VCreate dark theme (Deep Black `#111111`, Charcoal lines, Electric Blue accent; no white panels) and sped up 1.2× (voice via pitch-preserving `atempo`, all animation and captions retimed). Build with `REEL_SPEED=1.2 python3 r34.py` (and r21, r00). Reels 01 and 24 were already posted and are unchanged.
+
 | Audio file | Planner reel | Video | Look and story |
 |---|---|---|---|
 | 1.mp3 | 00 · Complete E-commerce ₹15,000 | `reel-00-ecommerce-15000.mp4` | Dark commercial with kinetic type. Templates get stamped and fall away, a custom store draws itself, the ₹15,000 price counts up, a CMS admin edits the live banner, feature tiles tick on each word, then a 10–15 day bar and "LIVE". |

@@ -159,7 +159,26 @@ def audio(rid, music_vol=0.13, sfx=()):
         out.append(f'<audio id="sfx{i}" class="clip" src="assets/sfx/{name}.mp3" data-start="{round(t,2)}" data-duration="{round(d,2)}" data-track-index="{22+lane}" data-volume="{vol}" data-fade-out="0.15"></audio>')
     return '\n'.join(out)
 
-def build(rid, title, bg, css, body, js, duration, sfx=(), music_vol=0.13, vfiles=()):
+SPEED = float(os.environ.get('REEL_SPEED', '1'))
+
+DARKMAP = {'#fafaf8':'#111111','#f3f4f6':'#1F1F1F','#ffffff':'#1A1A1A','#fff':'#1A1A1A','#111':'#FFFFFF','#111111':'#FFFFFF',
+ '#292929':'#E3E5E9','#62666d':'#A3A8B0','#e3e5e9':'#292929','#eef0f3':'#1F1F1F','#a3a8b0':'#A3A8B0','#7c828a':'#62666D',
+ '#dce4ff':'#1E2A5A','#c9d3f5':'#1B2550','#e8f0ff':'#1B2550'}
+def darkify(doc):
+    doc = doc.replace('background:#3867FF;color:#fff', 'background:#3867FF;color:#FFFFFE').replace('color:"#ffffff"', 'color:"#FFFFFE"')
+    doc = re.sub(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b', lambda m: DARKMAP.get(m.group(0).lower(), m.group(0)), doc)
+    doc = re.sub(r'rgba\(17,17,17,([.\d]+)\)', lambda m: f'rgba(0,0,0,{min(1,float(m.group(1))*3.5):.2f})', doc)
+    doc = re.sub(r'rgba\(41,41,41,([.\d]+)\)', r'rgba(255,255,255,\1)', doc)
+    return doc.replace('logo-black.png', 'logo-white.png')
+
+def speedify(doc, f):
+    sc = lambda m: f'{m.group(1)}="{round(float(m.group(2))/f, 3)}"'
+    doc = re.sub(r'(data-start|data-duration)="([\d.]+)"', sc, doc)
+    doc = doc.replace('const tl = gsap.timeline({ paused: true });', 'const tl = gsap.timeline();')
+    doc = doc.replace('window.__timelines["main"] = tl;', f'tl.timeScale({f}); const master = gsap.timeline({{ paused: true }}); master.add(tl, 0); window.__timelines["main"] = master;')
+    return doc
+
+def build(rid, title, bg, css, body, js, duration, sfx=(), music_vol=0.13, vfiles=(), dark_css=None):
     d = os.path.join(WORK, 'proj', rid)
     os.makedirs(os.path.join(d, 'assets', 'fonts'), exist_ok=True)
     os.makedirs(os.path.join(d, 'assets', 'sfx'), exist_ok=True)
@@ -183,6 +202,12 @@ window.__timelines["main"] = tl;
 </body>
 </html>
 """
+    if dark_css is not None:
+        doc = darkify(doc).replace('</style>', dark_css + '\n</style>', 1)
+    if SPEED != 1:
+        doc = speedify(doc, SPEED)
+        import subprocess
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',os.path.join(WORK,'..','tr',T[rid]['audio']),'-filter:a',f'atempo={SPEED}','-b:a','192k',os.path.join(d,'assets','vo.mp3')],check=True)
     open(os.path.join(d, 'index.html'), 'w').write(doc)
     if not os.path.exists(os.path.join(d, 'package.json')):
         shutil.copy(os.path.join(WORK, 'probe', 'hyperframes.json'), d)

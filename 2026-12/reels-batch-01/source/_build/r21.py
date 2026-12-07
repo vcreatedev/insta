@@ -21,10 +21,10 @@ body{background:#0C0D10}
 .q{position:absolute;left:90px;width:900px;padding:28px 34px;border-radius:24px;background:#15171B;border:2px solid #2A2D33;display:flex;gap:24px;align-items:center}
 .q .qt{font-family:'Space Grotesk';font-weight:600;font-size:50px;color:#fff;letter-spacing:-.02em}
 .qm{width:70px;height:70px;border-radius:50%;background:#2A2D33;display:flex;align-items:center;justify-content:center;font:800 44px Inter;color:#fff;flex:none}
-#dash{position:absolute;left:90px;top:330px;width:900px;height:720px;border-radius:30px;background:#F3F4F6;overflow:hidden;color:#111}
-.kpi{position:absolute;top:110px;width:262px;height:170px;border-radius:20px;background:#fff;padding:22px}
+#dash{position:absolute;left:90px;top:330px;width:900px;height:720px;border-radius:30px;background:#161616;border:2px solid #292929;overflow:hidden;color:#fff}
+.kpi{position:absolute;top:110px;width:262px;height:170px;border-radius:20px;background:#1F1F1F;border:1px solid #292929;padding:22px}
 .kpi .n{font-family:'Space Grotesk';font-weight:600;font-size:72px;line-height:1;margin-top:12px}
-.kpi .l{font:700 28px Inter;color:#62666D}
+.kpi .l{font:700 28px Inter;color:#A3A8B0}
 .node{position:absolute;left:190px;width:700px;height:150px;border-radius:28px;display:flex;align-items:center;gap:28px;padding:0 40px;font-family:'Space Grotesk';font-weight:600;font-size:56px}
 .portal{position:absolute;width:240px;height:240px;border-radius:50%;overflow:hidden;background:#1B1E23;border:6px solid #2A2D33}
 .portal img{position:absolute;left:-10px;top:10px;width:260px}
@@ -43,7 +43,7 @@ for i, d in enumerate(data):
 # ---------- A + B + C share the sheet: 0 - 17.85
 cE = 17.85
 avs = ''
-tones = ['#FFFFFF', '#C9D3F5', '#E3E5E9', '#A3A8B0', '#DCE4FF']
+tones = ['#8EA6FF', '#3867FF', '#A3A8B0', '#62666D', '#2B3A6E']
 for i, ch in enumerate('RSKAP'):
     avs += f'<div class="av" id="av{i}" style="left:{110+i*120}px;top:330px;background:{tones[i]};opacity:0">{ch}</div>'
 curs = ''
@@ -108,16 +108,16 @@ js += [
 
 # ---------- D: central dashboard 17.85 - 20.6
 dS, dE = cE, 20.58
-bars = ''.join(f'<div class="bar" style="width:46px;height:{h}px;border-radius:8px 8px 0 0;background:{"#3867FF" if k==6 else "#C9D3F5"};transform-origin:50% 100%"></div>' for k, h in enumerate([90, 130, 110, 160, 140, 190, 230]))
+bars = ''.join(f'<div class="bar" style="width:46px;height:{h}px;border-radius:8px 8px 0 0;background:{"#3867FF" if k==6 else "#2B3A6E"};transform-origin:50% 100%"></div>' for k, h in enumerate([90, 130, 110, 160, 140, 190, 230]))
 S('sd', dS, dE, f"""
 <div id="dash">
   <div class="abs" style="left:0;top:0;width:900px;height:84px;background:#111;display:flex;align-items:center;gap:16px;padding:0 30px;color:#fff;font:700 30px Inter">{icon('chart',34,'#fff',2)}Business dashboard<span style="margin-left:auto;font:600 26px Inter;color:#A3A8B0" data-layout-ignore>sample</span></div>
   <div class="kpi" style="left:30px"><div class="l">Payments pending</div><div class="n" id="k1">0</div></div>
   <div class="kpi" style="left:318px"><div class="l">Work in progress</div><div class="n" id="k2">0</div></div>
   <div class="kpi" style="left:606px"><div class="l">Completed</div><div class="n" id="k3" style="color:#3867FF">0</div></div>
-  <div class="abs" style="left:30px;top:310px;width:430px;height:380px;border-radius:20px;background:#fff;padding:22px"><div class="l" style="font:700 26px Inter;color:#62666D">Orders this week</div><div style="display:flex;align-items:flex-end;gap:12px;height:260px;margin-top:40px">{bars}</div></div>
-  <div class="abs" style="left:480px;top:310px;width:390px;height:380px;border-radius:20px;background:#fff;padding:22px;display:flex;flex-direction:column;gap:18px">
-    <div style="font:700 26px Inter;color:#62666D">Latest updates</div>
+  <div class="abs" style="left:30px;top:310px;width:430px;height:380px;border-radius:20px;background:#1F1F1F;border:1px solid #292929;padding:22px"><div class="l" style="font:700 26px Inter;color:#A3A8B0">Orders this week</div><div style="display:flex;align-items:flex-end;gap:12px;height:260px;margin-top:40px">{bars}</div></div>
+  <div class="abs" style="left:480px;top:310px;width:390px;height:380px;border-radius:20px;background:#1F1F1F;border:1px solid #292929;padding:22px;display:flex;flex-direction:column;gap:18px">
+    <div style="font:700 26px Inter;color:#A3A8B0">Latest updates</div>
     <div class="feed" style="font:600 28px Inter"><b>Ravi</b> · payment received</div>
     <div class="feed" style="font:600 28px Inter"><b>Sita</b> · website started</div>
     <div class="feed" style="font:600 28px Inter"><b>Kiran</b> · store delivered</div>
@@ -176,9 +176,9 @@ js += [
 gS = fE
 S('sg', gS, DUR, f"""
 <img id="gv" class="v" src="assets/v-pose-sign.png" style="left:273px;top:300px;height:800px;opacity:0" alt="V">
-<div class="abs" id="board" style="left:393px;top:571px;width:292px;height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
-  <div style="font:800 28px Inter;color:#62666D;letter-spacing:.04em">CALL US</div>
-  <div class="disp" style="font-size:32px;color:#111;margin-top:6px;white-space:nowrap">{PHONE}</div>
+<div class="abs" id="board" style="left:393px;top:571px;width:292px;height:148px;background:#161616;border:2px solid #292929;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
+  <div style="font:800 28px Inter;color:#A3A8B0;letter-spacing:.04em">CALL US</div>
+  <div class="disp" style="font-size:32px;color:#fff;margin-top:6px;white-space:nowrap">{PHONE}</div>
 </div>
 <img id="gl" src="assets/logo-white.png" class="abs" style="left:70px;top:330px;width:220px;opacity:0" alt="vcreate">
 <div class="h disp mute" id="gt" style="left:70px;top:392px;font-size:28px;opacity:0">We Build. You Grow.</div>

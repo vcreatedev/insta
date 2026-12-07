@@ -13,8 +13,8 @@ body{background:#0B0B0D}
 .tcard{position:absolute;width:240px;height:330px;border-radius:22px;background:#1A1B1F;border:2px solid #2A2C31;padding:22px;overflow:hidden}
 .tcard i{display:block;background:#2A2C31;border-radius:8px;margin-bottom:14px}
 .stamp{position:absolute;left:14px;top:130px;transform:rotate(-14deg);border:4px solid #A3A8B0;color:#A3A8B0;font:700 28px Inter;padding:6px 14px;border-radius:10px;letter-spacing:.08em}
-#custom{position:absolute;left:150px;top:330px;width:780px;height:640px;border-radius:30px;background:#F3F4F6;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.pcard{position:absolute;left:420px;top:330px;width:590px;height:700px;border-radius:36px;background:#F3F4F6;color:#111;padding:48px 44px;box-shadow:0 30px 90px rgba(56,103,255,.25)}
+#custom{position:absolute;left:150px;top:330px;width:780px;height:640px;border-radius:30px;background:#161616;border:2px solid #292929;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pcard{position:absolute;left:420px;top:330px;width:590px;height:700px;border-radius:36px;background:#161616;border:2px solid #292929;color:#fff;padding:48px 44px;box-shadow:0 30px 90px rgba(56,103,255,.25)}
 .panel{position:absolute;border-radius:28px;overflow:hidden}
 .tile{position:absolute;width:420px;height:200px;border-radius:28px;background:#18191D;border:2px solid #2A2C31;padding:30px 30px;color:#fff}
 .tile .lab{font:700 38px Inter;line-height:1.12;margin-top:18px}
@@ -40,7 +40,7 @@ S('s1', 0, t1e, f"""
 <div class="h disp" id="s1c" style="left:80px;top:515px;font-size:92px;line-height:1">website</div>
 <div class="h disp blue" id="s1d" style="left:80px;top:620px;font-size:92px;line-height:1">kavala?</div>
 <div class="abs" id="s1cart" style="left:84px;top:800px;width:120px;height:120px;border-radius:30px;background:#18191D;border:2px solid #2A2C31;display:flex;align-items:center;justify-content:center">{icon('cart',64,'#fff',1.8)}</div>
-<div class="abs" id="s1tag" style="left:226px;top:822px;padding:18px 28px;border-radius:20px;background:#fff;color:#111;font:700 44px Inter">₹ ???</div>
+<div class="abs" id="s1tag" style="left:226px;top:822px;padding:18px 28px;border-radius:20px;background:#1F1F1F;border:2px solid #292929;color:#fff;font:700 44px Inter">₹ ???</div>
 {vimg('s1v','v-pose-waving.png',640,340,730,1)}
 """)
 js += [
@@ -68,9 +68,9 @@ S('s2', t2s, t2e, ''.join(cards) + f"""
   <div id="cu-hero" class="abs" style="left:34px;top:116px;width:712px;height:270px;border-radius:22px;background:linear-gradient(120deg,#111 0%,#2b2f3a 100%)"></div>
   <div id="cu-title" class="abs disp" style="left:70px;top:160px;color:#fff;font-size:62px;line-height:1">Your brand.<br>Your design.</div>
   <div id="cu-btn" class="abs" style="left:70px;top:316px;padding:10px 26px;border-radius:999px;background:#3867FF;color:#fff;font:700 28px Inter">Shop now</div>
-  <div id="cu-p1" class="abs" style="left:34px;top:410px;width:220px;height:200px;border-radius:18px;background:#E3E5E9"></div>
-  <div id="cu-p2" class="abs" style="left:280px;top:410px;width:220px;height:200px;border-radius:18px;background:#E3E5E9"></div>
-  <div id="cu-p3" class="abs" style="left:526px;top:410px;width:220px;height:200px;border-radius:18px;background:#E3E5E9"></div>
+  <div id="cu-p1" class="abs" style="left:34px;top:410px;width:220px;height:200px;border-radius:18px;background:#262626"></div>
+  <div id="cu-p2" class="abs" style="left:280px;top:410px;width:220px;height:200px;border-radius:18px;background:#262626"></div>
+  <div id="cu-p3" class="abs" style="left:526px;top:410px;width:220px;height:200px;border-radius:18px;background:#262626"></div>
   <svg id="cu-pen" class="abs" style="left:600px;top:250px" width="80" height="80" viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1.2"><path d="M4 2l14 9-6 1.5L9 19z"/></svg>
 </div>
 <div class="h disp" id="s2lab" style="left:0;width:1080px;text-align:center;top:1010px;font-size:58px;opacity:0">100% <span class="blue">custom design</span></div>
@@ -101,14 +101,14 @@ S('s3', t3s, t3e, f"""
 <img id="s3logo" src="assets/logo-white.png" class="abs" style="left:300px;top:310px;width:480px;opacity:0" alt="vcreate">
 {vimg('s3v','v-pose-presenting.png',-40,420,700)}
 <div class="pcard" id="s3card" style="opacity:0">
-  <div style="font:700 26px Inter;letter-spacing:.14em;color:#62666D">PACKAGE</div>
+  <div style="font:700 26px Inter;letter-spacing:.14em;color:#A3A8B0">PACKAGE</div>
   <div class="disp" style="font-size:64px;line-height:1.02;margin-top:14px">Complete<br>E-commerce</div>
-  <div style="height:2px;background:#E3E5E9;margin:34px 0"></div>
+  <div style="height:2px;background:#292929;margin:34px 0"></div>
   <div class="disp" id="s3price" style="font-size:132px;line-height:1;color:#3867FF">₹0</div>
-  <div style="font:600 28px Inter;color:#62666D;margin-top:14px">fixed price · one time</div>
+  <div style="font:600 28px Inter;color:#A3A8B0;margin-top:14px">fixed price · one time</div>
   <div style="margin-top:38px;display:flex;flex-direction:column;gap:18px;font:600 30px Inter">
-    <div id="s3f1" style="display:flex;gap:14px;align-items:center">{icon('cart',36,'#111')}Full online store</div>
-    <div id="s3f2" style="display:flex;gap:14px;align-items:center">{icon('layout',36,'#111')}Custom design</div>
+    <div id="s3f1" style="display:flex;gap:14px;align-items:center">{icon('cart',36,'#fff')}Full online store</div>
+    <div id="s3f2" style="display:flex;gap:14px;align-items:center">{icon('layout',36,'#fff')}Custom design</div>
   </div>
 </div>
 """)
@@ -137,11 +137,11 @@ S('s4', t4s, t4e, f"""
   <div class="abs" id="sw1" style="left:280px;top:212px;width:64px;height:64px;border-radius:16px;background:#111;border:3px solid #fff"></div>
   <div class="abs" id="sw2" style="left:364px;top:212px;width:64px;height:64px;border-radius:16px;background:#3867FF;border:3px solid transparent"></div>
   <div class="abs" id="sw3" style="left:448px;top:212px;width:64px;height:64px;border-radius:16px;background:#E3E5E9;border:3px solid transparent"></div>
-  <div class="abs" id="save" style="left:720px;top:218px;padding:14px 30px;border-radius:999px;background:#fff;color:#111;font:700 28px Inter">Publish</div>
+  <div class="abs" id="save" style="left:720px;top:218px;padding:14px 30px;border-radius:999px;background:#3867FF;color:#fff;font:700 28px Inter">Publish</div>
   <svg id="cur" class="abs" style="left:560px;top:280px" width="54" height="54" viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1.2"><path d="M4 2l14 9-6 1.5L9 19z"/></svg>
 </div>
 <svg class="abs" style="left:520px;top:732px" width="40" height="60"><path id="flow" d="M20 0V60" stroke="#3867FF" stroke-width="4" stroke-dasharray="8 8"/></svg>
-<div class="panel" id="site" style="left:80px;top:794px;width:920px;height:250px;background:#F3F4F6">
+<div class="panel" id="site" style="left:80px;top:794px;width:920px;height:250px;background:#292929">
   <div id="sban" class="abs" style="left:20px;top:20px;width:880px;height:210px;border-radius:20px;background:#111;display:flex;align-items:center;padding:0 40px">
     <div><div class="disp" id="stext" style="color:#fff;font-size:64px;line-height:1">Festive Sale</div><div style="margin-top:14px;font:600 28px Inter;color:#fff;opacity:.7">yourstore.com</div></div>
   </div>
@@ -206,7 +206,7 @@ S('s6', t6s, t6e, f"""
 <div class="h disp" id="s6n" style="left:84px;top:400px;font-size:190px;line-height:1">10–15</div>
 <div class="h disp" style="left:90px;top:640px;font-size:80px" id="s6b">days</div>
 <div class="abs" style="left:90px;top:790px;width:540px;height:22px;border-radius:11px;background:#2A2C31"><div id="s6bar" style="width:540px;height:22px;border-radius:11px;background:#3867FF;transform-origin:0 50%"></div></div>
-<div class="pill" id="s6live" style="left:90px;top:860px;width:300px;height:110px;background:#fff;color:#111;font-size:60px"><span style="width:22px;height:22px;border-radius:50%;background:#3867FF;display:inline-block"></span>LIVE</div>
+<div class="pill" id="s6live" style="left:90px;top:860px;width:300px;height:110px;background:#1F1F1F;border:2px solid #292929;color:#fff;font-size:60px"><span style="width:22px;height:22px;border-radius:50%;background:#3867FF;display:inline-block"></span>LIVE</div>
 {vimg('s6v','v-pose-celebrating.png',650,320,720)}
 """)
 tlive = wt(R, 'live')

@@ -217,4 +217,14 @@ sfx += [('click-soft', wt(R, k), 0.5) for _, _, k in items]
 sfx += [('pop', cS + 0.05 + i * 0.4, 0.2) for i in range(4)]
 sfx += [('whoosh', cE - 0.42, 0.35), ('sparkle', dS + 0.3, 0.25), ('whoosh-short', eS, 0.2), ('click', tsv, 0.45),
         ('chime', tct + 0.2, 0.3), ('whoosh-short', gS, 0.3), ('whoosh-short', hS, 0.3), ('ping', wt(R, 'screen') - 0.3, 0.3)]
-build(R, 'VCreate · Real estate website', '#FAFAF8', css, '\n'.join(body), '\n'.join(js), DUR, sfx=sfx, music_vol=0.12)
+DARK_CSS = '''
+.lscr{background:#292929 !important}
+#gl{background:#292929 !important}
+.page>div:first-child{background:#292929 !important}
+.blue{color:#8EA6FF}
+#lap>div:last-child{background:#333333 !important}
+#hc{background:#1A1A1A !important;color:#FFFFFF !important;border:2px solid #292929}
+#bk{background:#292929 !important;color:#FFFFFF !important}
+.ibox,.chip,.cal{border-color:#292929}
+'''
+build(R, 'VCreate · Real estate website', '#FAFAF8', css, '\n'.join(body), '\n'.join(js), DUR, sfx=sfx, music_vol=0.12, dark_css=DARK_CSS)
