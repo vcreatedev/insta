@@ -68,6 +68,16 @@ ova=np.array(ov).astype(np.float32)/255; ovc=ova[...,2::-1]*255; ova_a=ova[...,3
 files=sorted(glob.glob(sited+'/*.jpg')); col=None
 import os; os.makedirs(out,exist_ok=True)
 N=len(files); FPS=30
+import os as _os, json as _json
+BEATS=[]  # (time_in_video, is_downbeat)
+if _os.environ.get('BEATS'):
+    BEATS=[(float(a),int(b)) for a,b in (l.split() for l in open(_os.environ['BEATS']) if l.strip())]
+bt=np.array([b[0] for b in BEATS]) if BEATS else np.zeros(0); bd=np.array([b[1] for b in BEATS]) if BEATS else np.zeros(0)
+def beat_env(t,tau):
+    if not len(bt): return 0.0,0.0
+    dt=t-bt; m=dt>=0
+    if not m.any(): return 0.0,0.0
+    k=np.exp(-dt[m]/tau); return float((k*(bd[m]==0)).max(initial=0)), float((k*(bd[m]==1)).max(initial=0))
 def zoom_at(i):  # camera: pull-out reveal, slow push in, ease out, push in, settle
     t=i/FPS; T_=N/FPS
     keys=[(0,1.16),(2.5,1.0),(T_*0.45,1.09),(T_*0.7,1.01),(max(T_-2.0,T_*0.75),1.06),(T_,1.0)]
@@ -88,6 +98,8 @@ for i,f in enumerate(files):
     dchg=0 if mprev is None else float(np.abs(m-mprev).mean()); mprev=m
     flash=max(flash*0.9, float(np.clip((dchg-5)/35,0,1)))
     breathe=1+0.18*np.sin(2*np.pi*t/4.0)
+    eb,ed=beat_env(t,0.16)
+    if len(bt): breathe=1+0.06*np.sin(2*np.pi*t/4.0)+0.25*eb+0.55*ed
     k=0.5*breathe*(1+0.9*flash)
     lit=scr*smask[...,None]
     fr=canvas*(0.92+0.08*breathe)+lit
@@ -105,6 +117,7 @@ for i,f in enumerate(files):
     fr=fr*(1-vlayer[...,3:4])+vin*vlayer[...,3:4]
     # camera zoom about the screen centre (text stays fixed)
     z=zoom_at(i) if N>3 else 1.0
+    if len(bt): zb,zd=beat_env(t,0.14); z=z*(1+0.010*zb+0.028*zd)
     if abs(z-1)>1e-3:
         cxz=scx+6*np.sin(2*np.pi*t/9); cyz=scy
         M=np.float32([[z,0,(1-z)*cxz],[0,z,(1-z)*cyz]])

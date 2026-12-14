@@ -16,6 +16,19 @@ const { chromium } = require('playwright'); const fs = require('fs');
   await p.waitForTimeout(+holdTop * 1000);          // preloader + hero intro animation
   const H = await p.evaluate(() => document.documentElement.scrollHeight);
   const maxY = Math.min(H - vh, 7000);
+  const BAR = +(process.env.BAR || 0), SEGS = +(process.env.SEGS || 0);
+  const tS = Date.now() / 1000;
+  if (BAR && SEGS) {
+    // beat-synced: each bar starts a punchy move (ease-out), then rests until the next bar
+    await p.evaluate(({ maxY, bar, segs }) => new Promise(res => {
+      const st = performance.now(); const eo = t => 1 - Math.pow(1 - t, 3);
+      (function tick(now) {
+        const e = (now - st) / 1000, i = Math.min(segs - 1, Math.floor(e / bar)), f = Math.min(1, (e - i * bar) / (bar * 0.55));
+        window.scrollTo(0, ((i + eo(f)) / segs) * maxY);
+        e < bar * segs ? requestAnimationFrame(tick) : res();
+      })(st);
+    }), { maxY, bar: BAR, segs: SEGS });
+  } else
   // smooth scroll with gentle pauses (eased), runs in page at display rate
   await p.evaluate(({ maxY, ms }) => new Promise(res => {
     const st = performance.now(); const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
@@ -36,5 +49,6 @@ const { chromium } = require('playwright'); const fs = require('fs');
     while (j + 1 < fr.length && fr[j + 1].t <= t) j++;
     fs.writeFileSync(`${out}/s${String(n++).padStart(4, '0')}.jpg`, Buffer.from(fr[j].d, 'base64'));
   }
-  console.log('captured', fr.length, 'frames ->', n, 'at 30fps,', (end - t0).toFixed(1), 's; page height', H);
+  fs.writeFileSync(out + '/../meta.json', JSON.stringify({ scrollStart: tS - t0, bar: BAR, segs: SEGS, duration: end - t0 }));
+  console.log('scrollStart', (tS - t0).toFixed(2), 'captured', fr.length, 'frames ->', n, 'at 30fps,', (end - t0).toFixed(1), 's; page height', H);
 })();
