@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/gmpetrov/agent-screenplay/main/schema/scenario.schema.json",
+  "url": "https://jacobtrends.com/",
+  "style": {
+    "background": "#111111",
+    "padding": 64,
+    "radius": 14,
+    "frame": "browser",
+    "accent": "#3867FF",
+    "captions": true,
+    "maxZoom": 1.6
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "steps": [
+    {
+      "wait": 3,
+      "say": "JacobTrends: iPhone cases, built to sell online.",
+      "hold": 1.5
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6,
+      "say": "Every collection, one tap away."
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6,
+      "say": "Clean product cards with live prices."
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 2,
+      "say": "Scroll animations that show off the product."
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6,
+      "say": "Instagram reviews, right on the site."
+    },
+    {
+      "scroll": "down",
+      "zoom": false,
+      "hold": 1.6
+    },
+    {
+      "scroll": "bottom",
+      "zoom": false,
+      "hold": 2.5,
+      "say": "Website by vcreate. DM us \"WEBSITE\"."
+    }
+  ]
+}
