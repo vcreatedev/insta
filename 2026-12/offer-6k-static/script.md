@@ -14,7 +14,7 @@ Template kaadu, mee business ki suit ayye laaga kotha design.
 Five nunchi eight pages, phone lo kuda neat ga open avthundi.
 First year hosting, maintenance, rendu free.
 SEO, SSL security... avanni memey chusukuntam.
-Five to seven days lo website live.
+One week lone website live.
 Extra ga domain ki maathrame, yearki sumaaru six hundred.
 Kaani ten slots ayipothe, ee offer malli undadhu.
 So, budget lo website kosam chusthunte, screen paina kanipisthunna number ki oka call cheyyandi.
@@ -31,7 +31,7 @@ Template kaadu, custom design.
 5 to 8 pages, mobile friendly.
 1 year free hosting + 1 year free maintenance.
 Google SEO + SSL security, anni memey setup chesthamu.
-5 to 7 days lo website live.
+1 week lone website live.
 Extra domain matrame, ~₹600/year.
 10 slots fill ayyaka, offer undadhu.
 Budget lo website kosam chusthunte, screen paina number ki contact avvandi.
@@ -56,7 +56,7 @@ Vee Create lo mee business ki custom static website:
 ✅ 1 year free maintenance (issues 48 hours lo fix)
 ✅ Google SEO + Search Console
 ✅ SSL security
-⏱️ 5 to 7 days lo live
+⏱️ 1 week lone live
 
 Extra domain matrame, sumaaru ₹600/year. Setup memey chesthamu.
 10 slots fill ayyaka ee offer undadhu. ⏳
