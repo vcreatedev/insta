@@ -14,8 +14,7 @@ Five to eight pages, mobile lo perfect ga untundi.
 One year hosting free, one year maintenance free.
 Google SEO, SSL security, anni memey chusukuntam.
 One week lone mee website live.
-Extra ga domain ki maathrame, yearki six hundred rupees.
-Ten slots ayipothe, offer close.
+Premium and unique designs, only for you.
 Budget lo website kosam chusthunte, screen paina kanipisthunna number ki ippude call cheyyandi.
 ```
 
@@ -31,8 +30,7 @@ Custom design, template kaadu.
 1 year hosting FREE + 1 year maintenance FREE.
 Google SEO + SSL security, anni memey chusukuntam.
 1 week lone website live.
-Extra domain matrame, ₹600/year.
-10 slots ayipothe, offer close.
+Premium & unique designs, only for you ✨
 Ippude call cheyyandi 📞 +91 63636 04062
 ```
 
@@ -40,7 +38,7 @@ Ippude call cheyyandi 📞 +91 63636 04062
 Vee Create = VCreate · memey = "maymay" (we ourselves) · sumaaru = "approximately"
 
 ## [DELIVERY]
-Voice: same V voice as the last reels · pace: energetic, ~2.4 words/sec · model: Eleven v3 or Multilingual v2 · length: about 35 s (about 29 s after the 1.2× speed-up). Tone: simple and straight, like a real Telugu speaker mixing English naturally; confident, friendly, no ad-reader voice. ElevenLabs: stability a little below middle, style low.
+Voice: same V voice as the last reels · pace: energetic, ~2.4 words/sec · model: Eleven v3 or Multilingual v2 · length: about 32 s (about 27 s after the 1.2× speed-up). Tone: simple and straight, like a real Telugu speaker mixing English naturally; confident, friendly, no ad-reader voice. ElevenLabs: stability a little below middle, style low.
 
 ## Instagram caption
 
