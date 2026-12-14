@@ -67,18 +67,49 @@ d_.text((W-60-d_.textlength(t,font=f3),H-230) if vp!='none' else ((W-d_.textleng
 ova=np.array(ov).astype(np.float32)/255; ovc=ova[...,2::-1]*255; ova_a=ova[...,3:4]
 files=sorted(glob.glob(sited+'/*.jpg')); col=None
 import os; os.makedirs(out,exist_ok=True)
+N=len(files); FPS=30
+def zoom_at(i):  # camera: pull-out reveal, slow push in, ease out, push in, settle
+    t=i/FPS; T_=N/FPS
+    keys=[(0,1.16),(2.5,1.0),(T_*0.45,1.09),(T_*0.7,1.01),(max(T_-2.0,T_*0.75),1.06),(T_,1.0)]
+    for (t0,z0),(t1,z1) in zip(keys,keys[1:]):
+        if t<=t1:
+            u=0 if t1==t0 else (t-t0)/(t1-t0); u=0.5-0.5*np.cos(np.pi*min(max(u,0),1)); return z0+(z1-z0)*u
+    return keys[-1][1]
+sweep_x=np.linspace(-1,1,W)[None,:].astype(np.float32); sweep_y=np.linspace(0,1,H)[:,None].astype(np.float32)
+flash=0.0; mprev=None
 for i,f in enumerate(files):
+    t=i/FPS
     s=cv2.imread(f).astype(np.float32)
     scr=cv2.remap(s,mapx,mapy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*shade[...,None]*1.05
-    m=cv2.resize(s,(8,4),interpolation=cv2.INTER_AREA).astype(np.float32)
-    c=m.mean((0,1)); c=c/ (c.max()+1e-3)*min(255,c.max()*1.3)  # saturate-ish
+    m=cv2.resize(s,(16,8),interpolation=cv2.INTER_AREA).astype(np.float32)
+    c=m.mean((0,1)); c=c/ (c.max()+1e-3)*min(255,c.max()*1.3)
     col=c if col is None else col*0.85+c*0.15
-    fr=canvas+scr*smask[...,None]
-    fr=fr+glow[...,None]*col*0.5
+    # light: breathing + flash when the screen content changes
+    dchg=0 if mprev is None else float(np.abs(m-mprev).mean()); mprev=m
+    flash=max(flash*0.9, float(np.clip((dchg-5)/35,0,1)))
+    breathe=1+0.18*np.sin(2*np.pi*t/4.0)
+    k=0.5*breathe*(1+0.9*flash)
+    lit=scr*smask[...,None]
+    fr=canvas*(0.92+0.08*breathe)+lit
+    fr=fr+glow[...,None]*col*k
+    # bloom around the screen
+    small=cv2.resize(lit,(W//4,H//4),interpolation=cv2.INTER_AREA); small=cv2.GaussianBlur(small,(0,0),9)
+    bloom=cv2.resize(small,(W,H),interpolation=cv2.INTER_LINEAR)
+    fr=fr+bloom*(0.35+0.45*flash)*(1-smask[...,None])
+    # soft light sweep across the room every 7s
+    ph=((t%7.0)/7.0)*3-1.5
+    beam=np.exp(-((sweep_x-ph+sweep_y*0.6)**2)/0.02)*0.06
+    fr=fr*(1+beam[...,None])
     vin=vlayer[...,:3][...,::-1]*255*(0.9)+col*0.06
     vin=vin+vrim[...,None]*col*0.3
     fr=fr*(1-vlayer[...,3:4])+vin*vlayer[...,3:4]
-    fa=min(1,i/15) if len(files)>3 else 1
+    # camera zoom about the screen centre (text stays fixed)
+    z=zoom_at(i) if N>3 else 1.0
+    if abs(z-1)>1e-3:
+        cxz=scx+6*np.sin(2*np.pi*t/9); cyz=scy
+        M=np.float32([[z,0,(1-z)*cxz],[0,z,(1-z)*cyz]])
+        fr=cv2.warpAffine(fr,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    fa=min(1,i/15) if N>3 else 1
     fr=fr*(1-ova_a*fa)+ovc*ova_a*fa
     cv2.imwrite(f'{out}/c{i:04d}.jpg',np.clip(fr,0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,93])
 print('done',len(files))
