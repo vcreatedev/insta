@@ -1,4 +1,4 @@
-# usage: python3 composite.py BG_GREEN SITE_DIR V_PNG|none LOGO FONT OUT_DIR "line1" "line2"
+# usage: python3 composite.py BG_GREEN SITE_DIR V_PNG|none LOGO FONT OUT_DIR "Client name" "client-url.com"  (env TAGLINE, BEATS)
 import sys,glob,cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 bgp,sited,vp,logop,fontp,out,l1,l2=sys.argv[1:9]
@@ -53,21 +53,13 @@ vlayer[vy:vy+hh,max(vx,0):vx+ww]=va[:hh,-vx if vx<0 else 0:ww]
 vrim=np.zeros((H,W),np.float32)
 a=vlayer[...,3]; ain=cv2.erode(a,np.ones((5,5)))
 vrim=np.clip(a-ain,0,1)*np.clip((1-(yy-vy)/vh)*1.4,0,1)  # rim on upper body edges
-# text overlay (PIL, RGBA)
-ov=Image.new('RGBA',(W,H),(0,0,0,0)); d_=ImageDraw.Draw(ov)
-f1=ImageFont.truetype(fontp,56); f1.set_variation_by_axes([600]); f2=ImageFont.truetype(fontp,44); f2.set_variation_by_axes([600])
-def ctext(y,t,f,fill):
-    w=d_.textlength(t,font=f); d_.text(((W-w)/2,y),t,font=f,fill=fill)
-ctext(200,l1,f1,(255,255,255,255)); ctext(290,l2,f2,(56,103,255,255))
-logo=Image.open(logop).convert('RGBA'); lw=230; logo=logo.resize((lw,int(logo.height*lw/logo.width)),Image.LANCZOS)
-ov.alpha_composite(logo,(W-lw-60,H-150) if vp!='none' else ((W-lw)//2,H-220))
-f3=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-SemiBold.otf',34)
-t='DM us "WEBSITE"'
-d_.text((W-60-d_.textlength(t,font=f3),H-230) if vp!='none' else ((W-d_.textlength(t,font=f3))/2,H-300),t,font=f3,fill=(255,255,255,235))
-ova=np.array(ov).astype(np.float32)/255; ovc=ova[...,2::-1]*255; ova_a=ova[...,3:4]
 files=sorted(glob.glob(sited+'/*.jpg')); col=None
 import os; os.makedirs(out,exist_ok=True)
 N=len(files); FPS=30
+from titles import Titles
+import os as _o2
+sb=float(np.nonzero(smask.max(1)>0.5)[0].max())
+TT=Titles(W,H,l1,l2,_o2.environ.get('TAGLINE','Your business deserves a website like this.'),fontp,logop,sb,N/FPS)
 import os as _os, json as _json
 BEATS=[]  # (time_in_video, is_downbeat)
 if _os.environ.get('BEATS'):
@@ -87,6 +79,7 @@ def zoom_at(i):  # camera: pull-out reveal, slow push in, ease out, push in, set
     return keys[-1][1]
 sweep_x=np.linspace(-1,1,W)[None,:].astype(np.float32); sweep_y=np.linspace(0,1,H)[:,None].astype(np.float32)
 flash=0.0; mprev=None
+_ONLY=set(int(x) for x in _os.environ.get('ONLY','').split(',') if x)
 for i,f in enumerate(files):
     t=i/FPS
     s=cv2.imread(f).astype(np.float32)
@@ -97,6 +90,7 @@ for i,f in enumerate(files):
     # light: breathing + flash when the screen content changes
     dchg=0 if mprev is None else float(np.abs(m-mprev).mean()); mprev=m
     flash=max(flash*0.9, float(np.clip((dchg-5)/35,0,1)))
+    if _ONLY and i not in _ONLY: continue
     breathe=1+0.18*np.sin(2*np.pi*t/4.0)
     eb,ed=beat_env(t,0.16)
     if len(bt): breathe=1+0.06*np.sin(2*np.pi*t/4.0)+0.25*eb+0.55*ed
@@ -122,7 +116,7 @@ for i,f in enumerate(files):
         cxz=scx+6*np.sin(2*np.pi*t/9); cyz=scy
         M=np.float32([[z,0,(1-z)*cxz],[0,z,(1-z)*cyz]])
         fr=cv2.warpAffine(fr,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
-    fa=min(1,i/15) if N>3 else 1
-    fr=fr*(1-ova_a*fa)+ovc*ova_a*fa
+    fd=float(bt[bd==1][0]) if len(bt) and (bd==1).any() else None
+    fr=TT.draw(fr,t if N>3 else 6.0,beat_env,fd)
     cv2.imwrite(f'{out}/c{i:04d}.jpg',np.clip(fr,0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,93])
 print('done',len(files))
