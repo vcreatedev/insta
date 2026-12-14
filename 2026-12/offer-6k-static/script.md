@@ -5,42 +5,40 @@ Normal Business Website price in the brand book: ₹7,000. This offer: ₹6,000,
 ## [VOICE_SCRIPT] (paste into ElevenLabs as it is)
 
 ```
-Mee business ki website kavala?
-Just six thousand rupees ki.
-Kaani, next ten clients ki maathrame.
-Ee six thousand lo em vasthundi?
-Premium and unique design, template kaadu.
-Five to eight pages, mobile lo perfect ga untundi.
-WhatsApp integration, leads and enquiries direct ga mee WhatsApp ki.
-Mail integration, prathi enquiry mee inbox ki.
-Instagram lanti social media, mee website tho connect.
-YouTube videos, direct ga website lo play avthayi.
-Mee brand ki suit ayye stylish preloader.
-Mottham website, leads and business kosame design chestham.
-One year hosting free, one year maintenance free.
-Google SEO, SSL security, anni memey chusukuntam.
-One week lone mee website live.
-Budget lo website kosam chusthunte, screen paina kanipisthunna number ki ippude call cheyyandi.
+Six thousand rupees ki, complete business website!
+Next ten clients ki maathrame.
+Premium, unique design.
+Five to eight pages.
+WhatsApp leads integration.
+Mail integration.
+Instagram, social media integration.
+YouTube videos integration.
+Stylish preloader.
+Google SEO, SSL security.
+One year hosting, one year maintenance, free.
+One week lo live.
+Leads ichhe website, business penche website.
+Ee offer malli raadu.
+Screen paina number ki, ippude call cheyyandi!
 ```
 
 ## [CAPTIONS] (on-screen)
 
 ```
-Mee business ki website kavala?
-Just ₹6,000 ki.
+₹6,000 ki complete business website!
 Next 10 clients ki maathrame.
-Ee ₹6,000 lo em vasthundi?
-Premium & unique design, template kaadu.
-5 to 8 pages, mobile lo perfect.
-WhatsApp integration: leads & enquiries direct ga mee WhatsApp ki.
-Mail integration: prathi enquiry mee inbox ki.
-Instagram & social media connect.
-YouTube videos direct ga website lo.
-Mee brand ki stylish preloader.
-Leads & business focused website.
-1 year hosting FREE + 1 year maintenance FREE.
-Google SEO + SSL security.
-1 week lone website live.
+Premium, unique design
+5 to 8 pages
+WhatsApp leads integration
+Mail integration
+Instagram & social media integration
+YouTube videos integration
+Stylish preloader
+Google SEO + SSL security
+1 year hosting + 1 year maintenance FREE
+1 week lo live
+Leads ichhe website. Business penche website.
+Ee offer malli raadu.
 Ippude call cheyyandi 📞 +91 63636 04062
 ```
 
@@ -48,7 +46,7 @@ Ippude call cheyyandi 📞 +91 63636 04062
 Vee Create = VCreate · memey = "maymay" (we ourselves) · sumaaru = "approximately"
 
 ## [DELIVERY]
-Voice: same V voice as the last reels · pace: energetic, ~2.4 words/sec · model: Eleven v3 or Multilingual v2 · length: about 50 s (about 42 s after the 1.2× speed-up). Tone: simple and straight, like a real Telugu speaker mixing English naturally; confident, friendly, no ad-reader voice. ElevenLabs: stability a little below middle, style low.
+Voice: same V voice as the last reels · pace: energetic, ~2.4 words/sec · model: Eleven v3 or Multilingual v2 · length: about 27 s (about 23 s after the 1.2× speed-up). Tone: direct offer announcement, energetic and confident, quick list rhythm (not explaining). ElevenLabs: stability a little below middle, style a little higher for energy.
 
 ## Instagram caption
 
