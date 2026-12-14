@@ -1,0 +1,8 @@
+{ "url": "https://careerroots.in", "viewport": { "width": 390, "height": 693 }, "scale": 3, "hideScrollbars": true, "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "steps": [
+    { "wait": 2 },
+    { "type": "Rahul Sharma", "into": "placeholder=e.g. Rahul Sharma" },
+    { "type": "9876543210", "into": "placeholder=10-digit mobile number" },
+    { "callout": "text=Get Free Counseling", "text": "Every lead, straight to your inbox" },
+    { "highlight": "text=Get Free Counseling", "hold": 1 }
+  ] }

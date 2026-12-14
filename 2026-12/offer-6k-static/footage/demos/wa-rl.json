@@ -1,0 +1,14 @@
+{
+  "url": "https://rlselfdrivecars.in",
+  "viewport": { "width": 390, "height": 693 },
+  "scale": 3,
+  "hideScrollbars": true,
+  "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "steps": [
+    { "click": "text=SKIP INTRO" },
+    { "scroll": "text=Plan your drive" },
+    { "type": "Ravi Kumar", "into": "placeholder=Full name" },
+    { "callout": "text=Send enquiry on WhatsApp", "text": "Enquiry goes straight to WhatsApp" },
+    { "highlight": "text=Send enquiry on WhatsApp", "hold": 1.2 }
+  ]
+}

@@ -1,0 +1,6 @@
+{ "url": "https://masterclasscricket.co.uk", "viewport": { "width": 390, "height": 693 }, "scale": 3, "hideScrollbars": true, "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "steps": [
+    { "wait": 5 },
+    { "scroll": "css=iframe[src*='youtube']" },
+    { "zoomTo": "css=iframe[src*='youtube']", "hold": 2 }
+  ] }

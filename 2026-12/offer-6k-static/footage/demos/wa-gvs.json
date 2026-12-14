@@ -1,0 +1,6 @@
+{ "url": "https://gvshospitals.com", "viewport": { "width": 390, "height": 693 }, "scale": 3, "hideScrollbars": true, "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "steps": [
+    { "wait": 2 },
+    { "callout": "text=WhatsApp the hospital", "text": "One tap to WhatsApp" },
+    { "highlight": "text=WhatsApp the hospital", "hold": 1 }
+  ] }

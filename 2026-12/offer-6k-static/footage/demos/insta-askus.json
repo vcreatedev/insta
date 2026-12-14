@@ -1,0 +1,6 @@
+{ "url": "https://askusinteriors.com", "viewport": { "width": 390, "height": 693 }, "scale": 3, "hideScrollbars": true, "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "steps": [
+    { "wait": 2 },
+    { "scroll": "text=Follow @ask_us_interiors" },
+    { "zoomTo": "text=Follow @ask_us_interiors", "hold": 1.5 }
+  ] }
