@@ -75,3 +75,18 @@ Vee Create. We Build. You Grow.
 
 #staticwebsite #websitedesign #businesswebsite #leadgeneration #whatsappbusiness #smallbusinessindia #websiteoffer #TeluguBusiness #hyderabad #vijayawada #VeeCreate #WeBuildYouGrow #vcreatewebsites
 ```
+
+## FINAL script (user version, 14 Dec): paste into ElevenLabs
+
+```
+Just aaru vela rupayalake complete business website!
+Ee offer first ten members ki maathrame!
+Mee business ki taggattu premium design, five to eight pages, WhatsApp enquiries, email, Instagram, YouTube integrations... anni untayi!
+Stylish animations, mobile-friendly design, Google SEO, SSL security kuda included.
+One year hosting, one year maintenance... completely free!
+Inka anthe kaadandi, mee website complete ayyaka oka special video tho mee business ni promote kuda chestham!
+Idantha just aaru vela rupayalake!
+Kevalam one week lone mee website live chestham.
+So, inka enduku late? Ee offer miss cheskokandi!
+Screen meeda unna number ki ippude call cheyyandi!
+```
