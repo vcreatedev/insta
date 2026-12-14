@@ -9,16 +9,21 @@ n,lab,st,_=cv2.connectedComponentsWithStats(g); g=(lab==1+np.argmax(st[1:,4])).a
 g=cv2.morphologyEx(g,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
 xs=np.nonzero(g.any(0))[0]; x0,x1=xs.min(),xs.max()
 cx=np.arange(x0+3,x1-2); top=[np.nonzero(g[:,x])[0].min() for x in cx]; bot=[np.nonzero(g[:,x])[0].max() for x in cx]
-pt=np.polyfit(cx,top,2); pb=np.polyfit(cx,bot,2)
+pt=np.polyfit(cx,top,3); pb=np.polyfit(cx,bot,3)
 ys=np.nonzero(g.any(1))[0]; scy_b=(ys.min()+ys.max())/2; scx_b=(x0+x1)/2
-XO=int(np.clip(scx_b*S-W/2,0,bw*S-W)); Y0=int(min(0,640-scy_b*S))
+XO=int(np.clip(scx_b*S-W/2,0,bw*S-W)); Y0=int(max(410-ys.min()*S, 640-scy_b*S))
 # despill: green light baked into the room -> neutral, keep its shape as a light map
 f=bg.astype(np.float32); spill=np.clip(f[...,1]-np.maximum(f[...,0],f[...,2]),0,None)
 f[...,1]-=spill; spill=cv2.GaussianBlur(spill,(0,0),6)/255.0
 # canvas background
 def place(img,interp=cv2.INTER_LANCZOS4):
     r=cv2.resize(img,(int(bw*S),int(bh*S)),interpolation=interp)[:,XO:XO+W]
-    o=np.zeros((H,W)+r.shape[2:],np.float32); hb=min(H,r.shape[0]+Y0); o[:hb]=r[-Y0:-Y0+hb]; return o,hb
+    o=np.zeros((H,W)+r.shape[2:],np.float32)
+    s0=max(0,-Y0); d0=max(0,Y0); n=min(r.shape[0]-s0,H-d0); o[d0:d0+n]=r[s0:s0+n]
+    if d0>0 and r.ndim==3:  # extend wall upward: blurred, darkening top rows
+        strip=cv2.GaussianBlur(r[:60],(0,0),25).mean(0)
+        for y in range(d0): o[y]=strip*(0.45+0.55*y/d0)
+    return o,d0+n
 canvas,hb=place(f); spillm,_=place(spill,cv2.INTER_LINEAR)
 botc=canvas[hb-30:hb].mean((0,1))
 for y in range(hb-80,H):  # fade floor into near-black
@@ -27,6 +32,7 @@ for y in range(hb-80,H):  # fade floor into near-black
 gm,_=place(g.astype(np.float32),cv2.INTER_LINEAR)
 gm=cv2.dilate(gm,np.ones((3,3)),1); smask=cv2.GaussianBlur(gm,(3,3),0)
 canvas*=(1-smask[...,None]); canvas*=0.85
+bshade=np.clip((np.arange(H)-(H-560))/560,0,1)[:,None,None]*0.75; canvas*=(1-bshade)
 # remap grid: output (y,x) -> site (u,v); u spaced by 1/height for perspective
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); bx=(xx+XO)/S; by=(yy-Y0)/S
 T=np.polyval(pt,bx); B=np.polyval(pb,bx)
@@ -72,7 +78,7 @@ for i,f in enumerate(files):
     vin=vlayer[...,:3][...,::-1]*255*(0.9)+col*0.06
     vin=vin+vrim[...,None]*col*0.3
     fr=fr*(1-vlayer[...,3:4])+vin*vlayer[...,3:4]
-    fa=min(1,i/15)
+    fa=min(1,i/15) if len(files)>3 else 1
     fr=fr*(1-ova_a*fa)+ovc*ova_a*fa
     cv2.imwrite(f'{out}/c{i:04d}.jpg',np.clip(fr,0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,93])
 print('done',len(files))
