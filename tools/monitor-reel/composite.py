@@ -103,33 +103,44 @@ def focus(t0,t1):
 def clampc(z,cx,cy):
     cx=np.clip(cx,OX/z,W-(W-OX)/z) if z>1 else OX; cy=np.clip(cy,OY/z,H-(H-OY)/z) if z>1 else OY
     return cx,cy
-keys=[]  # (t, z, cx, cy)
 T_=N/FPS
-if meta.get('segs') and len(bt):
+ZMAX=float(_os.environ.get('ZMAX',1.65))
+zt=np.ones(N); xt=np.full(N,OX); yt=np.full(N,float(scy))
+if meta.get('segs'):
     sv,bar,segs=meta['scrollStart'],meta['bar'],meta['segs']
-    keys.append((0,1.0,OX,OY)); keys.append((0.9,1.0,OX,OY))
-    u,v,_=focus(0.9,sv-0.3); px,py=site2canvas(u,v)
-    keys.append((sv-0.35,1.55,px,scy))
-    for k_ in range(segs):
-        tk=sv+k_*bar
-        keys.append((tk+0.30,1.04,OX,OY))               # pull out as the page moves
-        keys.append((tk+bar*0.58,1.04,OX,OY))
-        u,v,mot=focus(tk+bar*0.55,tk+bar)
-        zf=(2.25 if k_%2 else 1.85)+min(0.25,mot/40)
+    # candidate moments: the preloader/hero, then each rest between scroll moves
+    cands=[(0.8,sv-0.2)]+[(sv+k_*bar+bar*0.55,sv+(k_+1)*bar) for k_ in range(segs)]
+    info=[]
+    for j,(t0,t1) in enumerate(cands):
+        u,v,mot=focus(t0,t1)
+        i0,i1=int(t0*FPS),min(N-1,int(t1*FPS))
+        det=float(np.mean([np.abs(cv2.Laplacian(lo[q],cv2.CV_32F)).mean() for q in range(i0,i1+1,5)])) if i1>i0 else 0
+        info.append([j,t0,t1,u,v,mot,det])
+    mots=np.array([x[5] for x in info]); dets=np.array([x[6] for x in info])
+    score=mots/(mots.max()+1e-6)*0.6+dets/(dets.max()+1e-6)*0.4
+    nz=max(2,min(4,round((segs+1)/2)))
+    chosen=[]
+    for j in np.argsort(-score):
+        if all(abs(j-c_)>1 for c_ in chosen): chosen.append(int(j))
+        if len(chosen)>=nz: break
+    for j in chosen:
+        _,t0,t1,u,v,mot,det=info[j]
         px,py=site2canvas(u,v)
-        keys.append((tk+bar*0.58+0.55,zf,px,scy))   # push in on the detail
-        keys.append((tk+bar-0.05,zf*1.04,px,scy))   # slow creep
-    tend=sv+segs*bar
-    keys.append((tend+0.35,1.0,OX,OY)); keys.append((T_+1,1.0,OX,OY))
+        zf=1.35 if j==0 else ZMAX
+        a0,a1=int(t0*FPS),min(N,int(t1*FPS)+1)
+        zt[a0:a1]=zf; xt[a0:a1]=px; yt[a0:a1]=scy
+    print('zoom moments at',[round(info[j][1],1) for j in sorted(chosen)])
 else:
-    for tt_,zz in [(0,1.16),(2.5,1.0),(T_*0.45,1.09),(T_*0.7,1.01),(max(T_-2.0,T_*0.75),1.06),(T_+1,1.0)]:
-        keys.append((tt_,zz,scx,scy))
+    zt[:]=1.0
+# very smooth, non-random camera: heavy temporal smoothing (anticipates and eases)
+def smooth(a,sig): 
+    k_=np.arange(-int(3*sig),int(3*sig)+1); w=np.exp(-k_**2/(2*sig**2)); w/=w.sum()
+    p_=np.pad(a,(len(k_)//2,len(k_)//2),mode='edge'); return np.convolve(p_,w,mode='valid')
+sig=0.55*FPS
+zt=smooth(zt,sig); xt=smooth(xt,sig); yt=smooth(yt,sig)
+zt=zt*(1+0.03*np.linspace(0,1,N))  # barely-there slow push across the whole video
 def cam(t):
-    for (t0,z0,x0_,y0_),(t1,z1,x1_,y1_) in zip(keys,keys[1:]):
-        if t<=t1:
-            u=0 if t1==t0 else (t-t0)/(t1-t0); u=0.5-0.5*np.cos(np.pi*min(max(u,0),1))
-            return z0+(z1-z0)*u, x0_+(x1_-x0_)*u, y0_+(y1_-y0_)*u
-    return keys[-1][1:]
+    q=min(N-1,max(0,int(round(t*FPS)))); return zt[q],xt[q],yt[q]
 small_mx=cv2.resize(mapx,(W//4,H//4)); small_my=cv2.resize(mapy,(W//4,H//4)); small_sm=cv2.resize(smask,(W//4,H//4))
 for i,f in enumerate(files):
     t=i/FPS
@@ -142,7 +153,7 @@ for i,f in enumerate(files):
     if _ONLY and i not in _ONLY: continue
     breathe=1+0.18*np.sin(2*np.pi*t/4.0)
     eb,ed=beat_env(t,0.16)
-    if len(bt): breathe=1+0.06*np.sin(2*np.pi*t/4.0)+0.25*eb+0.55*ed
+    if len(bt): breathe=1+0.06*np.sin(2*np.pi*t/4.0)+0.10*eb+0.22*ed
     k=0.5*breathe*(1+0.9*flash)
     # room (canvas space, no screen): base + coloured spill + bloom + sweep
     room=canvas*(0.92+0.08*breathe)+glow[...,None]*col*k
@@ -153,7 +164,6 @@ for i,f in enumerate(files):
     room=room*(1+(np.exp(-((sweep_x-ph+sweep_y*0.6)**2)/0.02)*0.06)[...,None])
     # camera
     z,cx,cy=cam(t) if N>3 else (1.0,OX,OY)
-    if len(bt): zb,zd=beat_env(t,0.14); z=z*(1+0.008*zb+0.022*zd)
     cx,cy=clampc(z,cx,cy)
     M=np.float32([[z,0,OX-z*cx],[0,z,OY-z*cy]])
     ident=abs(z-1)<1e-4 and abs(cx-OX)<1e-3 and abs(cy-OY)<1e-3

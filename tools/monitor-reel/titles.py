@@ -88,7 +88,7 @@ class Titles:
         r0=first_down if first_down is not None else 0.6; bar=s.bar
         rev=min(1,max(0,(t-r0)/(bar*1.0)))
         rev=np.floor(rev*8+1e-6)/8 if rev<1 else 1  # step on each beat (8 steps)
-        sc=1+0.035*ed+0.012*eb
+        sc=1+0.012*ed+0.004*eb
         fr=s._put(fr,s.name,W/2,192,alpha=1.0 if t>=r0 else 0,scale=sc,reveal=rev,glow=s.name_glow,glow_col=(56,103,255),glow_k=0.55+0.9*ed)
         # live pill
         u=ease((t-r0-bar*1.2)/0.5)*float(np.clip((1.25-zoom)/0.2,0,1)); fr=s._put(fr,s.pill,W/2,s.pill_y,alpha=u,dy=(1-u)*24)
