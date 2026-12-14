@@ -5,18 +5,19 @@ Normal Business Website price in the brand book: ₹7,000. This offer: ₹6,000,
 ## [VOICE_SCRIPT] (paste into ElevenLabs as it is)
 
 ```
-Website kosam chusthunnara? Idhe correct time.
-Vee Create lo, next ten clients ki maathrame, oka special offer.
-Mee business ki static website, kevalam six thousand rupees ki.
-Mari ee six thousand lo em vasthundi?
-Template kaadu, mee business kosame custom design.
-Five nunchi eight pages, mobile friendly ga.
-One year free hosting, one year free maintenance.
-Google SEO, SSL security, anni memey setup chesthamu.
-Five to seven days lo mee website live.
-Extra ga kattalsindhi domain matrame, sumaaru six hundred rupees per year.
-Ten slots fill ayyaka, ee offer undadhu.
-Budget lo website kosam chusthunte, screen paina kanipisthunna number ki contact avvandi.
+Website cheyinchukovali ani chaala rojulu nunchi anukuntunnara?
+Ayithe idhi meekosame.
+Mana next ten clients ki maathram, oka chinna offer.
+Static website... just six thousand rupees ki.
+Six thousand ki em vasthundi ani aalochistunnara? Cheptha vinandi.
+Template kaadu, mee business ki suit ayye laaga kotha design.
+Five nunchi eight pages, phone lo kuda neat ga open avthundi.
+First year hosting, maintenance, rendu free.
+SEO, SSL security... avanni memey chusukuntam.
+Five to seven days lo website live.
+Extra ga domain ki maathrame, yearki sumaaru six hundred.
+Kaani ten slots ayipothe, ee offer malli undadhu.
+So, budget lo website kosam chusthunte, screen paina kanipisthunna number ki oka call cheyyandi.
 ```
 
 ## [CAPTIONS] (on-screen)
@@ -41,7 +42,7 @@ Budget lo website kosam chusthunte, screen paina number ki contact avvandi.
 Vee Create = VCreate · memey = "maymay" (we ourselves) · sumaaru = "approximately"
 
 ## [DELIVERY]
-Voice: same V voice as the last reels · pace: energetic, ~2.4 words/sec · model: Eleven v3 or Multilingual v2 · length: about 42 s (about 35 s after the 1.2× speed-up)
+Voice: same V voice as the last reels · pace: energetic, ~2.4 words/sec · model: Eleven v3 or Multilingual v2 · length: about 41 s (about 34 s after the 1.2× speed-up). Tone: natural and conversational, like V talking to a friend, not an ad read. ElevenLabs: stability a little below middle, style low.
 
 ## Instagram caption
 
