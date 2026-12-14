@@ -2,37 +2,43 @@
 import sys,glob,cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 bgp,sited,vp,logop,fontp,out,l1,l2=sys.argv[1:9]
-W,H=1080,1920; S=1.1; Y0=-158; XO=int((1024*S-W)/2)
-bg=cv2.imread(bgp); hsv=cv2.cvtColor(bg,cv2.COLOR_BGR2HSV)
-g=((hsv[...,0]>45)&(hsv[...,0]<80)&(hsv[...,1]>120)&(hsv[...,2]>120)).astype(np.uint8); g[870:]=0; g[:500]=0
+W,H=1080,1920; S=1.1
+bg=cv2.imread(bgp); hsv=cv2.cvtColor(bg,cv2.COLOR_BGR2HSV); bh,bw=bg.shape[:2]
+g=((hsv[...,0]>40)&(hsv[...,0]<85)&(hsv[...,1]>150)&(hsv[...,2]>170)).astype(np.uint8)
 n,lab,st,_=cv2.connectedComponentsWithStats(g); g=(lab==1+np.argmax(st[1:,4])).astype(np.uint8)
+g=cv2.morphologyEx(g,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
 xs=np.nonzero(g.any(0))[0]; x0,x1=xs.min(),xs.max()
 cx=np.arange(x0+3,x1-2); top=[np.nonzero(g[:,x])[0].min() for x in cx]; bot=[np.nonzero(g[:,x])[0].max() for x in cx]
 pt=np.polyfit(cx,top,2); pb=np.polyfit(cx,bot,2)
+ys=np.nonzero(g.any(1))[0]; scy_b=(ys.min()+ys.max())/2; scx_b=(x0+x1)/2
+XO=int(np.clip(scx_b*S-W/2,0,bw*S-W)); Y0=int(min(0,640-scy_b*S))
+# despill: green light baked into the room -> neutral, keep its shape as a light map
+f=bg.astype(np.float32); spill=np.clip(f[...,1]-np.maximum(f[...,0],f[...,2]),0,None)
+f[...,1]-=spill; spill=cv2.GaussianBlur(spill,(0,0),6)/255.0
 # canvas background
-big=cv2.resize(bg,(int(1024*S),int(1536*S)),interpolation=cv2.INTER_LANCZOS4)[:,XO:XO+W]
-canvas=np.zeros((H,W,3),np.float32); hb=big.shape[0]+Y0; canvas[:hb]=big[-Y0:]
-botc=big[-30:].mean((0,1))
+def place(img,interp=cv2.INTER_LANCZOS4):
+    r=cv2.resize(img,(int(bw*S),int(bh*S)),interpolation=interp)[:,XO:XO+W]
+    o=np.zeros((H,W)+r.shape[2:],np.float32); hb=min(H,r.shape[0]+Y0); o[:hb]=r[-Y0:-Y0+hb]; return o,hb
+canvas,hb=place(f); spillm,_=place(spill,cv2.INTER_LINEAR)
+botc=canvas[hb-30:hb].mean((0,1))
 for y in range(hb-80,H):  # fade floor into near-black
-    a=min(1,(y-(hb-80))/80); base=canvas[y] if y<hb else botc
-    canvas[y]=(1-a)*base+a*botc*max(0.25,1-(y-hb)/400)
-gm=cv2.resize(g.astype(np.float32),(int(1024*S),int(1536*S)),interpolation=cv2.INTER_LINEAR)[:,XO:XO+W]
-gm=cv2.dilate(gm,np.ones((3,3)),1); gm=cv2.GaussianBlur(gm,(3,3),0)
-smask=np.zeros((H,W),np.float32); smask[:hb]=gm[-Y0:]
-canvas*=(1-smask[...,None])  # remove green
-canvas*=0.82
-# remap grid: output (y,x) -> site (u,v)
+    a_=min(1,(y-(hb-80))/80); base=canvas[y] if y<hb else botc
+    canvas[y]=(1-a_)*base+a_*botc*max(0.25,1-(y-hb)/400)
+gm,_=place(g.astype(np.float32),cv2.INTER_LINEAR)
+gm=cv2.dilate(gm,np.ones((3,3)),1); smask=cv2.GaussianBlur(gm,(3,3),0)
+canvas*=(1-smask[...,None]); canvas*=0.85
+# remap grid: output (y,x) -> site (u,v); u spaced by 1/height for perspective
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); bx=(xx+XO)/S; by=(yy-Y0)/S
 T=np.polyval(pt,bx); B=np.polyval(pb,bx)
-sw,sh=1500,520
-mapx=((bx-x0)/(x1-x0)*sw).astype(np.float32); mapy=((by-T)/(B-T)*sh).astype(np.float32)
-# curvature shading: edges of curved screen slightly darker
-shade=(1-0.18*((bx-(x0+x1)/2)/((x1-x0)/2))**2).astype(np.float32)
-# glow mask (ellipse around screen spilling on wall + desk)
-scx=W/2-XO*0+0; scy=Y0+np.polyval(pt,512)*S/2+np.polyval(pb,512)*S/2
-d=((xx-scx)/700)**2+((yy-scy)/520)**2; glow=np.exp(-d*2.2).astype(np.float32)
-desk=np.exp(-(((xx-scx)/650)**2+((yy-(Y0+1000*S))/180)**2)*2).astype(np.float32)
-glow=np.clip(glow*0.9+desk*0.8,0,1)*(1-smask)
+sh_,sw_=cv2.imread(sorted(glob.glob(sited+'/*.jpg'))[0]).shape[:2]; sw,sh=sw_,sh_
+colx=np.arange(bw,dtype=np.float64); hcol=np.clip(np.polyval(pb,colx)-np.polyval(pt,colx),10,None)
+cum=np.cumsum(1/hcol); u_of=(cum-cum[int(x0)])/(cum[int(x1)]-cum[int(x0)])
+mapx=(np.interp(bx,colx,u_of)*sw).astype(np.float32); mapy=((by-T)/(B-T)*sh).astype(np.float32)
+shade=(1-0.14*((bx-scx_b)/((x1-x0)/2))**2).astype(np.float32)
+# glow = baked spill shape + soft halo around the screen
+scx=scx_b*S-XO; scy=scy_b*S+Y0
+d=((xx-scx)/700)**2+((yy-scy)/520)**2; halo=np.exp(-d*2.2).astype(np.float32)
+glow=np.clip(spillm/ max(spillm.max(),1e-3)*1.2+halo*0.35,0,1.2)*(1-smask)
 # V
 v=Image.open(vp).convert('RGBA') if vp!='none' else Image.new('RGBA',(10,10)); vh=1450; v=v.resize((int(v.width*vh/v.height),vh),Image.LANCZOS)
 va=np.array(v).astype(np.float32)/255; vx,vy=-90,600
@@ -62,7 +68,7 @@ for i,f in enumerate(files):
     c=m.mean((0,1)); c=c/ (c.max()+1e-3)*min(255,c.max()*1.3)  # saturate-ish
     col=c if col is None else col*0.85+c*0.15
     fr=canvas+scr*smask[...,None]
-    fr=fr+glow[...,None]*col*0.42
+    fr=fr+glow[...,None]*col*0.5
     vin=vlayer[...,:3][...,::-1]*255*(0.9)+col*0.06
     vin=vin+vrim[...,None]*col*0.3
     fr=fr*(1-vlayer[...,3:4])+vin*vlayer[...,3:4]
