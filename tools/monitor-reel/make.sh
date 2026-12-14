@@ -18,9 +18,9 @@ python3 "$D/composite.py" "${BG:-$D/bg-monitor-C-straight-16x9.png}" "$CACHE/sit
 DUR=$(python3 -c "import glob;print(len(glob.glob('$T/frames/*.jpg'))/30)")
 if [ -n "$SONG" ]; then
   ffmpeg -v error -y -framerate 30 -i "$T/frames/c%04d.jpg" -ss "$(cat "$CACHE/a0.txt")" -i "$SONG" -map 0:v -map 1:a \
-    -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow -c:a aac -b:a 192k \
+    -c:v libx264 -pix_fmt yuv420p -crf 15 -preset slow -c:a aac -b:a 192k \
     -af "afade=t=in:d=0.3,afade=t=out:st=$(python3 -c "print($DUR-1.5)"):d=1.5" -t "$DUR" -movflags +faststart "$OUT"
 else
-  ffmpeg -v error -y -framerate 30 -i "$T/frames/c%04d.jpg" -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow -movflags +faststart "$OUT"
+  ffmpeg -v error -y -framerate 30 -i "$T/frames/c%04d.jpg" -c:v libx264 -pix_fmt yuv420p -crf 15 -preset slow -movflags +faststart "$OUT"
 fi
 rm -rf "$T"; echo "wrote $OUT"

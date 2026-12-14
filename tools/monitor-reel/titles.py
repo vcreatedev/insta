@@ -20,7 +20,7 @@ def _spaced_w(d,text,font,track): return sum(d.textlength(c,font=font)+track for
 
 class Titles:
     def __init__(s,W,H,name,url,tagline,grotesk,logo_path,screen_bottom,duration):
-        s.W,s.H,s.dur=W,H,duration
+        s.W,s.H,s.dur=W,H,duration; s.bar=1.88
         tmp=ImageDraw.Draw(Image.new('RGBA',(1,1)))
         # eyebrow
         fe=_font(INTER.format('SemiBold'),30); ew=int(_spaced_w(tmp,'WE BUILT THIS WEBSITE FOR',fe,5))+4
@@ -77,7 +77,7 @@ class Titles:
         fr[y0:y1,x0:x1]=fr[y0:y1,x0:x1]*(1-a)+rgb*a
         return fr
 
-    def draw(s,fr,t,beat_env,first_down):
+    def draw(s,fr,t,beat_env,first_down,zoom=1.0):
         W,H=s.W,s.H; ease=lambda u:1-(1-min(max(u,0),1))**3
         # darken top & bottom bands slightly for legibility
         top=np.clip(1-np.arange(H)/420,0,1)[:,None,None]*0.45; fr*=(1-top)
@@ -85,15 +85,15 @@ class Titles:
         # eyebrow: slide up + fade
         u=ease((t-0.2)/0.6); fr=s._put(fr,s.eyebrow,W/2,150,alpha=u,dy=(1-u)*20)
         # name: wipe in over the first two bars after the first downbeat, then pulse on downbeats
-        r0=first_down if first_down is not None else 0.6; bar=1.88
+        r0=first_down if first_down is not None else 0.6; bar=s.bar
         rev=min(1,max(0,(t-r0)/(bar*1.0)))
         rev=np.floor(rev*8+1e-6)/8 if rev<1 else 1  # step on each beat (8 steps)
         sc=1+0.035*ed+0.012*eb
         fr=s._put(fr,s.name,W/2,192,alpha=1.0 if t>=r0 else 0,scale=sc,reveal=rev,glow=s.name_glow,glow_col=(56,103,255),glow_k=0.55+0.9*ed)
         # live pill
-        u=ease((t-r0-bar*1.2)/0.5); fr=s._put(fr,s.pill,W/2,s.pill_y,alpha=u,dy=(1-u)*24)
+        u=ease((t-r0-bar*1.2)/0.5)*float(np.clip((1.25-zoom)/0.2,0,1)); fr=s._put(fr,s.pill,W/2,s.pill_y,alpha=u,dy=(1-u)*24)
         # tagline + CTA for the final stretch
-        tc=max(r0+bar*3,s.dur-4*bar)
+        tc=max(r0+bar*3,s.dur-max(3.2,1.4*bar))
         u=ease((t-tc)/0.6); fr=s._put(fr,s.tag,W/2,H-400,alpha=u,dy=(1-u)*24)
         u2=(t-tc-0.4)/0.45
         if u2>0:

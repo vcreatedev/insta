@@ -80,14 +80,63 @@ def zoom_at(i):  # camera: pull-out reveal, slow push in, ease out, push in, set
 sweep_x=np.linspace(-1,1,W)[None,:].astype(np.float32); sweep_y=np.linspace(0,1,H)[:,None].astype(np.float32)
 flash=0.0; mprev=None
 _ONLY=set(int(x) for x in _os.environ.get('ONLY','').split(',') if x)
+# ---------- smart camera ----------
+OX,OY=W/2.0,float(_os.environ.get('CAM_Y',900))
+sel=(smask>0.5); ys_,xs_=np.nonzero(sel); step=max(1,len(xs_)//6000)
+inv_u=mapx[ys_,xs_][::step]; inv_v=mapy[ys_,xs_][::step]; inv_x=xs_[::step]; inv_y=ys_[::step]
+def site2canvas(u,v):
+    k=np.argmin((inv_u-u)**2+(inv_v-v)**2); return float(inv_x[k]),float(inv_y[k])
+meta={}
+mp=_os.path.join(_os.path.dirname(sited.rstrip('/')),'meta.json')
+if _os.path.exists(mp): meta=_json.load(open(mp))
+if meta.get('bar'): TT.bar=meta['bar']
+lo=[cv2.resize(cv2.imread(f,cv2.IMREAD_GRAYSCALE),(160,int(160*sh/sw)),interpolation=cv2.INTER_AREA).astype(np.float32) for f in files]
+def focus(t0,t1):
+    i0,i1=max(0,int(t0*FPS)),min(N-1,int(t1*FPS))
+    if i1<=i0+1: return sw/2,sh/2,0
+    seg=np.stack(lo[i0:i1+1]); mot=np.abs(np.diff(seg,axis=0)).mean(0)
+    det=np.abs(cv2.Laplacian(seg.mean(0),cv2.CV_32F))
+    sc=cv2.GaussianBlur(det/(det.mean()+1e-3)*0.6+mot/(mot.mean()+1e-3)*1.0,(0,0),10)
+    yy_,xx_=np.unravel_index(np.argmax(sc),sc.shape); hh,ww=sc.shape
+    u=np.clip(xx_/ww,0.33,0.67)*sw; v=np.clip(yy_/hh,0.3,0.7)*sh
+    return u,v,float(mot.mean())
+def clampc(z,cx,cy):
+    cx=np.clip(cx,OX/z,W-(W-OX)/z) if z>1 else OX; cy=np.clip(cy,OY/z,H-(H-OY)/z) if z>1 else OY
+    return cx,cy
+keys=[]  # (t, z, cx, cy)
+T_=N/FPS
+if meta.get('segs') and len(bt):
+    sv,bar,segs=meta['scrollStart'],meta['bar'],meta['segs']
+    keys.append((0,1.0,OX,OY)); keys.append((0.9,1.0,OX,OY))
+    u,v,_=focus(0.9,sv-0.3); px,py=site2canvas(u,v)
+    keys.append((sv-0.35,1.55,px,scy))
+    for k_ in range(segs):
+        tk=sv+k_*bar
+        keys.append((tk+0.30,1.04,OX,OY))               # pull out as the page moves
+        keys.append((tk+bar*0.58,1.04,OX,OY))
+        u,v,mot=focus(tk+bar*0.55,tk+bar)
+        zf=(2.25 if k_%2 else 1.85)+min(0.25,mot/40)
+        px,py=site2canvas(u,v)
+        keys.append((tk+bar*0.58+0.55,zf,px,scy))   # push in on the detail
+        keys.append((tk+bar-0.05,zf*1.04,px,scy))   # slow creep
+    tend=sv+segs*bar
+    keys.append((tend+0.35,1.0,OX,OY)); keys.append((T_+1,1.0,OX,OY))
+else:
+    for tt_,zz in [(0,1.16),(2.5,1.0),(T_*0.45,1.09),(T_*0.7,1.01),(max(T_-2.0,T_*0.75),1.06),(T_+1,1.0)]:
+        keys.append((tt_,zz,scx,scy))
+def cam(t):
+    for (t0,z0,x0_,y0_),(t1,z1,x1_,y1_) in zip(keys,keys[1:]):
+        if t<=t1:
+            u=0 if t1==t0 else (t-t0)/(t1-t0); u=0.5-0.5*np.cos(np.pi*min(max(u,0),1))
+            return z0+(z1-z0)*u, x0_+(x1_-x0_)*u, y0_+(y1_-y0_)*u
+    return keys[-1][1:]
+small_mx=cv2.resize(mapx,(W//4,H//4)); small_my=cv2.resize(mapy,(W//4,H//4)); small_sm=cv2.resize(smask,(W//4,H//4))
 for i,f in enumerate(files):
     t=i/FPS
-    s=cv2.imread(f).astype(np.float32)
-    scr=cv2.remap(s,mapx,mapy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*shade[...,None]*1.05
+    s=cv2.imread(f)
     m=cv2.resize(s,(16,8),interpolation=cv2.INTER_AREA).astype(np.float32)
     c=m.mean((0,1)); c=c/ (c.max()+1e-3)*min(255,c.max()*1.3)
     col=c if col is None else col*0.85+c*0.15
-    # light: breathing + flash when the screen content changes
     dchg=0 if mprev is None else float(np.abs(m-mprev).mean()); mprev=m
     flash=max(flash*0.9, float(np.clip((dchg-5)/35,0,1)))
     if _ONLY and i not in _ONLY: continue
@@ -95,28 +144,28 @@ for i,f in enumerate(files):
     eb,ed=beat_env(t,0.16)
     if len(bt): breathe=1+0.06*np.sin(2*np.pi*t/4.0)+0.25*eb+0.55*ed
     k=0.5*breathe*(1+0.9*flash)
-    lit=scr*smask[...,None]
-    fr=canvas*(0.92+0.08*breathe)+lit
-    fr=fr+glow[...,None]*col*k
-    # bloom around the screen
-    small=cv2.resize(lit,(W//4,H//4),interpolation=cv2.INTER_AREA); small=cv2.GaussianBlur(small,(0,0),9)
-    bloom=cv2.resize(small,(W,H),interpolation=cv2.INTER_LINEAR)
-    fr=fr+bloom*(0.35+0.45*flash)*(1-smask[...,None])
-    # soft light sweep across the room every 7s
+    # room (canvas space, no screen): base + coloured spill + bloom + sweep
+    room=canvas*(0.92+0.08*breathe)+glow[...,None]*col*k
+    lit_s=cv2.remap(s,small_mx,small_my,cv2.INTER_AREA if False else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)*small_sm[...,None]
+    bloom=cv2.resize(cv2.GaussianBlur(lit_s,(0,0),9),(W,H),interpolation=cv2.INTER_LINEAR)
+    room=room+bloom*(0.35+0.45*flash)*(1-smask[...,None])
     ph=((t%7.0)/7.0)*3-1.5
-    beam=np.exp(-((sweep_x-ph+sweep_y*0.6)**2)/0.02)*0.06
-    fr=fr*(1+beam[...,None])
-    vin=vlayer[...,:3][...,::-1]*255*(0.9)+col*0.06
-    vin=vin+vrim[...,None]*col*0.3
-    fr=fr*(1-vlayer[...,3:4])+vin*vlayer[...,3:4]
-    # camera zoom about the screen centre (text stays fixed)
-    z=zoom_at(i) if N>3 else 1.0
-    if len(bt): zb,zd=beat_env(t,0.14); z=z*(1+0.010*zb+0.028*zd)
-    if abs(z-1)>1e-3:
-        cxz=scx+6*np.sin(2*np.pi*t/9); cyz=scy
-        M=np.float32([[z,0,(1-z)*cxz],[0,z,(1-z)*cyz]])
-        fr=cv2.warpAffine(fr,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    room=room*(1+(np.exp(-((sweep_x-ph+sweep_y*0.6)**2)/0.02)*0.06)[...,None])
+    # camera
+    z,cx,cy=cam(t) if N>3 else (1.0,OX,OY)
+    if len(bt): zb,zd=beat_env(t,0.14); z=z*(1+0.008*zb+0.022*zd)
+    cx,cy=clampc(z,cx,cy)
+    M=np.float32([[z,0,OX-z*cx],[0,z,OY-z*cy]])
+    ident=abs(z-1)<1e-4 and abs(cx-OX)<1e-3 and abs(cy-OY)<1e-3
+    wf=(lambda a_,fl=cv2.INTER_LINEAR: a_) if ident else (lambda a_,fl=cv2.INTER_LINEAR: cv2.warpAffine(a_,M,(W,H),flags=fl,borderMode=cv2.BORDER_REPLICATE))
+    fr=wf(room)
+    mx,my,sm,sh_=wf(mapx),wf(mapy),wf(smask),wf(shade)
+    scr=cv2.remap(s,mx,my,cv2.INTER_CUBIC if z>1.2 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)*sh_[...,None]*1.05
+    fr=fr*(1-sm[...,None])+np.clip(scr,0,255)*sm[...,None]
+    if vp!='none':
+        vin=vlayer[...,:3][...,::-1]*255*(0.9)+col*0.06+vrim[...,None]*col*0.3
+        fr=fr*(1-vlayer[...,3:4])+vin*vlayer[...,3:4]
     fd=float(bt[bd==1][0]) if len(bt) and (bd==1).any() else None
-    fr=TT.draw(fr,t if N>3 else 6.0,beat_env,fd)
-    cv2.imwrite(f'{out}/c{i:04d}.jpg',np.clip(fr,0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,93])
+    fr=TT.draw(fr,t if N>3 else 6.0,beat_env,fd,z)
+    cv2.imwrite(f'{out}/c{i:04d}.jpg',np.clip(fr,0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,95])
 print('done',len(files))
