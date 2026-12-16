@@ -197,13 +197,16 @@ else:
     zt[:]=1.0
 if START:   # hook: open close on the hero, then pull back to reveal the room
     hz=int(START*FPS); zt[:hz+int(0.5*FPS)]=1.75; u_,v_,_=focus(START,START+0.6); xt[:hz+int(0.5*FPS)]=site2canvas(u_,sh*0.42)[0]; yt[:hz+int(0.5*FPS)]=scy
+if _os.environ.get('NOZOOM')=='1':   # static camera: website shown straight, desktop + phone always visible
+    zt[:]=1.0; xt[:]=OX; yt[:]=scy
+    if _os.environ.get('SFX_TIMES'): open(_os.environ['SFX_TIMES'],'w').write('')
 # very smooth, non-random camera: heavy temporal smoothing (anticipates and eases)
 def smooth(a,sig): 
     k_=np.arange(-int(3*sig),int(3*sig)+1); w=np.exp(-k_**2/(2*sig**2)); w/=w.sum()
     p_=np.pad(a,(len(k_)//2,len(k_)//2),mode='edge'); return np.convolve(p_,w,mode='valid')
 sig=0.55*FPS
 zt=smooth(zt,sig); xt=smooth(xt,sig); yt=smooth(yt,sig)
-zt=zt*(1+0.03*np.linspace(0,1,N))  # barely-there slow push across the whole video
+if _os.environ.get('NOZOOM')!='1': zt=zt*(1+0.03*np.linspace(0,1,N))  # barely-there slow push across the whole video
 def cam(t):
     q=min(N-1,max(0,int(round(t*FPS)))); return zt[q],xt[q],yt[q]
 vig=(1-0.38*np.clip((((xx-W/2)/(W*0.62))**2+((yy-H*0.47)/(H*0.6))**2)-0.25,0,1)**1.2)[...,None].astype(np.float32)

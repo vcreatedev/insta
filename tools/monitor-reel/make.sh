@@ -3,7 +3,7 @@
 # camera zoom + screen-reactive light. With a song, scrolling and effects are synced to its beats.
 # usage: tools/monitor-reel/make.sh URL OUT.mp4 "Client name" "client-url.com" [song.mp3]   (env TAGLINE="...")
 # env: BG=<background png>  VIEWPORT=1440x700  V=<V png> to include V  SECS=18 (no song)
-#      PHONE=0 no phone   BENEFITS="a|b|c" benefit lines   SEGS_MAX=8 (length)   START=<s> trim (default: hero, 1s before first scroll)
+#      NOZOOM=1 static camera (no zooms, no whooshes)   PHONE=0 no phone   BENEFITS="a|b|c" benefit lines   SEGS_MAX=8 (length)   START=<s> trim (default: hero, 1s before first scroll)
 #      CURSOR=0 no cursor/hover   SFX=0 no whooshes   SFX_VOL=0.35
 #      CACHE=<dir> keeps the recording to re-render without re-recording (RERECORD=1 forces)
 set -e
