@@ -51,7 +51,37 @@ const { chromium } = require('playwright'); const fs = require('fs');
   const log = [];
   for (const a of D.actions) {
     const wait = a.t - now(); if (wait > 0) await p.waitForTimeout(wait * 1000);
-    if (a.scroll) {
+    if (a.flow) {
+      // continuous showcase scroll: never stops; monotone-cubic speed curve through section anchors
+      const r = await p.evaluate(({ flow, T0ms }) => new Promise(res => {
+        const maxY = document.documentElement.scrollHeight - innerHeight;
+        const yOf = (txt, off) => {
+          if (txt === '@top') return off; if (txt === '@footer') return maxY + off;
+          const low = txt.toLowerCase();
+          let h = [...document.querySelectorAll('h1,h2,h3')].find(e => e.textContent.trim().toLowerCase().includes(low));
+          if (!h) h = [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && e.textContent.trim().toLowerCase().includes(low)
+                        && e.getBoundingClientRect().height > 0).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top).pop();
+          if (!h) return null; const el = h.closest('section') || h; return el.getBoundingClientRect().top + scrollY + off;
+        };
+        const T = [], Y = []; const miss = [];
+        for (const [t, txt, off] of flow) { const y = yOf(txt, off || 0); if (y == null) { miss.push(txt); continue; } T.push(t); Y.push(Math.max(0, Math.min(maxY, y))); }
+        for (let i = 1; i < Y.length; i++) if (Y[i] <= Y[i - 1]) Y[i] = Y[i - 1] + 1;   // strictly forward
+        // monotone cubic (Fritsch-Butland slopes)
+        const n = T.length, d = [], m = new Array(n).fill(0);
+        for (let i = 0; i < n - 1; i++) d.push((Y[i + 1] - Y[i]) / (T[i + 1] - T[i]));
+        m[0] = d[0]; m[n - 1] = d[n - 2];
+        for (let i = 1; i < n - 1; i++) m[i] = (d[i - 1] * d[i] <= 0) ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]);   // harmonic mean keeps it monotone
+        const pos = t => {
+          if (t <= T[0]) return Y[0]; if (t >= T[n - 1]) return Y[n - 1];
+          let i = 0; while (t > T[i + 1]) i++; const h = T[i + 1] - T[i], u = (t - T[i]) / h;
+          const h00 = 2 * u ** 3 - 3 * u ** 2 + 1, h10 = u ** 3 - 2 * u ** 2 + u, h01 = -2 * u ** 3 + 3 * u ** 2, h11 = u ** 3 - u ** 2;
+          return h00 * Y[i] + h10 * h * m[i] + h01 * Y[i + 1] + h11 * h * m[i + 1];
+        };
+        const base = performance.now() - (Date.now() - T0ms);   // performance-clock time of video t=0
+        (function tick(now) { const t = (now - base) / 1000; scrollTo(0, pos(t)); t < T[n - 1] ? requestAnimationFrame(tick) : res({ Y: Y.map(Math.round), miss }); })(performance.now());
+      }), { flow: a.flow, T0ms: T0 * 1000 });
+      log.push('flow ' + JSON.stringify(r));
+    } else if (a.scroll) {
       const r = await p.evaluate(({ txt, frame, offset, ms }) => new Promise(res => {
         const maxY = document.documentElement.scrollHeight - innerHeight; let top;
         if (txt === '@footer') top = maxY + offset;                         // end of the landing page

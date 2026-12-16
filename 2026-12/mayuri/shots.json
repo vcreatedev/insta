@@ -1,23 +1,138 @@
 {
-  "url": "https://www.mayurigoldcovering.in/",
-  "client": "Mayuri Gold Covering",
-  "site": "mayurigoldcovering.in",
-  "song_start": 56.23,
-  "length": 31.5,
-  "settle": 2.0,
-  "desktop": { "viewport": "1440x700", "actions": [
-    { "t": 3.50,  "hover": "JEWELLERY", "hold": 1.9 },
-    { "t": 7.01,  "scroll": "Festive favourites", "frame": "section", "offset": 0, "dur": 1.4 },
-    { "t": 12.26, "scroll": "Crafted for your forever", "frame": "section", "offset": 0, "dur": 1.5 },
-    { "t": 17.52, "scroll": "Shop by craft", "frame": "section", "offset": 0, "dur": 1.5 },
-    { "t": 22.78, "scroll": "three decades", "frame": "section", "offset": 0, "dur": 1.5 },
-    { "t": 26.28, "scroll": "@footer", "dur": 2.0 }
-  ]},
-  "mobile": { "viewport": "390x844", "actions": [
-    { "t": 8.76,  "scroll": "Festive favourites", "frame": "section", "offset": 0, "dur": 1.4 },
-    { "t": 14.02, "scroll": "Crafted for your forever", "frame": "section", "offset": 0, "dur": 1.5 },
-    { "t": 19.27, "scroll": "Shop by craft", "frame": "section", "offset": 0, "dur": 1.5 },
-    { "t": 24.53, "scroll": "three decades", "frame": "section", "offset": 0, "dur": 1.5 },
-    { "t": 28.03, "scroll": "@footer", "dur": 1.8 }
-  ]}
+ "url": "https://www.mayurigoldcovering.in/",
+ "client": "Mayuri Gold Covering",
+ "site": "mayurigoldcovering.in",
+ "song_start": 0.0,
+ "length": 25.0,
+ "settle": 2.0,
+ "desktop": {
+  "viewport": "1440x700",
+  "actions": [
+   {
+    "t": 0,
+    "flow": [
+     [
+      0.0,
+      "@top",
+      0
+     ],
+     [
+      2.2,
+      "@top",
+      160
+     ],
+     [
+      4.6,
+      "Festive favourites",
+      0
+     ],
+     [
+      6.8,
+      "Festive favourites",
+      200
+     ],
+     [
+      9.3,
+      "Crafted for your forever",
+      0
+     ],
+     [
+      11.5,
+      "Crafted for your forever",
+      200
+     ],
+     [
+      14.2,
+      "Shop by craft",
+      0
+     ],
+     [
+      16.4,
+      "Shop by craft",
+      200
+     ],
+     [
+      19.0,
+      "three decades",
+      0
+     ],
+     [
+      20.8,
+      "three decades",
+      160
+     ],
+     [
+      25.0,
+      "@footer",
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ "mobile": {
+  "viewport": "390x844",
+  "actions": [
+   {
+    "t": 0,
+    "flow": [
+     [
+      0.0,
+      "@top",
+      0
+     ],
+     [
+      2.2,
+      "@top",
+      210
+     ],
+     [
+      4.6,
+      "Festive favourites",
+      0
+     ],
+     [
+      6.8,
+      "Festive favourites",
+      250
+     ],
+     [
+      9.3,
+      "Crafted for your forever",
+      0
+     ],
+     [
+      11.5,
+      "Crafted for your forever",
+      250
+     ],
+     [
+      14.2,
+      "Shop by craft",
+      0
+     ],
+     [
+      16.4,
+      "Shop by craft",
+      250
+     ],
+     [
+      19.0,
+      "three decades",
+      0
+     ],
+     [
+      20.8,
+      "three decades",
+      210
+     ],
+     [
+      25.0,
+      "@footer",
+      0
+     ]
+    ]
+   }
+  ]
+ }
 }
