@@ -1,4 +1,4 @@
-# Mayuri Gold Covering reel: caption (scheduled 17 Dec 2026, 2:00 PM IST)
+# Mayuri Gold Covering reel: caption (posted 17 Dec 2026, 2:00 PM IST, media id 18124649857762120)
 
 Since 1989 nunchi Machilipatnam lo trusted gold covering jewellery... ippudu online lo kuda ✨
 
