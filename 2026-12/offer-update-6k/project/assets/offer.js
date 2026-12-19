@@ -74,8 +74,9 @@ export async function build(canvas) {
   const prevC = put(card(2.6, 1.85, site, { depth: .06 }), C, 1.55, 0, 0);
   const tagC = put(card(1.7, .5, (c, w, h) => { rr(c, 0, 0, w, h, 0, COL.blue); txt(c, '₹6,000', w / 2, h / 2 + 3, 104, '#fff', 900); }, { depth: .08, glow: .3 }), C + .6, .5, .75, -.15);
   const glowC = put(halo(4.2, COL.blue, .35), C, 1.5, -.4);
-  const vt = await new THREE.TextureLoader().loadAsync('assets/v-pose-pointing-up.png'); vt.colorSpace = THREE.SRGBColorSpace;
-  const vUp = put(vcut(vt, 3.2, 675 / 1473), C - .55, 0, 1.6);
+  const vt = await new THREE.TextureLoader().loadAsync('assets/v-pose-phone.png'); vt.colorSpace = THREE.SRGBColorSpace;
+  const vUp = put(vcut(vt, 3.0, 1024 / 1536), C - .45, 0, 1.6);
+  const tagC2 = put(card(1.5, .46, (c, w, h) => { rr(c, 0, 0, w, h, 0, COL.blue); txt(c, '₹6,000', w / 2, h / 2 + 3, 100, '#fff', 900); }, { depth: .08, glow: .3 }), C + .78, 1.0, 1.5, -.25);
 
   // ===== camera shots [t, pos, look, transition, scale]
   const SH = [
@@ -90,7 +91,7 @@ export async function build(canvas) {
     [11.0, [B, 8.0, 4.4], [B, 0, .35], .22, 1.62],
     [12.5, [C, 1.85, 4.8], [C, 1.5, 0], 0, 1.2],
     [14.5, [C + .45, 1.6, 3.6], [C + .45, 1.2, 0], .2, 1.5],
-    [16.15, [C, 2.2, 7.4], [C, 2.6, 0], .22, 1.0],
+    [16.15, [C, 2.2, 7.4], [C, 2.85, 0], .22, 1.1],
     [19.0, [B, 9.5, 6.8], [B, .4, .3], 0, 1.35],
   ];
   const vA = new THREE.Vector3(), vB = new THREE.Vector3(), lA = new THREE.Vector3(), lB = new THREE.Vector3();
@@ -118,7 +119,7 @@ export async function build(canvas) {
     orangeR.forEach((o) => { if (!o) return; show(o, t, SLOT.four, 12.45, 'pop'); if (t >= 19) { o.visible = true; o.scale.copy(o.userData.hs); } });
     orangeH.forEach((o) => { if (!o) return; show(o, t, SLOT.four, 12.45, 'pop'); if (t >= 19) { o.visible = true; o.scale.copy(o.userData.hs); } o.material.opacity = .35 + .1 * Math.sin(t * 6); });
     // C
-    show(prevC, t, 12.5, 18.95, 'pop'); show(tagC, t, 14.75, 18.95, 'pop'); show(glowC, t, 12.5, 18.95, 'pop'); show(vUp, t, 16.15, 18.95, 'rise', .18);
+    show(prevC, t, 12.5, 16.15, 'pop'); show(tagC, t, 14.75, 16.15, 'pop'); show(tagC2, t, 16.35, 18.95, 'pop', .2); show(glowC, t, 12.5, 18.95, 'pop'); show(vUp, t, 16.15, 18.95, 'rise', .18);
     r.render(S, cam);
   }
   await r.compileAsync(S, cam); renderAt(0);

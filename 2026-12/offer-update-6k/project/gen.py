@@ -53,9 +53,9 @@ canvas{{position:absolute;inset:0;width:1080px;height:1920px}}
 .cnt{{position:absolute;top:1300px;width:420px;height:230px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;z-index:25;font-family:'IDisp'}}
 .cnt b{{font-size:130px;font-weight:900;line-height:1}} .cnt span{{font-size:44px;font-weight:800;letter-spacing:.06em;margin-top:6px}}
 .cnt.green{{left:85px;background:#22B573;color:#fff}} .cnt.orange{{left:575px;background:#1d1f24;border:5px solid #FF8A3D;color:#fff}} .cnt.orange b{{color:#FF8A3D}}
-#num{{position:absolute;left:70px;right:70px;top:600px;height:270px;border-radius:44px;background:#1b1d22;border:4px solid #3867FF;display:flex;align-items:center;gap:34px;padding:0 44px;opacity:0;z-index:26;box-shadow:0 30px 70px -20px #000,0 0 60px -10px #3867FF88}}
-#num .ic{{width:150px;height:150px;border-radius:50%;background:#22B573;display:grid;place-items:center;flex:none}} #num .ic svg{{width:80px;height:80px;fill:#fff}}
-#num small{{display:block;font-family:'ISemi';font-size:44px;color:#9fb4ff}} #num b{{display:block;font-family:'IDisp';font-weight:900;font-size:84px;color:#fff;letter-spacing:-.01em;white-space:nowrap}}
+#num{{position:absolute;left:56px;right:56px;top:600px;height:260px;border-radius:44px;background:#1b1d22;border:4px solid #3867FF;display:flex;align-items:center;gap:34px;padding:0 44px;opacity:0;z-index:26;box-shadow:0 30px 70px -20px #000,0 0 60px -10px #3867FF88}}
+#num .ic{{width:130px;height:130px;border-radius:50%;background:#22B573;display:grid;place-items:center;flex:none}} #num .ic svg{{width:80px;height:80px;fill:#fff}}
+#num small{{display:block;font-family:'ISemi';font-size:44px;color:#9fb4ff}} #num b{{display:block;font-family:'IDisp';font-weight:900;font-size:76px;color:#fff;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}}
 #thanks{{position:absolute;left:0;right:0;top:420px;text-align:center;font-family:'IDisp';font-weight:800;font-size:66px;color:#fff;opacity:0;z-index:26}}
 #thanks em{{font-style:normal;color:#9fb4ff}}
 #logo{{position:absolute;left:300px;width:480px;top:395px;opacity:0;z-index:31}}
